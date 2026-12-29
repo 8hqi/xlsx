@@ -1,52 +1,76 @@
-/* Contact page. Builds on converter.css and account.css. */
+/* Contact page. Builds on field.css; the controls come from converter.css and account.css. */
 
-/* full width background, content centred in 68rem */
 .cv.sp {
-	padding-inline: max(var(--gutter), calc((100% - 68rem) / 2));
-}
-
-.sp-grid {
 	display: grid;
-	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-	gap: 2rem;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0 2rem;
 	align-items: start;
-	padding-top: 1rem;
+	min-height: calc(100vh - 5rem);
+	padding: 0 var(--field-gutter) 2rem;
+	color: var(--ink);
+	background: none;
 }
 
-.cv .sp-title {
-	font-family: var(--font-display);
-	font-size: clamp(2rem, 4vw, 2.75rem);
-	font-weight: 700;
-	line-height: 1.05;
-	letter-spacing: -0.02em;
+/* stays in view next to the form */
+.sp-intro {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 7rem);
+	min-height: 34rem;
+	padding-top: 1.5rem;
 }
 
-.sp-text {
-	max-width: 30rem;
-	margin-top: 0.875rem !important;
-	font-size: 1rem;
-	color: var(--muted);
+.sp-main {
+	align-self: center;
+	width: 100%;
+	max-width: 38rem;
+	margin-inline-start: auto;
 }
 
-.sp-tips {
+.sp-main__mascot {
+	display: none;
+}
+
+.cv .sp-form {
 	display: grid;
-	gap: 0.625rem;
-	max-width: 30rem;
-	margin: 1.5rem 0 0;
-	padding: 0;
-	list-style: none;
-	font-size: 0.875rem;
-}
-
-.sp-tips li {
-	padding-inline-start: 0.875rem;
-	border-inline-start: 2px solid var(--cobalt);
+	gap: 1.125rem;
+	margin: 0;
+	border: 0;
 }
 
 .sp-row {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 0.875rem;
+}
+
+.cv.sp .cv-input {
+	width: 100%;
+	height: 2.875rem;
+	padding: 0 0.875rem;
+	font-size: 1rem;
+	border: 2px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.cv.sp .cv-input:focus {
+	outline: none;
+	border-color: var(--cobalt);
+	box-shadow: 0 0 0 4px rgba(47, 69, 216, 0.16);
+}
+
+.cv.sp .cv-input[aria-invalid="true"] {
+	border-color: var(--danger);
+}
+
+.cv.sp .sp-message {
+	height: auto;
+	min-height: 9rem;
+	padding: 0.625rem 0.875rem;
+	line-height: 1.5;
+	resize: vertical;
 }
 
 .sp-topics {
@@ -65,16 +89,45 @@
 	font-weight: 600;
 }
 
-.sp-topic {
-	font-weight: 500;
+.cv.sp .cv-sep {
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--ink);
+	background: #dbe2ff;
+	border: 0;
+	border-radius: 0.625rem;
 }
 
-.cv .sp-message {
-	height: auto;
-	min-height: 9rem;
-	padding: 0.625rem 0.75rem;
-	line-height: 1.5;
-	resize: vertical;
+.cv.sp .cv-sep:hover {
+	background: #c6d0ff;
+}
+
+.cv.sp .cv-sep.is-on {
+	color: #ffffff;
+	background: var(--cobalt);
+}
+
+.cv.sp .sp-hint {
+	font-weight: 400;
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.sp-under {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.cv.sp .sp-count {
+	font-weight: 400;
+	flex: none;
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
 }
 
 .sp-trap {
@@ -85,40 +138,71 @@
 	clip: rect(0 0 0 0);
 }
 
-.sp-sent {
-	max-width: 36rem;
-	margin: 2rem auto;
-	padding: 2rem;
+.sp-form .field-btn {
+	margin-bottom: 5px;
 }
 
-.sp-sent__mascot {
-	width: 8.5rem;
-	margin-bottom: 1rem;
+.cv .sp-sent__title {
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
 }
 
-/* the sloth waits under the tips for the message */
-.sp-intro__mascot {
-	width: clamp(9rem, 16vw, 13rem);
-	margin: 2.5rem 0 0 1rem;
+.sp-sent__title:focus {
+	outline: none;
 }
 
-.sp-sent__actions {
-	display: flex;
-	gap: 0.5rem;
-	margin-top: 1.5rem;
-}
+/* small screens: the form comes first, the sloth sits on top of it */
+@media (max-width: 60rem) {
+	.cv.sp {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		min-height: 0;
+	}
 
-@media (max-width: 860px) {
-	.sp-intro__mascot {
+	.sp-intro {
+		position: static;
+		width: 100%;
+		max-width: 38rem;
+		height: auto;
+		min-height: 0;
+		padding-top: 0.5rem;
+	}
+
+	.sp-intro .scene3d {
 		display: none;
 	}
 
-	.sp-grid {
-		grid-template-columns: 1fr;
-		gap: 1.25rem;
+	.sp-main {
+		margin-inline: auto;
 	}
 
+	.sp-main .sp-main__mascot {
+		display: block;
+		width: 6.5rem;
+		margin: 0.5rem 0 -0.625rem;
+		margin-inline-start: 55%;
+	}
+}
+
+@media (max-width: 40rem) {
 	.sp-row {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* same weight as the errors inside the labels */
+.cv.sp .cv-field-error {
+	font-weight: 600;
+}
+
+/* white would vanish on the white card */
+.cv.sp .field-card .field-btn--light {
+	background: #dbe2ff;
+}
+
+.cv.sp .field-card .field-btn--light:hover {
+	background: #c6d0ff;
 }

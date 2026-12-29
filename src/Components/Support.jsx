@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { CONTACT_TOPICS } from "../utils/contact";
 import Mascot from "./Mascot";
+import FormScene from "./scene3d/FormScene";
 import "./Converter/converter.css";
 import "./Account/account.css";
+import "./field.css";
 import "./support.css";
 
 const MAX_MESSAGE = 5000;
+// the message as sent, then the answer of the server
+const OBJECT_KEYS = ["name", "email", "topic", "message", "status", "reply"];
 
 export default function Support() {
 	const { t } = useTranslation();
@@ -18,6 +22,14 @@ export default function Support() {
 	const [errors, setErrors] = useState({});
 	const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
 	const [failure, setFailure] = useState("");
+
+	const [focus, setFocus] = useState(null);
+	const sentRef = useRef(null);
+
+	// the form is gone once sent: move the focus to the confirmation
+	useEffect(() => {
+		if (status === "sent") sentRef.current?.focus();
+	}, [status]);
 
 	// signed in: the name and email are already known
 	useEffect(() => {
@@ -62,48 +74,45 @@ export default function Support() {
 			<span className="cv-field-error" id={`${id}-${key}-err`} role="alert">{t(`contact.errors.${errors[key]}`)}</span>
 		) : null;
 
-	if (status === "sent") {
-		return (
-			<div className="cv sp">
-				<section className="cv-panel sp-sent" role="status">
-					<Mascot pose="success" motion="pop" className="sp-sent__mascot" />
-					<h1 className="sp-title">{t("contact.sentTitle")}</h1>
-					<p className="sp-text">{t("contact.sentText", { email: form.email })}</p>
-					<div className="sp-sent__actions">
-						<Link className="cv-btn cv-btn--primary" href="/">{t("nav.home")}</Link>
-						<button type="button" className="cv-btn" onClick={() => { setForm((f) => ({ ...f, topic: "", message: "" })); setStatus("idle"); }}>
+	const sent = status === "sent";
+	const refused = status === "failed" || Object.values(errors).some(Boolean);
+	const fields = sent
+		? { status: "201 Created", reply: form.email }
+		: { name: form.name, email: form.email, topic: form.topic, message: form.message.replace(/\s+/g, " ").trim() };
+
+	return (
+		<main className="field cv sp">
+			<header className="sp-intro">
+				<h1 className="field-title">{t("contact.title")}</h1>
+				<p className="field-text">{t("contact.text")}</p>
+				<FormScene names={OBJECT_KEYS} fields={fields} focus={focus} status={sent ? "success" : refused ? "error" : "idle"} />
+			</header>
+
+			<div className="sp-main" onFocus={(e) => setFocus(e.target.dataset.field ?? null)} onBlur={() => setFocus(null)}>
+				<Mascot pose={sent ? "success" : "main"} motion="none" className="sp-main__mascot" />
+				{sent ? (
+				<section className="field-card">
+					<h2 className="sp-sent__title" ref={sentRef} tabIndex={-1}>{t("contact.sentTitle")}</h2>
+					<p className="field-text">{t("contact.sentText", { email: form.email })}</p>
+					<div className="field-actions">
+						<Link className="field-btn" href="/">{t("nav.home")}</Link>
+						<button type="button" className="field-btn field-btn--light" onClick={() => { setForm((f) => ({ ...f, topic: "", message: "" })); setStatus("idle"); }}>
 							{t("contact.another")}
 						</button>
 					</div>
 				</section>
-			</div>
-		);
-	}
-
-	return (
-		<div className="cv sp">
-			<div className="sp-grid">
-				<header className="sp-intro">
-					<h1 className="sp-title">{t("contact.title")}</h1>
-					<p className="sp-text">{t("contact.text")}</p>
-					<ul className="sp-tips">
-						<li>{t("contact.tips.bug")}</li>
-						<li>{t("contact.tips.privacy")}</li>
-					</ul>
-					<Mascot pose="main" className="sp-intro__mascot" />
-				</header>
-
-				<form className="cv-panel ac-section ac-form sp-form" onSubmit={submit} noValidate>
+				) : (
+				<form className="field-card ac-form sp-form" onSubmit={submit} noValidate>
 					<div className="sp-row">
 						<label className="ac-field">
 							<span>{t("contact.name")}</span>
-							<input className="cv-input" value={form.name} onChange={set("name")} maxLength={100} autoComplete="name"
+							<input className="cv-input" name="name" data-field="name" value={form.name} onChange={set("name")} maxLength={100} autoComplete="name"
 								aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? `${id}-name-err` : undefined} />
 							{error("name")}
 						</label>
 						<label className="ac-field">
 							<span>{t("contact.email")}</span>
-							<input className="cv-input" type="email" value={form.email} onChange={set("email")} maxLength={200} autoComplete="email" dir="ltr"
+							<input className="cv-input" type="email" name="email" data-field="email" value={form.email} onChange={set("email")} maxLength={200} autoComplete="email" dir="ltr"
 								aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? `${id}-email-err` : undefined} />
 							{error("email")}
 						</label>
@@ -114,7 +123,7 @@ export default function Support() {
 						<div className="cv-seps__list">
 							{CONTACT_TOPICS.map((topic) => (
 								<label key={topic} className={`cv-sep${form.topic === topic ? " is-on" : ""}`}>
-									<input type="radio" name={`${id}-topic`} value={topic} checked={form.topic === topic} onChange={set("topic")} />
+									<input type="radio" data-field="topic" name={`${id}-topic`} value={topic} checked={form.topic === topic} onChange={set("topic")} />
 									<span className="sp-topic">{t(`contact.topics.${topic}`)}</span>
 								</label>
 							))}
@@ -124,10 +133,13 @@ export default function Support() {
 
 					<label className="ac-field">
 						<span>{t("contact.message")}</span>
-						<textarea className="cv-input sp-message" value={form.message} onChange={set("message")} maxLength={MAX_MESSAGE} rows={7}
+						<textarea className="cv-input sp-message" name="message" data-field="message" value={form.message} onChange={set("message")} maxLength={MAX_MESSAGE} rows={6}
 							placeholder={form.topic === "bug" ? t("contact.bugPlaceholder") : ""}
-							aria-invalid={errors.message ? true : undefined} aria-describedby={`${id}-count${errors.message ? ` ${id}-message-err` : ""}`} />
-						<span className="ac-field__hint" id={`${id}-count`}>{t("contact.count", { count: form.message.length, max: MAX_MESSAGE })}</span>
+							aria-invalid={errors.message ? true : undefined} aria-describedby={`${id}-hint ${id}-count${errors.message ? ` ${id}-message-err` : ""}`} />
+						<span className="sp-under">
+							<span className="sp-hint" id={`${id}-hint`}>{t(form.topic === "bug" ? "contact.tips.bug" : "contact.tips.privacy")}</span>
+							<span className="sp-count" id={`${id}-count`}>{t("contact.count", { count: form.message.length, max: MAX_MESSAGE })}</span>
+						</span>
 						{error("message")}
 					</label>
 
@@ -137,13 +149,12 @@ export default function Support() {
 					</div>
 
 					{failure && <p className="ac-msg is-error" role="alert">{failure}</p>}
-					<div className="ac-form__foot">
-						<button type="submit" className="cv-btn cv-btn--primary" disabled={status === "sending"}>
-							{status === "sending" ? t("contact.sending") : t("contact.send")}
-						</button>
-					</div>
+					<button type="submit" className="field-btn" disabled={status === "sending"}>
+						{status === "sending" ? t("contact.sending") : t("contact.send")}
+					</button>
 				</form>
+				)}
 			</div>
-		</div>
+		</main>
 	);
 }

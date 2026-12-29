@@ -17,7 +17,7 @@ const LINKS = [
   ['/support', 'nav.contactUs'],
 ]
 
-const Navbar = ({ username }) => {
+const Navbar = ({ username, onField = false }) => {
   const { t } = useTranslation()
   const pathname = usePathname()
 
@@ -28,7 +28,7 @@ const Navbar = ({ username }) => {
   }
 
   return (
-    <header className='app-nav'>
+    <header className={`app-nav${onField ? ' app-nav--field' : ''}`}>
       <Link href='/' className='app-nav__logo'><BrandMark />{t('nav.logo')}</Link>
 
       <nav className='app-nav__links' aria-label={t('nav.home')}>

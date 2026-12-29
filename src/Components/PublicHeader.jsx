@@ -8,10 +8,10 @@ import { BrandMark } from './Mascot'
 import './Navbar.css'
 
 // Header for public pages (support, not found) when nobody is signed in
-const PublicHeader = () => {
+const PublicHeader = ({ onField = false }) => {
   const { t } = useTranslation()
   return (
-    <header className='app-nav'>
+    <header className={`app-nav${onField ? ' app-nav--field' : ''}`}>
       <Link href='/' className='app-nav__logo'><BrandMark />{t('nav.logo')}</Link>
       <nav className='app-nav__links' aria-label={t('nav.home')}>
         <Link href='/'>{t('nav.home')}</Link>

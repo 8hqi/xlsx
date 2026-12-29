@@ -4,7 +4,7 @@ import NotFound from "@/Components/NotFound";
 export default function Page() {
 	return (
 		<>
-			<SiteHeader />
+			<SiteHeader onField />
 			<NotFound />
 		</>
 	);

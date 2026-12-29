@@ -7,7 +7,7 @@ import axios from "axios";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../LanguageSwitcher";
 import Mascot, { BrandMark } from "../Mascot";
-import LiveScene from "../LiveScene";
+import FormScene from "../scene3d/FormScene";
 import { safeNext } from "@/lib/redirect";
 import { passwordScore } from "../../utils/password";
 import "./Login.css";
@@ -83,66 +83,9 @@ const Notice = ({ kind, children }) =>
     </div>
   ) : null;
 
-// The left panel: the product's own example, a sheet whose columns are grouped into a nested object
-const Showcase = () => {
-  const { t } = useTranslation();
-  const rows = [
-    ["Amina Idrissi", "Rabat", "10000"],
-    ["Louis Martin", "Lyon", "69001"],
-    ["Sara Benali", "Tanger", "90000"],
-  ];
-  return (
-    <aside className="auth-showcase">
-      <LiveScene theme="dark" count={14} stars={8} seed={11} />
-      <Link href="/" className="auth-brand">
-        <BrandMark />
-        {t("nav.logo")}
-      </Link>
-
-      <div className="auth-showcase__copy">
-        <p className="auth-showcase__headline">{t("login.showcaseTitle")}</p>
-        <p className="auth-showcase__text">{t("login.showcaseText")}</p>
-      </div>
-
-      <figure className="auth-demo" dir="ltr" aria-label={t("login.showcaseFigure")}>
-        <div className="auth-sheet" aria-hidden="true">
-          <span className="sheet-corner" />
-          {["A", "B", "C"].map((c) => <span key={c} className="sheet-col">{c}</span>)}
-          {[["name", "city", "zip"], ...rows].map((row, r) => (
-            <React.Fragment key={row[0]}>
-              <span className={`sheet-row${r === rows.length ? " sheet-last" : ""}`}>{r + 1}</span>
-              {row.map((cell) => (
-                <span key={cell} className={[r === 0 && "sheet-head", r === rows.length && "sheet-last"].filter(Boolean).join(" ")}>
-                  {cell}
-                </span>
-              ))}
-            </React.Fragment>
-          ))}
-          <span className="auth-sheet__range">
-            <span className="auth-sheet__tag">address</span>
-          </span>
-        </div>
-
-        <pre className="auth-json" aria-hidden="true">
-          <code>
-            <span className="l">{"["}</span>
-            <span className="l">{"  {"}</span>
-            <span className="l">{'    '}<i className="k">"name"</i>{': '}<i className="s">"Amina Idrissi"</i>,</span>
-            <span className="l is-new">{'    '}<i className="k">"address"</i>{": {"}</span>
-            <span className="l is-new">{'      '}<i className="k">"city"</i>{': '}<i className="s">"Rabat"</i>,</span>
-            <span className="l is-new">{'      '}<i className="k">"zip"</i>{': '}<i className="n">10000</i></span>
-            <span className="l is-new">{"    }"}</span>
-            <span className="l">{"  },"}</span>
-            <span className="l c">{"  …"}</span>
-            <span className="l">{"]"}</span>
-          </code>
-        </pre>
-      </figure>
-
-      <Mascot pose="main" motion="peek" className="auth-showcase__mascot" />
-    </aside>
-  );
-};
+const ACCOUNT_KEYS = ["username", "email", "password"];
+// which field of the account each input fills
+const FIELD_OF = { username: "username", email: "email", password: "password", "new-password": "password", "confirm-password": "password" };
 
 function Login() {
   const { t } = useTranslation();
@@ -193,6 +136,9 @@ function Login() {
   useEffect(() => {
     setRegisterError("");
   }, [username, userEmail, userPwd, confirmPassword]);
+
+  // the field in use, shown in the scene
+  const [focus, setFocus] = useState(null);
 
   const mismatch = confirmPassword !== "" && userPwd !== confirmPassword;
   const score = passwordScore(userPwd);
@@ -274,20 +220,36 @@ function Login() {
     </button>
   );
 
+  // the scene only learns that a password is there, not what it is
+  const mask = (pwd) => (pwd ? "••••••••" : "");
+  const fields = mode === "signIn"
+    ? { email, password: mask(password) }
+    : { username, email: userEmail, password: mask(userPwd) };
+  const failed = mode === "signIn" ? loginError : registerError;
+  const status = failed ? "error" : mode === "signIn" && notice ? "success" : "idle";
+
   return (
-    <main className="auth">
-      <Showcase />
+    <div className="auth">
+      <header className="auth-bar">
+        <Link href="/" className="auth-brand">
+          <BrandMark />
+          {t("nav.logo")}
+        </Link>
+        <LanguageSwitcher />
+      </header>
 
-      <section className="auth-main">
-        <div className="auth-main__bar">
-          <Link href="/" className="auth-brand auth-brand--compact">
-            <BrandMark />
-            {t("nav.logo")}
-          </Link>
-          <LanguageSwitcher />
-        </div>
+      <aside className="auth-showcase">
+        <p className="auth-showcase__headline">{t("login.showcaseTitle")}</p>
+        <FormScene names={ACCOUNT_KEYS} fields={fields} focus={focus} status={status} />
+      </aside>
 
-        <div className="auth-card">
+      <main className="auth-main">
+        <Mascot pose="main" motion="none" className="auth-main__mascot" />
+        <div
+          className="auth-card"
+          onFocus={(e) => setFocus(FIELD_OF[e.target.name] ?? null)}
+          onBlur={() => setFocus(null)}
+        >
           <div className={`auth-tabs is-${mode}`} role="tablist" aria-label={t("login.tabsLabel")}>
             <span className="auth-tabs__indicator" aria-hidden="true" />
             {tab("signIn", t("login.signIn"))}
@@ -323,10 +285,6 @@ function Login() {
                 </Field>
                 <Notice kind="error">{loginError}</Notice>
                 <SubmitButton pending={loginPending} pendingLabel={t("login.signingIn")}>{t("login.signIn")}</SubmitButton>
-                <p className="auth-switch">
-                  {t("login.noAccount")}{" "}
-                  <button type="button" className="auth-link" onClick={() => setMode("signUp")}>{t("login.createAccount")}</button>
-                </p>
               </form>
             ) : (
               <form className="auth-form" onSubmit={register}>
@@ -376,16 +334,12 @@ function Login() {
                 </Field>
                 <Notice kind="error">{registerError}</Notice>
                 <SubmitButton pending={registerPending} pendingLabel={t("login.creatingAccount")}>{t("login.createAccount")}</SubmitButton>
-                <p className="auth-switch">
-                  {t("login.haveAccount")}{" "}
-                  <button type="button" className="auth-link" onClick={() => setMode("signIn")}>{t("login.signIn")}</button>
-                </p>
               </form>
             )}
           </div>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }
 

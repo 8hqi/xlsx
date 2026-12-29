@@ -2,6 +2,10 @@
 	"language": "Langue",
 	"loading": "Chargement…",
 	"notFound": "Page introuvable",
+	"notFoundText": "Aucune page à l’adresse <path>{{path}}</path>.",
+	"notFoundHint": "Le lien est peut-être ancien ou mal recopié.",
+	"notFoundHome": "Retour à l’accueil",
+	"notFoundReport": "Signaler ce lien",
 	"common": {
 		"copy": "Copier",
 		"copied": "Copié",
@@ -27,8 +31,10 @@
 		"subtitle": "Convertissez vos tableurs en JSON, modifiez leur structure, testez-les avec votre API et visualisez-les sous forme de graphe ou de schéma de base de données.",
 		"headline": "Transformez un tableur en JSON, au format qu'attend votre API.",
 		"cta": "Convertir un fichier Excel",
-		"secondaryCta": "Ouvrir le visualiseur",
+		"tryCta": "Essayer sans compte",
+		"privacy": "Vos fichiers sont lus dans le navigateur, jamais envoyés sur un serveur.",
 		"demo": {
+			"title": "Regroupez des colonnes, le JSON suit",
 			"gridLabel": "Exemple de tableur",
 			"jsonLabel": "Aperçu du JSON",
 			"groupUnder": "Regrouper les colonnes cochées sous",
@@ -47,7 +53,7 @@
 			"heading": "Du fichier à l'API en quatre étapes",
 			"convert": {
 				"title": "Convertir",
-				"text": "Déposez un fichier Excel. Chaque ligne de la première feuille devient un objet dont les clés sont les en-têtes de colonnes.",
+				"text": "Déposez un fichier Excel. Chaque ligne devient un objet dont les clés sont les en-têtes de colonnes.",
 				"link": "Ouvrir Excel vers JSON"
 			},
 			"reshape": {
@@ -101,11 +107,7 @@
 		"signingIn": "Connexion…",
 		"creatingAccount": "Création du compte…",
 		"accountCreated": "Compte créé. Saisissez votre mot de passe pour vous connecter.",
-		"noAccount": "Nouveau ici ?",
-		"haveAccount": "Vous avez déjà un compte ?",
-		"showcaseTitle": "Des lignes en entrée. Du JSON en sortie.",
-		"showcaseText": "Regroupez les colonnes de votre tableur en objets imbriqués, au format attendu par votre API, puis envoyez-les en un clic.",
-		"showcaseFigure": "Les colonnes city et zip d'un tableur regroupées dans un objet address du JSON",
+		"showcaseTitle": "Même votre compte est un objet JSON.",
 		"errors": {
 			"passwordsMismatch": "Les mots de passe ne correspondent pas",
 			"registrationFailed": "L'inscription a échoué",
