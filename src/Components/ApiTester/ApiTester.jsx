@@ -29,8 +29,10 @@ import {
 import BatchView from './BatchView'
 import RequestsMenu from './RequestsMenu'
 import Mascot from '../Mascot'
-import { fillTemplate, runBatch, templateKeys } from '../../utils/batch'
+import FormScene from '../scene3d/FormScene'
+import { fillTemplate, runBatch, summarize, templateKeys } from '../../utils/batch'
 import '../Converter/converter.css'
+import '../field.css'
 import './api-tester.css'
 
 const INITIAL = {
@@ -113,6 +115,23 @@ async function performRequest({ method, url, headers, body, via, signal }) {
   }
 }
 
+// the keys of the request as a 3D object, top to bottom
+const SCENE_KEYS = ['method', 'url', 'body', 'status']
+// the box is short: keep four rows and the sloth above them in view
+const SCENE_FRAME = { w: 7.6, h: 6.6, y: 0.35 }
+
+// host and path only: the query string and the body may hold keys, the scene never shows them
+const sceneUrl = (url) => {
+  const text = url.trim()
+  if (!text) return ''
+  try {
+    const u = new URL(normalizeUrl(text) ?? text)
+    return u.host + (u.pathname === '/' ? '' : decodeURI(u.pathname))
+  } catch {
+    return text.replace(/^[a-z]+:\/\//i, '').split(/[?#]/)[0]
+  }
+}
+
 const shortBody = (body) => {
   const text = body.json !== undefined ? JSON.stringify(body.json) : body.text
   return text.length > 300 ? `${text.slice(0, 300)}…` : text
@@ -187,7 +206,7 @@ const BodyEditor = ({ req, update, imported, onRestore, error }) => {
           )}
         </div>
       )}
-      <div className={`at-editor${sendsBody ? '' : ' is-idle'}${error ? ' has-error' : ''}`} dir="ltr">
+      <div className={`at-editor${sendsBody ? '' : ' is-idle'}${error ? ' has-error' : ''}`} dir="ltr" data-field="body">
         <CodeMirror
           value={req.bodyText}
           height="100%"
@@ -435,6 +454,7 @@ const ApiTester = () => {
   const [elapsed, setElapsed] = useState(0)
   const [errors, setErrors] = useState({})
   const [copied, copy] = useCopy()
+  const [focus, setFocus] = useState(null) // key of the scene for the field in use
   const abort = useRef(null)
   const urlInput = useRef(null)
   const id = useId()
@@ -566,6 +586,31 @@ const ApiTester = () => {
     return () => window.removeEventListener('keydown', onKey)
   }, [send, sending])
 
+  // the request as the scene shows it, and how it went
+  const sendsBody = BODY_METHODS.includes(req.method)
+  const sceneFields = { method: req.method, url: sceneUrl(req.url) }
+  if (sendsBody) {
+    const info = parsedBody.ok && parsedBody.value !== undefined ? describeJson(parsedBody.value) : null
+    sceneFields.body = !parsedBody.ok
+      ? t('apiTester.scene.invalid')
+      : info ? t(`apiTester.body.${info.kind}`, { count: info.count }) : t('apiTester.body.empty')
+  }
+  let sceneStatus = Object.keys(errors).length ? 'error' : 'idle'
+  const batchCounts = batch ? summarize(batch.results) : null
+  if (sending) sceneFields.status = t('apiTester.scene.waiting')
+  else if (batch) {
+    sceneFields.status = `${batchCounts.done} / ${batch.total}`
+    if (!batch.running) sceneStatus = batchCounts.failed ? 'error' : 'success'
+  } else if (res?.error) {
+    if (res.error !== 'aborted') {
+      sceneFields.status = t('apiTester.scene.noResponse')
+      sceneStatus = 'error'
+    }
+  } else if (res) {
+    sceneFields.status = `${res.status} ${res.statusText || STATUS_TEXT[res.status] || ''}`.trim()
+    sceneStatus = res.status >= 400 ? 'error' : 'success'
+  }
+
   const activeHeaders = Object.keys(headers).length
   const curl = () => copy('curl', toCurl({
     method: req.method,
@@ -575,68 +620,80 @@ const ApiTester = () => {
   }))
 
   return (
-    <div className="cv at">
-      <form className="at-line" onSubmit={(e) => { e.preventDefault(); sending || batch?.running ? abort.current?.abort() : send() }}>
-        <h1 className="visually-hidden">{t('nav.testApi')}</h1>
-        <label className="visually-hidden" htmlFor={`${id}-method`}>{t('apiTester.method')}</label>
-        <select id={`${id}-method`} className={`at-line__method at-method--${req.method.toLowerCase()}`} value={req.method}
-          onChange={(e) => update({ method: e.target.value })}>
-          {METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
-        </select>
-        <label className="visually-hidden" htmlFor={`${id}-url`}>{t('apiTester.url')}</label>
-        <input
-          ref={urlInput}
-          id={`${id}-url`}
-          className="at-line__url"
-          value={req.url}
-          dir="ltr"
-          spellCheck="false"
-          autoComplete="url"
-          inputMode="url"
-          placeholder="https://api.example.com/customers"
-          aria-invalid={errors.url ? true : undefined}
-          aria-describedby={errors.url ? `${id}-url-err` : `${id}-hint`}
-          onChange={(e) => update({ url: e.target.value })}
-        />
-        <button type="submit" className={`cv-btn at-line__send${sending || batch?.running ? '' : ' cv-btn--primary'}`}>
-          {sending || batch?.running
-            ? t('apiTester.cancel')
-            : batchItems ? t('apiTester.batch.sendAll', { count: batchItems.length }) : t('apiTester.send')}
-        </button>
-      </form>
+    <main className="field cv at"
+      onFocus={(e) => setFocus(e.target.closest?.('[data-field]')?.dataset.field ?? null)}
+      onBlur={() => setFocus(null)}>
+      <div className="at-top">
+        <div className="at-top__main">
+          <h1 className="field-title at-title">{t('apiTester.title')}</h1>
+          <p className="field-text at-lead">{t('apiTester.text')}</p>
+          <form className="at-line" onSubmit={(e) => { e.preventDefault(); sending || batch?.running ? abort.current?.abort() : send() }}>
+            <label className="visually-hidden" htmlFor={`${id}-method`}>{t('apiTester.method')}</label>
+            <select id={`${id}-method`} data-field="method" className={`at-line__method at-method--${req.method.toLowerCase()}`} value={req.method}
+              onChange={(e) => update({ method: e.target.value })}>
+              {METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
+            <label className="visually-hidden" htmlFor={`${id}-url`}>{t('apiTester.url')}</label>
+            <input
+              ref={urlInput}
+              id={`${id}-url`}
+              data-field="url"
+              className="at-line__url"
+              value={req.url}
+              dir="ltr"
+              spellCheck="false"
+              autoComplete="url"
+              inputMode="url"
+              placeholder="https://api.example.com/customers"
+              aria-invalid={errors.url ? true : undefined}
+              aria-describedby={errors.url ? `${id}-url-err` : `${id}-hint`}
+              onChange={(e) => update({ url: e.target.value })}
+            />
+            <button type="submit" className={`field-btn at-line__send${sending || batch?.running ? ' field-btn--light' : ''}`}>
+              {sending || batch?.running
+                ? t('apiTester.cancel')
+                : batchItems ? t('apiTester.batch.sendAll', { count: batchItems.length }) : t('apiTester.send')}
+            </button>
+          </form>
 
-      <div className="at-under">
-        {errors.url
-          ? <p className="cv-field-error" id={`${id}-url-err`} role="alert">{t(`apiTester.errors.${errors.url}`)}</p>
-          : <p className="at-under__hint" id={`${id}-hint`}>
-            {placeholders.length > 0
-              ? batchItems
-                ? t('apiTester.batch.placeholders', { names: placeholders.map((k) => `{{${k}}}`).join(', ') })
-                : t('apiTester.batch.placeholdersOff', { id: '{{id}}' })
-              : t('apiTester.hint')}
-          </p>}
-        <RequestsMenu
-          current={req}
-          onOpen={(item) => {
-            update({
-              method: item.method,
-              url: item.url,
-              headers: item.headers.map((h) => ({ ...h, id: newRowId() })),
-              ...(item.body !== null ? { bodyText: item.body } : {}),
-            })
-            setRes(null)
-            setBatch(null)
-          }}
-        />
-        <fieldset className="at-via">
-          <legend>{t('apiTester.via.label')}</legend>
-          {['browser', 'server'].map((via) => (
-            <label key={via} className={req.via === via ? 'is-on' : undefined} title={t(`apiTester.via.${via}Title`)}>
-              <input type="radio" name={`${id}-via`} checked={req.via === via} onChange={() => update({ via })} />
-              {t(`apiTester.via.${via}`)}
-            </label>
-          ))}
-        </fieldset>
+          <div className="at-under">
+            {errors.url
+              ? <p className="cv-field-error" id={`${id}-url-err`} role="alert">{t(`apiTester.errors.${errors.url}`)}</p>
+              : <p className="at-under__hint" id={`${id}-hint`}>
+                {placeholders.length > 0
+                  ? batchItems
+                    ? t('apiTester.batch.placeholders', { names: placeholders.map((k) => `{{${k}}}`).join(', ') })
+                    : t('apiTester.batch.placeholdersOff', { id: '{{id}}' })
+                  : t('apiTester.hint')}
+              </p>}
+            <RequestsMenu
+              current={req}
+              onOpen={(item) => {
+                update({
+                  method: item.method,
+                  url: item.url,
+                  headers: item.headers.map((h) => ({ ...h, id: newRowId() })),
+                  ...(item.body !== null ? { bodyText: item.body } : {}),
+                })
+                setRes(null)
+                setBatch(null)
+              }}
+            />
+            <fieldset className="at-via">
+              <legend>{t('apiTester.via.label')}</legend>
+              {['browser', 'server'].map((via) => (
+                <label key={via} className={req.via === via ? 'is-on' : undefined} title={t(`apiTester.via.${via}Title`)}>
+                  <input type="radio" name={`${id}-via`} checked={req.via === via} onChange={() => update({ via })} />
+                  {t(`apiTester.via.${via}`)}
+                </label>
+              ))}
+            </fieldset>
+          </div>
+        </div>
+
+        <div className="at-top__scene">
+          <FormScene names={SCENE_KEYS} fields={sceneFields} focus={focus} status={sceneStatus} frame={SCENE_FRAME} />
+        </div>
       </div>
 
       <div className="at-grid">
@@ -682,7 +739,7 @@ const ApiTester = () => {
           />}
         </section>
       </div>
-    </div>
+    </main>
   )
 }
 

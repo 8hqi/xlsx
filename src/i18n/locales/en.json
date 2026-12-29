@@ -191,7 +191,13 @@
 		"openFile": "Open file",
 		"pasteJson": "Paste JSON",
 		"loadSample": "Load sample data",
-		"emptyGraph": "Load a JSON or Excel file above, or send data here from the Excel to JSON, JSON structure or Test API pages with the <strong>Visualize</strong> button."
+		"emptyGraph": "Load a JSON or Excel file above, or send data here from the Excel to JSON, JSON structure or Test API pages with the <strong>Visualize</strong> button.",
+		"empty": {
+			"title": "Visualize your data",
+			"text": "Open a JSON or Excel file, or paste JSON, to see it as a graph, as database tables or as SQL. Data from the other pages lands here when you choose Open in visualizer.",
+			"fromSql": "Draw a schema from SQL"
+		},
+		"close": "Close"
 	},
 	"graph": {
 		"searchPlaceholder": "Search keys or values…",
@@ -408,6 +414,8 @@
 		}
 	},
 	"apiTester": {
+		"title": "Test an API",
+		"text": "Send a request and read the status, headers and body that come back. Data you send from Excel to JSON lands here as the body.",
 		"method": "Method",
 		"url": "Request URL",
 		"send": "Send",
@@ -570,6 +578,11 @@
 				"tooManyRequests": "too many requests",
 				"unauthorized": "signed out"
 			}
+		},
+		"scene": {
+			"waiting": "waiting…",
+			"noResponse": "no response",
+			"invalid": "invalid JSON"
 		}
 	},
 	"reshape": {

@@ -7,6 +7,8 @@ import { passwordScore } from '../../utils/password'
 import { CloseIcon } from '../Converter/icons'
 import Mascot from '../Mascot'
 import '../Converter/converter.css'
+import '../field.css'
+import '../field-app.css'
 import './account.css'
 
 const MIN_PASSWORD = 8
@@ -353,19 +355,19 @@ const Account = () => {
       .catch(() => setError(true))
   }, [])
 
-  if (error) return <div className="cv ac"><p className="cv-banner cv-banner--error" role="alert">{t('account.errors.load')}</p></div>
+  if (error) return <main className="field cv cv--field ac"><p className="cv-banner cv-banner--error" role="alert">{t('account.errors.load')}</p></main>
   if (!data) return (
-    <div className="cv ac ac-loading" role="status">
+    <main className="field cv cv--field ac ac-loading" role="status">
       <Mascot pose="working" motion="sway" className="ac-loading__mascot" />
       <p className="ac-muted">{t('loading')}</p>
-    </div>
+    </main>
   )
 
   const { user, counts } = data
   const setCount = (key, value) => setData((d) => ({ ...d, counts: { ...d.counts, [key]: value } }))
 
   return (
-    <div className="cv ac">
+    <main className="field cv cv--field ac">
       <header className="ac-hero">
         <div className="ac-hero__inner">
           <div className="ac-hero__who">
@@ -388,7 +390,7 @@ const Account = () => {
           <DeleteAccount counts={counts} />
         </Section>
       </div>
-    </div>
+    </main>
   )
 }
 

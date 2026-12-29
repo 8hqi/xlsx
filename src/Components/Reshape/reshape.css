@@ -1,33 +1,17 @@
-/* JSON structure. Builds on the converter's tokens and controls (converter.css). */
+/* JSON structure. The look of the tools comes from field-app.css; this file only lays out the page. */
 
-/* empty state: braces instead of spreadsheet cells */
-.rs-open__grid {
-	background-image: none;
-}
+/* ------------------------------------------------------------- paste */
 
-.rs-open__grid::before {
-	content: "{ } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \" { } [ ] { } : , { } [ ] \" \"";
-	position: absolute;
-	inset: -1rem;
-	font-family: var(--font-code);
-	font-size: 2.25rem;
-	line-height: 1.6;
-	letter-spacing: 0.9em;
-	word-spacing: 0.4em;
-	color: #e6eaf2;
-	overflow: hidden;
-}
-
-.cv.is-dragging .rs-open__grid::before {
-	color: var(--pick-strong);
-}
-
-.rs-paste {
+.cv.rs .rs-paste {
 	display: grid;
 	gap: 0.75rem;
-	width: min(36rem, 80vw);
-	margin: 1.5rem auto 0;
-	text-align: start;
+	margin-top: 2rem;
+	padding: 1.25rem;
+}
+
+.rs .rs-paste__label {
+	font-size: 0.875rem;
+	font-weight: 600;
 }
 
 .rs .rs-paste__area {
@@ -36,15 +20,16 @@
 	padding: 0.875rem 1rem;
 	font: 0.8125rem/1.6 var(--font-code);
 	color: var(--ink);
-	background: var(--surface);
-	border: 1px solid var(--line);
-	border-radius: 10px;
+	background: var(--paper);
+	border: 2px solid var(--line);
+	border-radius: 0.625rem;
 	resize: vertical;
 }
 
-.rs .rs-paste__area:focus-visible {
+.rs .rs-paste__area:focus {
+	outline: none;
 	border-color: var(--cobalt);
-	outline-offset: 0;
+	box-shadow: 0 0 0 4px rgba(47, 69, 216, 0.16);
 }
 
 .rs .rs-paste__area[aria-invalid="true"] {
@@ -53,19 +38,27 @@
 
 .rs-paste__actions {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: flex-end;
-	gap: 0.5rem;
+	gap: 0.75rem;
 }
 
-.rs-file__icon {
-	font: 700 0.9375rem/1 var(--font-code);
+/* white would vanish on the white card */
+.cv.rs .rs-paste .field-btn--light {
+	background: #dbe2ff;
 }
 
-/* keys | preview */
+.cv.rs .rs-paste .field-btn--light:hover {
+	background: #c6d0ff;
+}
+
+/* the whole page is the drop target */
+/* ------------------------------------------------------------- keys | preview */
+
 .rs-grid {
 	display: grid;
 	grid-template-columns: minmax(20rem, 28rem) minmax(0, 1fr);
-	gap: 1rem;
+	gap: 1.5rem;
 	align-items: start;
 }
 
@@ -75,21 +68,26 @@
 }
 
 .rs .cv-keys__root {
-	max-height: calc(100vh - 16rem);
+	max-height: calc(100vh - 17rem);
 }
 
 .rs .rs-code {
-	max-height: calc(100vh - 13rem);
+	max-height: calc(100vh - 14rem);
 	min-height: 24rem;
+	border-radius: 0 0 1.25rem 1.25rem;
 }
 
 .rs .cv-canvas {
-	height: calc(100vh - 13rem);
+	height: calc(100vh - 14rem);
 }
 
-@media (max-width: 960px) {
+.rs .cv-canvas .flow-canvas {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
+@media (max-width: 60rem) {
 	.rs-grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.rs-grid__keys {

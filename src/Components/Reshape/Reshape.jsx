@@ -10,7 +10,8 @@ import { Tables } from '../Converter/Preview'
 import { highlightJson } from '../JsonCode'
 import { UndoIcon } from '../Converter/icons'
 import Mascot from '../Mascot'
-import LiveScene from '../LiveScene'
+import FormScene from '../scene3d/FormScene'
+import { OBJECT_FRAME, OBJECT_SLOTS, objectScene } from '../scene3d/objectScene'
 import {
   groupNodes,
   includedCount,
@@ -30,6 +31,8 @@ import { applyJsonMapping, getPath, inferShape, normalizeInput, originOf, presen
 import { parseJsonBody } from '../../utils/http'
 import { useSessionState } from '../../utils/useSessionState'
 import '../Converter/converter.css'
+import '../field.css'
+import '../field-app.css'
 import './reshape.css'
 
 const PREVIEW_ITEMS = 20
@@ -57,23 +60,30 @@ const OpenJson = ({ onText, onSample, error, setError }) => {
     onText(text, t('reshape.pasted'))
   }
 
+  // the scene shows the sample, then the pasted JSON once it reads; it keeps the last one that did
+  const parsed = useMemo(() => (pasting && text.trim() ? parseJsonBody(text) : null), [pasting, text])
+  const valid = parsed?.ok && parsed.value !== undefined
+  const lastValid = useRef(SAMPLE)
+  if (valid) lastValid.current = parsed.value
+  if (!pasting) lastValid.current = SAMPLE
+  const first = Array.isArray(lastValid.current) ? lastValid.current[0] : lastValid.current
+  const scene = objectScene(first, t)
+  const status = error ? 'error' : valid ? 'success' : 'idle'
+
   return (
-    <section className="cv-open rs-open">
-      <LiveScene count={12} seed={9} />
-      <div className="cv-open__grid rs-open__grid" aria-hidden="true" />
-      <div className="cv-open__body">
-        <Mascot pose="main" motion="peek" className="cv-open__mascot" />
-        <h1 className="cv-open__title">{t('reshape.empty.title')}</h1>
-        <p className="cv-open__text">{t('reshape.empty.text')}</p>
+    <section className="field-open">
+      <div className="field-open__intro">
+        <h1 className="field-title">{t('reshape.empty.title')}</h1>
+        <p className="field-text">{t('reshape.empty.text')}</p>
 
         {!pasting
-          ? <div className="cv-open__actions">
-            <button type="button" className="cv-btn cv-btn--primary" onClick={() => input.current?.click()}>{t('reshape.empty.choose')}</button>
-            <button type="button" className="cv-btn" onClick={() => { setPasting(true); setError('') }}>{t('reshape.empty.paste')}</button>
-            <button type="button" className="cv-btn cv-btn--quiet" onClick={onSample}>{t('converter.empty.sample')}</button>
+          ? <div className="field-actions field-open__actions">
+            <button type="button" className="field-btn" onClick={() => input.current?.click()}>{t('reshape.empty.choose')}</button>
+            <button type="button" className="field-btn field-btn--light" onClick={() => { setPasting(true); setError('') }}>{t('reshape.empty.paste')}</button>
+            <button type="button" className="field-open__sample" onClick={onSample}>{t('converter.empty.sample')}</button>
           </div>
-          : <form className="rs-paste" onSubmit={usePasted}>
-            <label htmlFor={`${id}-json`} className="visually-hidden">{t('reshape.empty.paste')}</label>
+          : <form className="field-card rs-paste" onSubmit={usePasted}>
+            <label htmlFor={`${id}-json`} className="rs-paste__label">{t('reshape.empty.paste')}</label>
             <textarea
               id={`${id}-json`}
               className="rs-paste__area"
@@ -83,16 +93,23 @@ const OpenJson = ({ onText, onSample, error, setError }) => {
               autoFocus
               placeholder={'[\n  { "id": 1, "name": "Amina" }\n]'}
               aria-invalid={error ? true : undefined}
+              aria-describedby={error ? `${id}-error` : undefined}
               onChange={(e) => { setText(e.target.value); setError('') }}
             />
             <div className="rs-paste__actions">
-              <button type="button" className="cv-btn cv-btn--quiet" onClick={() => { setPasting(false); setError('') }}>{t('apiTester.cancel')}</button>
-              <button type="submit" className="cv-btn cv-btn--primary" disabled={!text.trim()}>{t('reshape.empty.usePasted')}</button>
+              <button type="button" className="field-btn field-btn--light" onClick={() => { setPasting(false); setError('') }}>{t('apiTester.cancel')}</button>
+              <button type="submit" className="field-btn" disabled={!text.trim()}>{t('reshape.empty.usePasted')}</button>
             </div>
           </form>}
 
-        {error && <p className="cv-open__error" role="alert">{error}</p>}
+        {error && <p className="field-open__error" id={`${id}-error`} role="alert">{error}</p>}
       </div>
+
+      <div className="field-open__scene">
+        <Mascot pose={error ? 'error' : 'main'} motion="none" className="field-open__mascot" />
+        <FormScene names={OBJECT_SLOTS} labels={scene.labels} fields={scene.fields} focus={null} status={status} frame={OBJECT_FRAME} />
+      </div>
+
       <input ref={input} type="file" hidden accept=".json,application/json"
         onChange={(e) => {
           const file = e.target.files?.[0]
@@ -375,7 +392,7 @@ const Reshape = () => {
   const keyCount = shape ? includedCount(shape) : 0
 
   return (
-    <div className={`cv rs${dragging ? ' is-dragging' : ''}`} {...dropHandlers}>
+    <main className={`field cv cv--field rs${work ? '' : ' rs--empty'}${dragging ? ' is-dragging' : ''}`} {...dropHandlers}>
       {dragging && <div className="cv-dropveil" aria-hidden="true"><span>{t('converter.empty.dropHere')}</span></div>}
 
       {!work
@@ -459,7 +476,7 @@ const Reshape = () => {
             />
           </div>
         </>}
-    </div>
+    </main>
   )
 }
 

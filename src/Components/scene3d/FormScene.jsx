@@ -14,14 +14,16 @@ const WIDE = "(min-width: 60.01rem)";
  * @param fields  { key: text } for the keys shown now
  * @param focus   key of the field in use
  * @param status  idle | error | success
+ * @param frame   optional { w, h, y } the camera keeps in view
+ * @param labels  optional { key: text } written on the key tiles instead of the keys
  */
-const FormScene = ({ names, fields, focus, status }) => {
+const FormScene = ({ names, fields, focus, status, frame, labels }) => {
   const latest = useRef(null);
-  latest.current = { fields, focus, status };
+  latest.current = { fields, focus, status, labels };
 
   const { boxRef, canvasRef, sceneRef, state, mounted } = useScene(async ({ canvas, still }) => {
     const { createJsonObject } = await import("./jsonObject");
-    const scene = createJsonObject({ canvas, still, names });
+    const scene = createJsonObject({ canvas, still, names, view: frame });
     scene.update(latest.current);
     return scene;
   }, { media: WIDE });

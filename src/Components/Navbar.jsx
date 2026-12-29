@@ -17,9 +17,13 @@ const LINKS = [
   ['/support', 'nav.contactUs'],
 ]
 
-const Navbar = ({ username, onField = false }) => {
+// app pages drawn on the periwinkle field (field.css)
+const FIELD_PAGES = ['/excel-to-json', '/json-structure', '/test-api', '/visualizer', '/account']
+
+const Navbar = ({ username, onField: field = false }) => {
   const { t } = useTranslation()
   const pathname = usePathname()
+  const onField = field || FIELD_PAGES.includes(pathname)
 
   const logOut = async (e) => {
     e.preventDefault()

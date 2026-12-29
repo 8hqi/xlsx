@@ -9,7 +9,8 @@ import Actions from './Actions'
 import MappingsMenu from './MappingsMenu'
 import { FileIcon, UndoIcon } from './icons'
 import Mascot from '../Mascot'
-import LiveScene from '../LiveScene'
+import FormScene from '../scene3d/FormScene'
+import { OBJECT_FRAME, OBJECT_SLOTS, objectScene } from '../scene3d/objectScene'
 import {
   EXCEL_EXTENSIONS,
   buildJson,
@@ -38,6 +39,8 @@ import {
 import { wrapOutput } from '../../utils/output'
 import { useSessionState } from '../../utils/useSessionState'
 import './converter.css'
+import '../field.css'
+import '../field-app.css'
 
 const DEFAULT_OUTPUT = { root: 'array', rootKey: 'data' }
 
@@ -59,28 +62,34 @@ const SAMPLE = {
 
 // ------------------------------------------------------------------ empty state
 
+// the first row of the sample, as the JSON object it becomes
+const SAMPLE_OBJECT = Object.fromEntries(SAMPLE.sheets[0].columns.map((c, i) => [c.name, SAMPLE.sheets[0].rows[0][i]]))
+
 const OpenFile = ({ onFile, onSample, error, reading }) => {
   const { t } = useTranslation()
   const input = useRef(null)
+  const scene = objectScene(SAMPLE_OBJECT, t)
   return (
-    <section className="cv-open">
-      <LiveScene count={12} seed={2} />
-      <div className="cv-open__grid" aria-hidden="true" />
-      <div className="cv-open__body">
-        <Mascot pose="empty" motion="peek" className="cv-open__mascot cv-open__mascot--wide" />
-        <h1 className="cv-open__title">{t('converter.empty.title')}</h1>
-        <p className="cv-open__text">{t('converter.empty.text')}</p>
-        <div className="cv-open__actions">
-          <button type="button" className="cv-btn cv-btn--primary" onClick={() => input.current?.click()} disabled={reading}>
+    <section className="field-open">
+      <div className="field-open__intro">
+        <h1 className="field-title">{t('converter.empty.title')}</h1>
+        <p className="field-text">{t('converter.empty.text')}</p>
+        <div className="field-actions field-open__actions">
+          <button type="button" className="field-btn" onClick={() => input.current?.click()} disabled={reading}>
             {t('converter.empty.choose')}
           </button>
-          <button type="button" className="cv-btn" onClick={onSample} disabled={reading}>
+          <button type="button" className="field-open__sample" onClick={onSample} disabled={reading}>
             {t('converter.empty.sample')}
           </button>
         </div>
-        <p className="cv-open__formats" dir="ltr">{EXCEL_EXTENSIONS.join('  ')}</p>
-        {reading && <p className="cv-open__status" role="status">{t('converter.empty.reading', { name: reading })}</p>}
-        {error && <p className="cv-open__error" role="alert">{error}</p>}
+        <p className="field-open__formats" dir="ltr">{EXCEL_EXTENSIONS.map((ext) => <span key={ext}>{ext}</span>)}</p>
+        {reading && <p className="field-open__status" role="status">{t('converter.empty.reading', { name: reading })}</p>}
+        {error && <p className="field-open__error" role="alert">{error}</p>}
+      </div>
+      <div className="field-open__scene">
+        <Mascot pose={error ? 'error' : 'empty'} motion="none" className="field-open__mascot" />
+        <FormScene names={OBJECT_SLOTS} labels={scene.labels} fields={scene.fields} focus={null}
+          status={error ? 'error' : 'idle'} frame={OBJECT_FRAME} />
       </div>
       <input
         ref={input}
@@ -324,7 +333,7 @@ const Converter = () => {
   const fileInput = useRef(null)
 
   return (
-    <div className={`cv${dragging ? ' is-dragging' : ''}`} {...dropHandlers}>
+    <main className={`field cv cv--field${dragging ? ' is-dragging' : ''}`} {...dropHandlers}>
       {dragging && <div className="cv-dropveil" aria-hidden="true"><span>{t('converter.empty.dropHere')}</span></div>}
 
       {!work
@@ -423,7 +432,7 @@ const Converter = () => {
               </div>
             </div>}
         </>}
-    </div>
+    </main>
   )
 }
 

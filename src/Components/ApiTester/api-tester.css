@@ -1,4 +1,13 @@
-/* API tester. Builds on the converter's tokens and controls (converter.css). */
+/* API tester. Sits on the periwinkle field of the home and contact pages (field.css);
+   the controls come from converter.css. The request is mirrored by a 3D JSON object, as on the contact page. */
+
+.cv.at {
+	min-height: 0;
+	padding: 0 var(--field-gutter) 3rem;
+	font-size: 0.9375rem;
+	color: var(--ink);
+	background: none;
+}
 
 .at {
 	--get: #0f7b55;
@@ -21,20 +30,50 @@
 .at-method--patch { --m: var(--patch); }
 .at-method--delete { --m: var(--delete); }
 
+/* ------------------------------------------------------------------ top */
+
+/* title and request line on the start side, the request as a 3D object on the end side */
+.at-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 0 2rem;
+	align-items: end;
+	padding-top: 1rem;
+}
+
+.at-top__main {
+	padding-bottom: 1.5rem;
+}
+
+.cv .at-title {
+	font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+}
+
+.cv .at-lead {
+	max-width: 36rem;
+	margin: 0.875rem 0 1.75rem;
+	font-size: 1.0625rem;
+}
+
+.at-top__scene {
+	display: flex;
+	height: clamp(18rem, 26vw, 23rem);
+}
+
 /* ------------------------------------------------------------ request line */
 
+/* one white tile, pressed into the field like the buttons */
 .at-line {
 	display: flex;
 	align-items: stretch;
-	min-height: 3.5rem;
+	min-height: 4rem;
 	background: var(--surface);
-	border: 1px solid var(--line);
-	border-radius: 12px;
+	border-radius: 1rem;
+	box-shadow: 0 6px 0 var(--edge);
 }
 
 .at-line:focus-within {
-	border-color: var(--cobalt);
-	box-shadow: 0 0 0 3px var(--pick-strong);
+	box-shadow: 0 6px 0 var(--edge), 0 0 0 3px var(--cobalt);
 }
 
 .at .at-line__method {
@@ -46,13 +85,13 @@
 	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%235b6478' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
 	border: 0;
 	border-inline-end: 1px solid var(--line);
-	border-radius: 11px 0 0 11px;
+	border-radius: 1rem 0 0 1rem;
 	appearance: none;
 	cursor: pointer;
 }
 
 [dir="rtl"] .at .at-line__method {
-	border-radius: 0 11px 11px 0;
+	border-radius: 0 1rem 1rem 0;
 	background-position: left 0.75rem center;
 	padding: 0 1.125rem 0 2rem;
 }
@@ -65,14 +104,14 @@
 	flex: 1 1 auto;
 	min-width: 0;
 	padding: 0 1rem;
-	font: 500 1rem/1 var(--font-code);
+	font: 500 1.0625rem/1 var(--font-code);
 	color: var(--ink);
 	background: transparent;
 	border: 0;
 }
 
 .at .at-line__url::placeholder {
-	color: #9aa3b5;
+	color: #8c95ab;
 }
 
 .at .at-line__url:focus-visible,
@@ -85,11 +124,29 @@
 	background: var(--danger-bg);
 }
 
-.at .at-line__send {
-	min-width: 7rem;
-	justify-content: center;
-	margin: 0.4375rem;
-	font-size: 0.9375rem;
+/* the field button, pressed inside the tile */
+.field .at-line__send {
+	flex: none;
+	min-width: 7.5rem;
+	min-height: 0;
+	margin: 0.5rem 0.5rem 0.75rem;
+	padding: 0 1.25rem;
+	border-radius: 0.625rem;
+	box-shadow: 0 4px 0 var(--cobalt-deep);
+}
+
+.field .at-line__send.field-btn--light {
+	background: #dbe2ff;
+	box-shadow: 0 4px 0 var(--edge);
+}
+
+.field .at-line__send.field-btn--light:hover {
+	background: #c6d0ff;
+}
+
+.field .at-line__send:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 var(--cobalt-deep);
 }
 
 .at-under {
@@ -98,12 +155,17 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.5rem 1rem;
-	margin: 0.5rem 0.25rem 1rem;
+	margin: 1rem 0.25rem 0;
 }
 
 .at-under__hint {
-	font-size: 0.8125rem;
-	color: var(--muted);
+	flex: 1 1 100%;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.at-under .cv-field-error {
+	flex: 1 1 100%;
 }
 
 .at-under .cv-field-error {
@@ -117,10 +179,10 @@
 	gap: 0.25rem;
 	margin: 0;
 	padding: 0.1875rem;
-	font-size: 0.8125rem;
-	background: var(--head);
+	font-size: 0.875rem;
+	background: rgba(255, 255, 255, 0.4);
 	border: 0;
-	border-radius: 8px;
+	border-radius: 0.625rem;
 }
 
 .at-via legend {
@@ -129,23 +191,22 @@
 	margin: 0 0.5rem 0 0.375rem;
 	padding: 0;
 	font-size: inherit;
-	color: var(--muted);
+	color: var(--ink-soft);
 }
 
 .at-via label {
 	position: relative;
 	margin: 0;
-	padding: 0.25rem 0.625rem;
-	font-weight: 500;
-	color: var(--muted);
-	border-radius: 6px;
+	padding: 0.3125rem 0.75rem;
+	font-weight: 600;
+	color: var(--ink-soft);
+	border-radius: 0.4375rem;
 	cursor: pointer;
 }
 
 .at-via label.is-on {
-	color: var(--ink);
-	background: var(--surface);
-	box-shadow: 0 1px 2px rgba(23, 32, 54, 0.12);
+	color: #ffffff;
+	background: var(--cobalt);
 }
 
 .at-via input {
@@ -155,7 +216,8 @@
 }
 
 .at-via label:focus-within {
-	outline: 2px solid var(--cobalt);
+	outline: 3px solid var(--cobalt-deep);
+	outline-offset: 2px;
 }
 
 /* -------------------------------------------------------------- panels */
@@ -163,19 +225,34 @@
 .at-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 1rem;
+	gap: 1.5rem;
 	align-items: stretch;
+	margin-top: 1.25rem;
 }
 
-.at-req,
-.at-resp {
+/* white cards with the edge of the contact card */
+.cv.at .at-req,
+.cv.at .at-resp {
 	display: flex;
 	flex-direction: column;
 	min-height: min(70vh, 44rem);
+	border: 0;
+	border-radius: 1.25rem;
+	box-shadow: 0 8px 0 var(--edge);
+}
+
+.at-panel-head {
+	padding-inline: 1.25rem;
 }
 
 .at-panel-head {
 	padding-block: 0;
+}
+
+/* the sloth sits in the 3D object on wide screens */
+.at-idle .at-state__mascot,
+.at-fail .at-state__mascot {
+	display: none;
 }
 
 .at-badge {
@@ -256,7 +333,7 @@
 .at-editor .cm-editor {
 	height: 100%;
 	font-size: 0.8125rem;
-	border-radius: 0 0 11px 11px;
+	border-radius: 0 0 1.25rem 1.25rem;
 }
 
 .at-editor .cm-scroller {
@@ -423,7 +500,7 @@
 	color: var(--tone);
 	background: var(--tone-bg);
 	border-bottom: 1px solid var(--cell-line);
-	border-radius: 11px 11px 0 0;
+	border-radius: 1.25rem 1.25rem 0 0;
 }
 
 .at-status.is-success { --tone: var(--ok); --tone-bg: var(--ok-bg); }
@@ -612,7 +689,28 @@
 .at-history__status.is-client { color: var(--warn); }
 .at-history__status.is-server { color: var(--danger); }
 
+/* the dark code of the home page, rounded with its card */
+.at .at-res__code {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
 /* --------------------------------------------------------------- narrow */
+
+/* same width as the contact page: the 3D object is not loaded, the sloth comes back in the card */
+@media (max-width: 60rem) {
+	.at-top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.at-top__scene {
+		display: none;
+	}
+
+	.at-idle .at-state__mascot,
+	.at-fail .at-state__mascot {
+		display: block;
+	}
+}
 
 @media (max-width: 1000px) {
 	.at-grid {
@@ -633,7 +731,7 @@
 	.at .at-line__method {
 		width: 6.5rem;
 		min-height: 3rem;
-		border-radius: 11px 0 0 0;
+		border-radius: 1rem 0 0 0;
 	}
 
 	.at .at-line__url {
@@ -641,9 +739,10 @@
 		min-height: 3rem;
 	}
 
-	.at .at-line__send {
+	.field .at-line__send {
 		flex: 1 1 100%;
-		margin: 0 0.4375rem 0.4375rem;
+		min-height: 2.875rem;
+		margin: 0 0.5rem 0.75rem;
 	}
 
 	.at-auth__pair {
@@ -719,7 +818,7 @@
 	padding: 1rem 1.25rem 0.875rem;
 	background: var(--key-bg);
 	border-bottom: 1px solid var(--cell-line);
-	border-radius: 11px 11px 0 0;
+	border-radius: 1.25rem 1.25rem 0 0;
 }
 
 .at-batch__head.is-done { background: var(--ok-bg); }

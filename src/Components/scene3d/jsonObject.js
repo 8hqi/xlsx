@@ -8,10 +8,11 @@ const KEY = { w: 1.75, h: 0.56 }
 const VALUE = { w: 3.2, h: 0.56 }
 const SLOTH = { h: 2.3, ratio: { main: 652 / 800, error: 651 / 800, success: 781 / 800 } }
 
-const shorten = (text) => (text.length > 30 ? `${text.slice(0, 29)}…` : text)
+const shorten = (text, max = 30) => (text.length > max ? `${text.slice(0, max - 1)}…` : text)
 
-export const createJsonObject = ({ canvas, still, names }) => {
-  const stage = createStage(canvas, { w: 7.4, h: 5.7, y: 0.55 })
+// view: what the camera keeps in view, see createStage; a short box needs more room around the object
+export const createJsonObject = ({ canvas, still, names, view = { w: 7.4, h: 5.7, y: 0.55 } }) => {
+  const stage = createStage(canvas, view)
   const { root } = stage
 
   const moving = [] // { object, now: {x, y, z, s, sy}, goal }
@@ -27,6 +28,7 @@ export const createJsonObject = ({ canvas, still, names }) => {
   const braces = [-1, 1].map((side) => add(stage.brace(side), { x: side * 2.85 }))
   const rows = names.map((name) => ({
     name,
+    label: name,
     text: '',
     key: add(stage.tile(name, 'cobalt', KEY), { x: -1.68, s: 0 }),
     value: add(stage.tile('', 'pale', VALUE), { x: 0.88, s: 0 }),
@@ -86,7 +88,8 @@ export const createJsonObject = ({ canvas, still, names }) => {
 
   return {
     // fields: { name: text } for the fields of the form, in any order; focus: name of the field in use
-    update: ({ fields, focus, status: next }) => {
+    // labels: optional { name: text } written on the key tiles instead of the names
+    update: ({ fields, focus, status: next, labels }) => {
       const shown = rows.filter((row) => row.name in fields)
       const height = shown.length * ROW
       const middle = -0.75
@@ -95,6 +98,11 @@ export const createJsonObject = ({ canvas, still, names }) => {
         const present = row.name in fields
         const y = middle + height / 2 - (line + 0.5) * ROW
         if (present) line++
+        const label = labels?.[row.name] ?? row.name
+        if (label !== row.label) {
+          row.label = label
+          row.key.object.userData.setText(shorten(label, 14)) // key tiles are narrower
+        }
         const text = fields[row.name] ?? ''
         if (text !== row.text) {
           row.text = text

@@ -2,10 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
+// with the route, so the header and the field show before the tester loads
+import "@/Components/field.css";
 
 const Loading = () => {
 	const { t } = useTranslation();
-	return <p className="p-3">{t("loading")}</p>;
+	return <main className="field"><p className="field-loading">{t("loading")}</p></main>;
 };
 
 // browser only: the request is kept in sessionStorage

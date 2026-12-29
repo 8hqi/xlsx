@@ -191,7 +191,13 @@
 		"openFile": "Ouvrir un fichier",
 		"pasteJson": "Coller du JSON",
 		"loadSample": "Charger des données d'exemple",
-		"emptyGraph": "Chargez un fichier JSON ou Excel ci-dessus, ou envoyez des données ici depuis les pages Excel vers JSON, Structure JSON ou Tester une API avec le bouton <strong>Visualiser</strong>."
+		"emptyGraph": "Chargez un fichier JSON ou Excel ci-dessus, ou envoyez des données ici depuis les pages Excel vers JSON, Structure JSON ou Tester une API avec le bouton <strong>Visualiser</strong>.",
+		"empty": {
+			"title": "Visualisez vos données",
+			"text": "Ouvrez un fichier JSON ou Excel, ou collez du JSON, pour le voir en graphe, en tables de base de données ou en SQL. Les données des autres pages arrivent ici quand vous choisissez Ouvrir dans le visualiseur.",
+			"fromSql": "Dessiner un schéma depuis du SQL"
+		},
+		"close": "Fermer"
 	},
 	"graph": {
 		"searchPlaceholder": "Rechercher des clés ou des valeurs…",
@@ -408,6 +414,8 @@
 		}
 	},
 	"apiTester": {
+		"title": "Tester une API",
+		"text": "Envoyez une requête et lisez le statut, les en-têtes et le corps de la réponse. Les données envoyées depuis Excel vers JSON arrivent ici comme corps.",
 		"method": "Méthode",
 		"url": "URL de la requête",
 		"send": "Envoyer",
@@ -570,6 +578,11 @@
 				"tooManyRequests": "trop de requêtes",
 				"unauthorized": "déconnecté"
 			}
+		},
+		"scene": {
+			"waiting": "en attente…",
+			"noResponse": "aucune réponse",
+			"invalid": "JSON invalide"
 		}
 	},
 	"reshape": {

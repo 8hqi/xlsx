@@ -116,6 +116,12 @@ body:has(.field) {
 	box-shadow: 0 8px 0 var(--edge);
 }
 
+/* while a page of the field loads */
+.field .field-loading {
+	padding: 1.5rem var(--field-gutter);
+	color: var(--ink-soft);
+}
+
 /* the header sits on the field on these pages */
 .app-nav.app-nav--field {
 	max-width: 100rem;

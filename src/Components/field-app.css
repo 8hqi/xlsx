@@ -1,0 +1,641 @@
+/* The tools of the app on the periwinkle field of the home and contact pages (field.css).
+   Put cv--field next to cv: the controls of converter.css are restyled here, the other pages keep them.
+   Cobalt is for keys and actions, white for values, ochre for structure, as in the 3D scenes. */
+
+.cv.cv--field {
+	min-height: 0;
+	padding: 0.5rem var(--field-gutter) 3rem;
+	font-size: 0.9375rem;
+	color: var(--ink);
+	background: none;
+}
+
+/* ------------------------------------------------------------- empty state */
+
+/* text and actions on the start side, the first item as a 3D object on the end side */
+.field-open {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0 2rem;
+	align-items: center;
+	min-height: calc(100vh - 8rem);
+}
+
+.field-open__intro {
+	max-width: 38rem;
+	padding-block: 2rem;
+}
+
+.cv--field .field-open__actions {
+	align-items: center;
+}
+
+/* a link-like action: the sample is a way in, not the main one */
+.cv--field .field-open__sample {
+	padding: 0.5rem 0;
+	font: 600 1rem/1.2 var(--font-ui);
+	color: var(--cobalt-deep);
+	background: none;
+	border: 0;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.25em;
+	cursor: pointer;
+}
+
+.cv--field .field-open__sample:hover {
+	color: var(--ink);
+	text-decoration-thickness: 3px;
+}
+
+.field-open__scene {
+	position: relative;
+	display: flex;
+	height: min(36rem, calc(100vh - 10rem));
+	min-height: 26rem;
+}
+
+/* the sloth sits on the 3D object; it stands alone where the object is not loaded */
+.field-open__mascot {
+	display: none;
+}
+
+.cv--field .field-open__error {
+	max-width: 34rem;
+	margin: 1.25rem 0 0;
+	padding: 0.75rem 1rem;
+	font-weight: 600;
+	color: var(--danger);
+	background: #ffffff;
+	border-radius: 0.75rem;
+	box-shadow: 0 4px 0 var(--edge);
+}
+
+.cv.cv--field.is-dragging {
+	outline: 3px dashed var(--cobalt-deep);
+	outline-offset: -0.75rem;
+	border-radius: 1.5rem;
+}
+
+/* ------------------------------------------------------------- file bar */
+
+.cv--field .cv-bar {
+	margin: 0.5rem 0 1.5rem;
+}
+
+.cv--field .cv-bar__edit {
+	flex-wrap: wrap;
+}
+
+/* the braces of the file, a cobalt key tile */
+.cv--field .cv-file__icon {
+	width: 3rem;
+	height: 3rem;
+	font: 700 1rem/1 var(--font-code);
+	border-radius: 0.75rem;
+	box-shadow: 0 4px 0 var(--cobalt-deep);
+}
+
+.cv.cv--field .cv-file__name {
+	font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+	letter-spacing: -0.02em;
+}
+
+.cv--field .cv-file__meta {
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.cv--field .cv-bar .cv-link {
+	color: var(--cobalt-deep);
+}
+
+/* secondary actions: light tiles on the field, white once pointed at */
+.cv.cv--field .cv-bar .cv-btn--quiet {
+	min-height: 2.5rem;
+	padding: 0 0.875rem;
+	font-weight: 600;
+	color: var(--ink);
+	background: rgba(255, 255, 255, 0.42);
+	border: 0;
+	border-radius: 0.625rem;
+	transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cv.cv--field .cv-bar .cv-btn--quiet:hover:not(:disabled):not(.is-disabled),
+.cv.cv--field .cv-bar .cv-btn--quiet[aria-expanded="true"] {
+	color: var(--ink);
+	background: #ffffff;
+	box-shadow: 0 3px 0 var(--edge);
+}
+
+/* nothing to undo or reset: the tile fades into the field */
+.cv.cv--field .cv-bar .cv-btn--quiet:disabled,
+.cv.cv--field .cv-bar .cv-btn--quiet.is-disabled {
+	color: var(--ink-soft);
+	background: transparent;
+	opacity: 0.55;
+}
+
+.cv.cv--field .cv-bar__edit {
+	gap: 0.5rem;
+}
+
+.cv.cv--field .cv-actions {
+	gap: 0.625rem;
+}
+
+/* the main actions: pressed tiles, like the field buttons */
+.cv.cv--field .cv-actions > .cv-btn:not(.cv-btn--quiet),
+.cv.cv--field .cv-split {
+	border-radius: 0.625rem;
+	box-shadow: 0 3px 0 var(--edge);
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cv.cv--field .cv-actions .cv-btn:not(.cv-btn--quiet) {
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 0.625rem;
+}
+
+.cv.cv--field .cv-actions > .cv-btn:not(.cv-btn--quiet):hover:not(:disabled) {
+	background: #eef1ff;
+}
+
+.cv.cv--field .cv-actions > .cv-btn:not(.cv-btn--quiet):active:not(:disabled) {
+	transform: translateY(2px);
+	box-shadow: 0 1px 0 var(--edge);
+}
+
+/* download and its formats are one tile: one edge, one shape, a hairline between them */
+.cv.cv--field .cv-split {
+	box-shadow: 0 3px 0 var(--cobalt-deep);
+}
+
+.cv.cv--field .cv-split:has(.cv-btn:active:not(:disabled)) {
+	transform: translateY(2px);
+	box-shadow: 0 1px 0 var(--cobalt-deep);
+}
+
+.cv.cv--field .cv-split:has(.cv-split__main:disabled) {
+	box-shadow: none;
+	opacity: 0.55;
+}
+
+.cv.cv--field .cv-split .cv-btn:disabled,
+.cv.cv--field .cv-split .cv-btn.is-disabled {
+	opacity: 1;
+}
+
+.cv.cv--field .cv-actions .cv-split .cv-split__main {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.cv.cv--field .cv-actions .cv-split .cv-split__more {
+	min-width: 2.5rem;
+	padding: 0 0.625rem;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+[dir="rtl"] .cv.cv--field .cv-actions .cv-split .cv-split__more {
+	box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.cv.cv--field .cv-split .cv-btn--primary:hover:not(:disabled):not(.is-disabled),
+.cv.cv--field .cv-menu[open] .cv-split__more {
+	background: var(--cobalt-hover);
+}
+
+/* the menus open as white cards with the field edge */
+.cv.cv--field .cv-menu__list,
+.cv.cv--field .cv-pop {
+	border: 0;
+	border-radius: 1rem;
+	box-shadow: 0 6px 0 var(--edge), 0 20px 40px rgba(27, 42, 138, 0.18);
+}
+
+.cv.cv--field .cv-menu__list {
+	top: calc(100% + 0.625rem);
+	padding: 0.5rem;
+}
+
+.cv.cv--field .cv-menu__item {
+	padding: 0.625rem 0.75rem;
+	border-radius: 0.625rem;
+}
+
+.cv.cv--field .cv-menu__item:hover,
+.cv.cv--field .cv-menu__item:focus-visible {
+	background: #eef1ff;
+}
+
+/* ------------------------------------------------------------- dropdowns */
+
+.cv.cv--field .cv-select-label {
+	gap: 0.625rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--ink-soft);
+}
+
+.cv.cv--field .cv-select,
+.cv--field .form-select {
+	height: 2.5rem;
+	min-height: 2.5rem;
+	padding: 0 2.25rem 0 0.875rem;
+	font: 600 0.875rem/1 var(--font-ui);
+	color: var(--ink);
+	background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%232f45d8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+	border: 2px solid #dbe2ff;
+	border-radius: 0.625rem;
+	appearance: none;
+	cursor: pointer;
+	transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+[dir="rtl"] .cv.cv--field .cv-select {
+	padding: 0 0.875rem 0 2.25rem;
+	background-position: left 0.75rem center;
+}
+
+.cv.cv--field .cv-select:hover,
+.cv--field .form-select:hover {
+	border-color: #aab4ff;
+	background-color: #f6f7ff;
+}
+
+.cv.cv--field .cv-select:focus,
+.cv--field .form-select:focus {
+	outline: none;
+	border-color: var(--cobalt);
+	box-shadow: 0 0 0 3px rgba(47, 69, 216, 0.16);
+}
+
+.cv.cv--field .cv-select:focus-visible {
+	outline: 3px solid var(--cobalt-deep);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.cv.cv--field .cv-root__key {
+	height: 2.5rem;
+	border: 2px solid #dbe2ff;
+	border-radius: 0.625rem;
+}
+
+.cv.cv--field .cv-root__key:focus {
+	border-color: var(--cobalt);
+	outline: none;
+}
+
+.cv--field .cv-actions__sep {
+	background: rgba(23, 32, 54, 0.2);
+}
+
+.cv.cv--field .cv-banner {
+	border: 0;
+	border-radius: 0.75rem;
+	box-shadow: 0 4px 0 var(--edge);
+}
+
+/* the formats a page reads, under its actions */
+.cv--field .field-open__formats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin: 1.5rem 0 0;
+	font: 600 0.875rem/1.4 var(--font-code);
+	color: var(--ink-soft);
+}
+
+.cv--field .field-open__status {
+	margin: 1rem 0 0;
+	font-weight: 600;
+	color: var(--cobalt-deep);
+}
+
+.cv--field .field-open__sample:disabled {
+	opacity: 0.55;
+	cursor: progress;
+}
+
+/* ------------------------------------------------------------- panels */
+
+/* white cards with the edge of the contact card */
+.cv.cv--field .cv-panel {
+	border: 0;
+	border-radius: 1.25rem;
+	box-shadow: 0 8px 0 var(--edge);
+}
+
+.cv.cv--field .cv-panel__head {
+	padding-inline: 1.25rem;
+}
+
+.cv.cv--field .cv-panel__title {
+	font-size: 1.25rem;
+}
+
+
+/* the spreadsheet: a white card like the panels, its sheet tabs on a periwinkle strip */
+.cv.cv--field .cv-sheet {
+	border: 0;
+	border-radius: 1.25rem;
+	box-shadow: 0 8px 0 var(--edge);
+}
+
+.cv.cv--field .cv-sheet__foot {
+	background: #eef1ff;
+	border-top-color: var(--cell-line);
+}
+
+.cv.cv--field .cv-sheet__tab {
+	font-weight: 600;
+	border-right-color: var(--cell-line);
+}
+
+.cv.cv--field .cv-work {
+	gap: 1.5rem;
+}
+
+.cv.cv--field .cv-lower {
+	gap: 1.5rem;
+}
+
+.cv.cv--field .cv-code {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.cv.cv--field .cv-canvas .flow-canvas {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
+/* ------------------------------------------------------------- graph */
+
+.cv--field .flow-canvas {
+	background: #f6f7ff;
+}
+
+.cv--field .react-flow__background circle {
+	fill: #c6d0ff;
+}
+
+/* nested keys are linked by the ochre of the braces */
+.cv--field .react-flow__edge-path {
+	stroke: #e09a1c;
+	stroke-width: 2;
+}
+
+.cv--field .react-flow__edge.is-highlighted .react-flow__edge-path {
+	stroke: var(--cobalt);
+}
+
+.cv--field .flow-toolbar {
+	gap: 0.375rem;
+	padding: 0.375rem;
+	background: #ffffff;
+	border: 0;
+	border-radius: 0.75rem;
+	box-shadow: 0 3px 0 #c6d0ff;
+}
+
+.cv--field .flow-toolbar .form-control,
+.cv--field .form-select {
+	min-height: 2.125rem;
+	font-size: 0.875rem;
+	border: 2px solid var(--line);
+	border-radius: 0.5rem;
+}
+
+.cv--field .flow-toolbar .form-control:focus,
+.cv--field .form-select:focus {
+	border-color: var(--cobalt);
+	box-shadow: 0 0 0 3px rgba(47, 69, 216, 0.16);
+}
+
+.cv--field .btn {
+	min-height: 2.125rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	border-radius: 0.5rem;
+}
+
+.cv--field .btn-outline-secondary,
+.cv--field .btn-outline-success {
+	color: var(--ink);
+	background: #dbe2ff;
+	border-color: transparent;
+}
+
+.cv--field .btn-outline-secondary:hover,
+.cv--field .btn-outline-success:hover {
+	color: var(--ink);
+	background: #c6d0ff;
+}
+
+.cv--field .btn-dark {
+	color: #ffffff;
+	background: var(--cobalt);
+	border-color: var(--cobalt);
+	box-shadow: 0 3px 0 var(--cobalt-deep);
+}
+
+.cv--field .btn-dark:hover {
+	background: var(--cobalt-hover);
+	border-color: var(--cobalt-hover);
+}
+
+.cv--field .flow-legend,
+.cv--field .flow-toast {
+	padding: 0.375rem 0.75rem;
+	font-size: 0.8125rem;
+	border: 0;
+	border-radius: 0.625rem;
+}
+
+.cv--field .flow-legend {
+	color: var(--ink-soft);
+	box-shadow: 0 3px 0 #c6d0ff;
+}
+
+.cv--field .flow-toast {
+	background: var(--ink);
+}
+
+/* each object a white card, its key a cobalt tile on top */
+.cv--field .json-node {
+	font-size: 0.75rem;
+	border: 0;
+	border-radius: 0.75rem;
+	box-shadow: 0 4px 0 #c6d0ff;
+}
+
+.cv--field .react-flow__node.selected .json-node {
+	box-shadow: 0 4px 0 #c6d0ff, 0 0 0 2px var(--cobalt-deep);
+}
+
+.cv--field .json-node.is-match {
+	box-shadow: 0 4px 0 #c6d0ff, 0 0 0 3px #e09a1c;
+}
+
+.cv--field .json-node.is-active {
+	box-shadow: 0 4px 0 #c6d0ff, 0 0 0 3px var(--cobalt-deep);
+}
+
+.cv--field .json-node__header {
+	height: 2.125rem;
+	font-family: var(--font-code);
+	font-weight: 700;
+	border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.cv--field .json-node__header--object {
+	background: var(--cobalt);
+}
+
+.cv--field .json-node__header--array {
+	background: var(--cobalt-deep);
+}
+
+.cv--field .json-node__header--value {
+	background: var(--muted);
+}
+
+.cv--field .json-node__row,
+.cv--field .json-node__more {
+	height: 1.5rem;
+	font-family: var(--font-code);
+	border-top-color: var(--cell-line);
+}
+
+.cv--field .json-node__row:last-child,
+.cv--field .json-node__more:last-child {
+	border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.cv--field .json-node__row:hover {
+	background: #eef1ff;
+}
+
+.cv--field .json-node__row.is-match {
+	background: #fdf0d5;
+}
+
+.cv--field .json-node__key {
+	color: var(--ink);
+}
+
+.cv--field .json-node__nested {
+	color: var(--cobalt-deep);
+	font-weight: 600;
+}
+
+.cv--field .react-flow__minimap {
+	border-radius: 0.75rem;
+	overflow: hidden;
+	box-shadow: 0 3px 0 #c6d0ff;
+}
+
+/* the graph colors its nodes inline */
+.cv--field .react-flow__minimap-node {
+	fill: var(--cobalt) !important;
+}
+
+.cv--field .react-flow__controls {
+	border-radius: 0.625rem;
+	overflow: hidden;
+	box-shadow: 0 3px 0 #c6d0ff;
+}
+
+/* database tables: a cobalt header, white rows, the keys in ochre */
+.cv--field .db-table {
+	font-size: 0.75rem;
+	border: 0;
+	border-radius: 0.75rem;
+	box-shadow: 0 4px 0 #c6d0ff;
+}
+
+.cv--field .react-flow__node.selected .db-table {
+	box-shadow: 0 4px 0 #c6d0ff, 0 0 0 2px var(--cobalt-deep);
+}
+
+.cv--field .db-table__header {
+	height: 2.375rem;
+	font-family: var(--font-code);
+	background: var(--cobalt);
+	border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.cv--field .db-table__row {
+	font-family: var(--font-code);
+	border-top-color: var(--cell-line);
+}
+
+.cv--field .db-table__row:last-child {
+	border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.cv--field .db-table__row.is-pk {
+	background: #fdf0d5;
+}
+
+.cv--field .db-badge--pk {
+	color: #4a3000;
+	background: #f2c36b;
+}
+
+.cv--field .db-badge--fk {
+	color: var(--cobalt-deep);
+	background: #dbe2ff;
+}
+
+.cv--field .db-table__col {
+	font-family: var(--font-code);
+}
+
+.cv--field .db-table__type:hover,
+.cv--field .db-table__type:focus {
+	border-color: #aab4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv.cv--field .cv-actions .cv-btn {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------- narrow */
+
+/* same width as the contact page: the 3D object is not loaded, the sloth stands alone */
+@media (max-width: 60rem) {
+	.field-open {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+	}
+
+	.field-open__scene {
+		order: -1;
+		height: auto;
+		min-height: 0;
+	}
+
+	.field-open__scene .scene3d {
+		display: none;
+	}
+
+	.field-open__mascot {
+		display: block;
+		width: 7rem;
+		margin-top: 1rem;
+	}
+
+	.field-open__intro {
+		padding-top: 0.5rem;
+	}
+}

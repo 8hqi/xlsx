@@ -531,3 +531,162 @@ label.ac-json__key {
 		padding: 2rem 0;
 	}
 }
+
+/* ------------------------------------------------------------- on the field */
+/* The account page sits on the periwinkle field of the other pages (field.css, field-app.css):
+   the account stays a dark JSON card, the sections become white cards. Scoped to the page:
+   the form pieces above are also used by /support. */
+
+.cv.ac.cv--field {
+	--ac-max: 68rem;
+	padding: 0 0 4rem;
+}
+
+.cv--field .ac-hero {
+	padding: 2rem var(--ac-pad) 3rem;
+	color: var(--ink);
+	background: none;
+}
+
+/* the first letter, a pressed cobalt key tile */
+.cv--field .ac-hero__letter {
+	border-radius: 1rem;
+	box-shadow: 0 5px 0 var(--cobalt-deep);
+}
+
+.cv.cv--field .ac-hero__name {
+	font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+	letter-spacing: -0.035em;
+	color: var(--ink);
+}
+
+.cv--field .ac-hero__text {
+	max-width: 28rem;
+	font-size: 1.0625rem;
+	color: var(--ink-soft);
+}
+
+.cv--field .ac-hero :focus-visible {
+	outline-color: var(--cobalt-deep);
+}
+
+/* the dark code card keeps the light focus of the code */
+.cv--field .ac-json :focus-visible {
+	outline-color: var(--code-num);
+}
+
+.cv--field .ac-json {
+	border: 0;
+	border-radius: 1.25rem;
+	box-shadow: 0 8px 0 var(--edge);
+	overflow: hidden;
+}
+
+.cv.cv--field .ac-json__btn {
+	border-radius: 0.5rem;
+}
+
+.cv.cv--field .ac-json__btn.is-primary {
+	box-shadow: 0 3px 0 var(--cobalt-deep);
+}
+
+/* sections: white cards */
+.cv--field .ac-body {
+	display: grid;
+	gap: 1.75rem;
+}
+
+.cv--field .ac-sec {
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	background: #ffffff;
+	border: 0;
+	border-radius: 1.25rem;
+	box-shadow: 0 8px 0 var(--edge);
+}
+
+.cv--field .ac-sec__text {
+	color: var(--ink-soft);
+}
+
+.cv--field .ac-list__empty {
+	background: #f6f7ff;
+	border: 0;
+	border-radius: 0.75rem;
+}
+
+.cv--field .ac-item {
+	border-color: var(--cell-line);
+}
+
+.cv--field .ac-tag {
+	background: #dbe2ff;
+	border-radius: 0.4375rem;
+}
+
+/* the inputs and buttons of the contact form */
+.cv.cv--field .ac-sec .cv-input {
+	height: 2.75rem;
+	border: 2px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.cv.cv--field .ac-sec .cv-input:focus {
+	outline: none;
+	border-color: var(--cobalt);
+	box-shadow: 0 0 0 4px rgba(47, 69, 216, 0.16);
+}
+
+.cv.cv--field .ac-sec .cv-btn:not(.cv-btn--small) {
+	min-height: 2.75rem;
+	padding: 0 1.25rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 0.625rem;
+	background: #dbe2ff;
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cv.cv--field .ac-sec .cv-btn:not(.cv-btn--small):hover:not(:disabled) {
+	background: #c6d0ff;
+}
+
+.cv.cv--field .ac-sec .cv-btn--primary:not(.cv-btn--small) {
+	color: #ffffff;
+	background: var(--cobalt);
+	box-shadow: 0 4px 0 var(--cobalt-deep);
+}
+
+.cv.cv--field .ac-sec .cv-btn--primary:not(.cv-btn--small):hover:not(:disabled) {
+	background: var(--cobalt-hover);
+}
+
+.cv.cv--field .ac-sec .cv-btn--danger:not(.cv-btn--small) {
+	color: #ffffff;
+	background: var(--danger);
+	box-shadow: 0 4px 0 #7a160f;
+}
+
+.cv.cv--field .ac-sec .cv-btn:not(.cv-btn--small):active:not(:disabled) {
+	transform: translateY(3px);
+	box-shadow: none;
+}
+
+.cv.cv--field .ac-sec .cv-btn.ac-danger__open {
+	color: var(--danger);
+	background: #fde8e6;
+}
+
+.cv.cv--field .ac-sec .cv-btn.ac-danger__open:hover:not(:disabled) {
+	color: var(--danger);
+	background: #fbd5d1;
+}
+
+.cv--field .ac-msg {
+	border-radius: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv.cv--field .ac-sec .cv-btn {
+		transition: none;
+	}
+}
