@@ -5,7 +5,7 @@
 //
 // signIn: "none"; "oauth"; "key" when the service only gives access to a key made in its settings, or signs in
 //         only from sites that it, or an administrator, has approved
-// via:    "browser", or "server" when the service refuses requests from web pages: an XLSX account is then needed
+// via:    "browser", or "server" when the service refuses requests from web pages: an MCP Data Kit account is then needed
 // ownApp: the user must create an OAuth application in the service first
 // region: another address of the same service, for accounts kept there
 // Descriptions: mcp.catalog.about.<service> in the locales.

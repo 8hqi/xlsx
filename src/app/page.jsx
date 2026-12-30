@@ -24,8 +24,8 @@ export async function generateMetadata() {
 const structuredData = (lang, description, origin) => ({
 	"@context": "https://schema.org",
 	"@graph": [
-		{ "@type": "Organization", "@id": `${origin}/#organization`, name: "XLSX", url: `${origin}/`, logo: `${origin}/images/brand/mascot-logo.webp` },
-		{ "@type": "WebSite", "@id": `${origin}/#website`, name: "XLSX", url: origin + localePath("/", lang), inLanguage: lang, description, publisher: { "@id": `${origin}/#organization` } },
+		{ "@type": "Organization", "@id": `${origin}/#organization`, name: "MCP Data Kit", url: `${origin}/`, logo: `${origin}/images/brand/mascot-logo.webp` },
+		{ "@type": "WebSite", "@id": `${origin}/#website`, name: "MCP Data Kit", url: origin + localePath("/", lang), inLanguage: lang, description, publisher: { "@id": `${origin}/#organization` } },
 	],
 });
 

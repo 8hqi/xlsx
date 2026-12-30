@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { idParam } from "@/lib/validate";
 import AdminMessages from "@/Components/Messages/AdminMessages";
 
-export const metadata = { title: "Messages | XLSX", robots: { index: false } };
+export const metadata = { title: "Messages | MCP Data Kit", robots: { index: false } };
 
 const PAGE = 30;
 

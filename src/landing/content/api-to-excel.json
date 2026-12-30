@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "api to excel",
-    "title": "API to Excel: download every page of an API | XLSX",
+    "title": "API to Excel: download every page of an API | MCP Data Kit",
     "description": "API to Excel, free: read a list from a JSON API page after page, with page numbers, offsets, cursors or next links, and download it as Excel or CSV.",
     "heading": "API to Excel, page after page, without Power Query",
     "intro": [
@@ -73,7 +73,7 @@
       },
       {
         "q": "Why does the request fail from my browser?",
-        "a": "Many APIs don't accept calls from a browser on another site. Signed-in users can send the requests from the XLSX server instead, which reads up to 5 MB per page and only reaches public addresses."
+        "a": "Many APIs don't accept calls from a browser on another site. Signed-in users can send the requests from the MCP Data Kit server instead, which reads up to 5 MB per page and only reaches public addresses."
       },
       {
         "q": "How many rows can I download?",
@@ -83,7 +83,7 @@
   },
   "fr": {
     "keyword": "api vers excel",
-    "title": "API vers Excel : toutes les pages en un fichier | XLSX",
+    "title": "API vers Excel : toutes les pages en un fichier | MCP Data Kit",
     "description": "API vers Excel, gratuit : lisez une liste d’une API JSON page après page (numéro, décalage, jeton ou lien) et téléchargez-la en Excel ou en CSV.",
     "heading": "API vers Excel, page après page, sans Power Query",
     "intro": [
@@ -155,7 +155,7 @@
       },
       {
         "q": "Pourquoi la requête échoue-t-elle depuis mon navigateur ?",
-        "a": "Beaucoup d’API refusent les appels d’un navigateur venant d’un autre site (CORS). Une fois connecté, vous pouvez envoyer les requêtes depuis le serveur XLSX, qui lit jusqu’à 5 Mo par page et n’atteint que des adresses publiques."
+        "a": "Beaucoup d’API refusent les appels d’un navigateur venant d’un autre site (CORS). Une fois connecté, vous pouvez envoyer les requêtes depuis le serveur MCP Data Kit, qui lit jusqu’à 5 Mo par page et n’atteint que des adresses publiques."
       },
       {
         "q": "Combien de lignes puis-je télécharger ?",
@@ -165,7 +165,7 @@
   },
   "ar": {
     "keyword": "تحويل API إلى Excel",
-    "title": "تحويل API إلى Excel: كل الصفحات في ملف واحد | XLSX",
+    "title": "تحويل API إلى Excel: كل الصفحات في ملف واحد | MCP Data Kit",
     "description": "تحويل API إلى Excel مجانًا: اقرأ قائمة من واجهة JSON صفحة بعد صفحة، برقم الصفحة أو الإزاحة أو الرمز أو الرابط، ثم نزّلها بصيغة Excel أو CSV.",
     "heading": "تحويل API إلى Excel صفحة بعد صفحة دون Power Query",
     "intro": [
@@ -237,7 +237,7 @@
       },
       {
         "q": "لماذا يفشل الطلب من متصفحي؟",
-        "a": "كثير من الواجهات لا تقبل الطلبات القادمة من متصفح على موقع آخر (CORS). بعد تسجيل الدخول يمكنك إرسال الطلبات من خادم XLSX، الذي يقرأ حتى 5 MB لكل صفحة ولا يصل إلا إلى العناوين العامة."
+        "a": "كثير من الواجهات لا تقبل الطلبات القادمة من متصفح على موقع آخر (CORS). بعد تسجيل الدخول يمكنك إرسال الطلبات من خادم MCP Data Kit، الذي يقرأ حتى 5 MB لكل صفحة ولا يصل إلا إلى العناوين العامة."
       },
       {
         "q": "كم صفًا يمكنني تنزيله؟",

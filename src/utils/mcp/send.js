@@ -1,4 +1,4 @@
-// Sends one JSON-RPC message to an MCP server, from the browser or through the XLSX server (/api/proxy).
+// Sends one JSON-RPC message to an MCP server, from the browser or through the MCP Data Kit server (/api/proxy).
 import { createEventReader, findReply, isEventStream, replyFromBody } from "./sse";
 
 const failure = (code, extra) => Object.assign(new Error(code), { code, ...extra });

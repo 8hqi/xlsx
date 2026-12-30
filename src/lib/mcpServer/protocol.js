@@ -7,7 +7,7 @@ import { LEGACY, MODERN } from "@/utils/mcp/client";
 import { MAX_BATCH } from "./limits";
 import { TOOLS, runTool, toolList } from "./tools";
 
-export const SERVER = { name: "xlsx", title: "XLSX", version: "1.0.0" };
+export const SERVER = { name: "mcp-data-kit", title: "MCP Data Kit", version: "1.0.0" };
 const INSTRUCTIONS = "Tools for spreadsheets and tables: read Excel and CSV files, make them, compare two lists, make up test data, and write SQL scripts. "
 	+ "Files are sent in the call, in base64, and nothing is kept: a file that is returned must be saved at once.";
 const VERSIONS = [MODERN, ...LEGACY];

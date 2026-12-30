@@ -10,7 +10,7 @@ export function contactEmail({ name, email, topic, message, files }, appUrl) {
 	return {
 		// an object, so that the name cannot add other addresses
 		replyTo: { name, address: email },
-		subject: `[XLSX] ${label} : message de ${name}`.replace(/[\s\p{C}]+/gu, " "),
+		subject: `[MCP Data Kit] ${label} : message de ${name}`.replace(/[\s\p{C}]+/gu, " "),
 		text: [
 			`De : ${name} (${email})\nSujet : ${label}`,
 			message,

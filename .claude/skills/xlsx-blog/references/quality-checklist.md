@@ -12,7 +12,7 @@ Run `scripts/validate_bundle.py content/blog/<topic>.json --live`; it checks the
 
 ## Facts and honesty
 - [ ] Every number or third-party behaviour has a source in `sources`, fetched this session ✓auto W when `sources` is empty
-- [ ] XLSX claims match `README.md` / `src/landing/content/*.json`, including limits
+- [ ] MCP Data Kit claims match `README.md` / `src/landing/content/*.json`, including limits
 - [ ] Sample data is invented and looks it (example.com e-mails, no real people's data)
 - [ ] No promise the tool doesn't keep (no "AI", no "anonymization", no "unlimited" unless the code says so)
 
@@ -26,7 +26,7 @@ Run `scripts/validate_bundle.py content/blog/<topic>.json --live`; it checks the
 - [ ] "Last updated" line ✓auto W
 - [ ] 1,000–2,000 words (Arabic 800–1,600) ✓auto E under 500, W under the floor
 - [ ] No `#` H1 in the body, no raw HTML, one paragraph per line ✓auto (W, E)
-- [ ] Title ≤ 53 characters (≤ 60 with " | XLSX"), excerpt 120–160 ✓auto W; app limits 150/300 ✓auto E
+- [ ] Title ≤ 53 characters (≤ 60 with " | MCP Data Kit"), excerpt 120–160 ✓auto W; app limits 150/300 ✓auto E
 
 ## Links
 - [ ] At least one tool page, at the reader's language address (`/fr/<tool>`, `/ar/<tool>`, bare in English) ✓auto E none, E bare tool path in FR/AR

@@ -14,7 +14,7 @@
 		"load": "Load"
 	},
 	"nav": {
-		"logo": "XLSX",
+		"logo": "MCP Data Kit",
 		"home": "Home",
 		"excelToJson": "Excel to JSON",
 		"jsonStructure": "JSON structure",
@@ -35,17 +35,17 @@
 		"mcp": "MCP servers",
 		"excelToMcp": "Excel to MCP",
 		"automations": "Automatic updates",
-		"mcpServer": "XLSX in Claude",
+		"mcpServer": "MCP Data Kit in Claude",
 		"panel": {
 			"title": "Every tool, one place",
 			"text": "Each one opens in your browser. Your files stay with you.",
-			"home": "See what XLSX does"
+			"home": "See what MCP Data Kit does"
 		},
 		"ticker": {
 			"label": "Excel to"
 		},
 		"desc": {
-			"home": "Start here and see what XLSX does",
+			"home": "Start here and see what MCP Data Kit does",
 			"excelToJson": "Turn a sheet into JSON or load it into a database",
 			"jsonStructure": "Rename, move and nest the keys of a JSON",
 			"testApi": "Send a request and read what comes back",
@@ -120,15 +120,15 @@
 			"label": "All the tools",
 			"files": "Your files",
 			"data": "JSON and APIs",
-			"site": "XLSX",
+			"site": "MCP Data Kit",
 			"about": "Free tools to convert, clean, combine and compare your spreadsheets. They also work on your phone."
 		},
 		"meta": {
-			"title": "XLSX: free Excel, JSON, API and MCP tools",
+			"title": "MCP Data Kit: free Excel, JSON, API and MCP tools",
 			"description": "Convert Excel to JSON, reshape JSON, test APIs, compare and combine spreadsheets, and connect them to MCP servers. Free, no account needed."
 		},
 		"tools": {
-			"title": "Everything XLSX does",
+			"title": "Everything MCP Data Kit does",
 			"text": "Eleven free tools for spreadsheets, JSON, APIs and AI assistants. Each one opens without an account.",
 			"groups": {
 				"sheets": "Spreadsheets and JSON",
@@ -143,7 +143,7 @@
 			"open": "Open {{tool}}"
 		},
 		"features": {
-			"title": "Also in XLSX",
+			"title": "Also in MCP Data Kit",
 			"items": {
 				"browser": {
 					"title": "Your files stay with you",
@@ -159,11 +159,11 @@
 				},
 				"automations": {
 					"title": "Automatic updates",
-					"text": "XLSX reads your data again on the days you choose and sends you the file by e-mail."
+					"text": "MCP Data Kit reads your data again on the days you choose and sends you the file by e-mail."
 				},
 				"app": {
 					"title": "Install it as an app",
-					"text": "Add XLSX to your computer or phone and open it like any other app."
+					"text": "Add MCP Data Kit to your computer or phone and open it like any other app."
 				},
 				"languages": {
 					"title": "English, French, Arabic",
@@ -537,12 +537,12 @@
 		"hint": "Ctrl+Enter sends the request from anywhere on the page.",
 		"copyCurl": "Copy as cURL",
 		"via": {
-			"signIn": "XLSX server (sign in)",
+			"signIn": "MCP Data Kit server (sign in)",
 			"label": "Send from",
 			"browser": "This browser",
-			"server": "XLSX server",
+			"server": "MCP Data Kit server",
 			"browserTitle": "The request goes straight from your browser. It reaches localhost, but the API must allow this site (CORS).",
-			"serverTitle": "The XLSX server sends the request for you. It works with APIs that block browsers, but only reaches public addresses."
+			"serverTitle": "The MCP Data Kit server sends the request for you. It works with APIs that block browsers, but only reaches public addresses."
 		},
 		"tabs": {
 			"body": "Body",
@@ -590,7 +590,7 @@
 			"idleText": "Enter a URL and press Send. The status, time, headers and body of the response show up here.",
 			"via": {
 				"browser": "sent from this browser",
-				"server": "sent from the XLSX server"
+				"server": "sent from the MCP Data Kit server"
 			},
 			"body": "Body",
 			"headers": "Headers",
@@ -611,10 +611,10 @@
 		},
 		"failure": {
 			"network": {
-				"signIn": "Sign in to send from the XLSX server",
+				"signIn": "Sign in to send from the MCP Data Kit server",
 				"title": "No response from {{host}}",
-				"text": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site (CORS). Sending it from the XLSX server avoids that.",
-				"retry": "Send from the XLSX server"
+				"text": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site (CORS). Sending it from the MCP Data Kit server avoids that.",
+				"retry": "Send from the MCP Data Kit server"
 			},
 			"aborted": {
 				"title": "Request cancelled",
@@ -625,7 +625,7 @@
 				"text": "Try again later, or check that the URL points to the right server."
 			},
 			"privateAddress": {
-				"title": "The XLSX server can't reach {{host}}",
+				"title": "The MCP Data Kit server can't reach {{host}}",
 				"text": "It only calls public addresses. To call localhost or a private network, send from this browser."
 			},
 			"dnsFailed": {
@@ -634,7 +634,7 @@
 			},
 			"unreachable": {
 				"title": "{{host}} couldn't be reached",
-				"text": "The XLSX server couldn't connect to it. Check the URL and that the API is online."
+				"text": "The MCP Data Kit server couldn't connect to it. Check the URL and that the API is online."
 			},
 			"invalidUrl": {
 				"title": "This URL isn't valid",
@@ -649,12 +649,12 @@
 				"text": "Sign in again to keep testing."
 			},
 			"tooManyRequests": {
-				"title": "Too many requests through the XLSX server",
+				"title": "Too many requests through the MCP Data Kit server",
 				"text": "Wait a minute before sending more, or send from this browser."
 			},
 			"requestTooLarge": {
 				"title": "This request is too large",
-				"text": "The XLSX server takes 10 MB at most. Send less data, or send from this browser."
+				"text": "The MCP Data Kit server takes 10 MB at most. Send less data, or send from this browser."
 			}
 		},
 		"batch": {
@@ -1177,7 +1177,7 @@
 			},
 			"truncated": {
 				"title": "This page is too big",
-				"text": "The XLSX server reads 5 MB per page at most. Ask the API for fewer items per page, or send from this browser."
+				"text": "The MCP Data Kit server reads 5 MB per page at most. Ask the API for fewer items per page, or send from this browser."
 			},
 			"notJson": {
 				"title": "The reply isn’t JSON",
@@ -2124,7 +2124,7 @@
 		},
 		"oauth": {
 			"title": "{{host}} asks you to sign in",
-			"text": "You sign in on the site of the service, in a new window. XLSX never sees your password, and forgets the access when you leave this page.",
+			"text": "You sign in on the site of the service, in a new window. MCP Data Kit never sees your password, and forgets the access when you leave this page.",
 			"signIn": "Sign in to {{host}}",
 			"orToken": "If the service gave you a key, enter it instead under Authentication and headers, then connect again.",
 			"clientText": "This service doesn’t accept new applications by itself. Create an OAuth application in its settings with the return address below, then enter its client ID.",
@@ -2138,7 +2138,7 @@
 		"failure": {
 			"forbidden": {
 				"title": "{{host}} refused access ({{status}})",
-				"text": "Check the key and its rights. Some servers also refuse requests sent from a web page: send from the XLSX server instead."
+				"text": "Check the key and its rights. Some servers also refuse requests sent from a web page: send from the MCP Data Kit server instead."
 			},
 			"status": {
 				"title": "{{host}} refused the request ({{status}})",
@@ -2154,7 +2154,7 @@
 			},
 			"sessionHidden": {
 				"title": "{{host}} doesn’t work from a web page",
-				"text": "The server hides its session number from browsers. Send from the XLSX server instead."
+				"text": "The server hides its session number from browsers. Send from the MCP Data Kit server instead."
 			},
 			"rpc": {
 				"title": "{{host}} refused this request",
@@ -2170,7 +2170,7 @@
 			},
 			"truncated": {
 				"title": "The reply is too big",
-				"text": "The XLSX server reads 5 MB at most. Ask for fewer rows at a time, or send from this browser."
+				"text": "The MCP Data Kit server reads 5 MB at most. Ask for fewer rows at a time, or send from this browser."
 			},
 			"noData": {
 				"title": "No rows in the reply",
@@ -2401,7 +2401,7 @@
 			"search": "Search the services",
 			"none": "No service matches this search. Enter its address above.",
 			"docs": "Documentation",
-			"note": "These are the services’ own servers, listed in their documentation. XLSX is not linked to them.",
+			"note": "These are the services’ own servers, listed in their documentation. MCP Data Kit is not linked to them.",
 			"some_one": "{{names}} and {{count}} other",
 			"some_other": "{{names}} and {{count}} others",
 			"region": {
@@ -2412,7 +2412,7 @@
 				"oauth": "You sign in to it.",
 				"key": "Needs a key from its settings.",
 				"ownApp": "You first create an application in its settings.",
-				"account": "It also needs an XLSX account."
+				"account": "It also needs an MCP Data Kit account."
 			},
 			"categories": {
 				"projects": "Projects and tasks",
@@ -2485,8 +2485,8 @@
 				"empty_other": "{{count}} empty rows were left out."
 			},
 			"pg": {
-				"account": "Writing in a database goes through the XLSX server, so it needs an account.",
-				"why": "Your rows and this connection go through the XLSX server, which uses them once and keeps neither. You will type the password again next time.",
+				"account": "Writing in a database goes through the MCP Data Kit server, so it needs an account.",
+				"why": "Your rows and this connection go through the MCP Data Kit server, which uses them once and keeps neither. You will type the password again next time.",
 				"local": "A database on your own computer or office network can’t be reached from here. Choose “A SQL script” and run it there.",
 				"url": "Connection address",
 				"urlHint": "Paste it here to fill in the fields below, or fill them in yourself.",
@@ -2688,7 +2688,7 @@
 			"gate": "The others can be sent once a row you tried is accepted.",
 			"all": "There is nothing left to send.",
 			"sending": "Sending the rows to {{host}}…",
-			"browser": "If the connection is cut during a call, the browser may send that row again by itself, and this page can’t see it. If a duplicate would be serious, sign in and choose to send from the XLSX server, at the top of the page."
+			"browser": "If the connection is cut during a call, the browser may send that row again by itself, and this page can’t see it. If a duplicate would be serious, sign in and choose to send from the MCP Data Kit server, at the top of the page."
 		},
 		"stopped": {
 			"stopped": "Stopped. The rows already sent won’t be sent again.",
@@ -2732,7 +2732,7 @@
 	},
 	"automations": {
 		"title": "Automatic updates",
-		"text": "XLSX reads your data again on the days you choose, and sends you the file by e-mail. Your computer can be off.",
+		"text": "MCP Data Kit reads your data again on the days you choose, and sends you the file by e-mail. Your computer can be off.",
 		"off": "Automatic updates are not available on this site.",
 		"missing": "To turn them on, set these variables on the server: {{names}}.",
 		"loadError": "Your automatic updates couldn’t be loaded. Reload the page.",
@@ -2897,7 +2897,7 @@
 		}
 	},
 	"mcpServer": {
-		"title": "Use XLSX from your assistant",
+		"title": "Use MCP Data Kit from your assistant",
 		"text": "Add this site to Claude or another assistant that supports MCP. It can then read your spreadsheets, make files and compare lists during a conversation.",
 		"address": "Address of the server",
 		"free": "Free, with no account and no key.",

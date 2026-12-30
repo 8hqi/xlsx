@@ -1,6 +1,6 @@
 // Signing in to an MCP server with OAuth 2.1, from the page: a public client with PKCE.
 // Tokens are only returned to the caller, which keeps them in memory: never in the browser's storage, never in the database.
-// `send` is given by the caller (performRequest in sendRequest.js, from the browser or through the XLSX server).
+// `send` is given by the caller (performRequest in sendRequest.js, from the browser or through the MCP Data Kit server).
 
 const failure = (code, extra) => Object.assign(new Error(code), { code, ...extra });
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -132,7 +132,7 @@ export async function discoverOauth({ url, challenge = {}, send }) {
 /** What the site says about itself to authorization servers (served at /oauth/mcp-client.json, see its route). */
 export const clientDocument = (origin) => ({
 	client_id: `${origin}/oauth/mcp-client.json`,
-	client_name: "XLSX",
+	client_name: "MCP Data Kit",
 	client_uri: origin,
 	redirect_uris: [`${origin}/oauth/mcp`],
 	grant_types: ["authorization_code", "refresh_token"],

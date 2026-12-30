@@ -1,4 +1,4 @@
-# Arabic SEO for XLSX
+# Arabic SEO for MCP Data Kit
 
 Arabic tech content is thin: most results for an Arabic Excel or API query are YouTube videos,
 forum threads, Excel courses and machine-translated tool pages. A clear, complete Arabic article
@@ -24,7 +24,7 @@ instead («لماذا تظهر التواريخ أرقاما عند تحويل E
 - Clear Modern Standard Arabic (MSA), short sentences, for a reader across the Maghreb, Egypt,
   the Levant and the Gulf. No dialect, except a quoted example when the topic is dialect data.
 - Keep technical names in Latin script: Excel, JSON, CSV, API, REST, MCP, Claude, ChatGPT,
-  PostgreSQL, Google Sheets, XLSX. Give the Arabic term once where it helps: «واجهة برمجة
+  PostgreSQL, Google Sheets, MCP Data Kit, .xlsx. Give the Arabic term once where it helps: «واجهة برمجة
   التطبيقات (API)»، «بروتوكول سياق النموذج (MCP)». Don't transliterate brand names.
 - Arabic terms that are standard: جدول بيانات (spreadsheet)، ورقة عمل (sheet)، عمود، صف، خلية،
   مفتاح (key)، قيمة، كائن (object)، مصفوفة (array)، طلب (request)، استجابة (response)، خادم (server).
@@ -59,7 +59,7 @@ The article element gets `dir="rtl"` from its `lang` (`src/Components/Blog/Artic
 
 ## 6. Arabic metadata
 
-- `title`: ≤ 53 characters (the page adds " | XLSX"). Arabic titles run short; spend the room on
+- `title`: ≤ 53 characters (the page adds " | MCP Data Kit"). Arabic titles run short; spend the room on
   the benefit ("بدون برمجة"، "مجانا"، "في المتصفح").
 - `excerpt`: 120–160 characters; Arabic often lands at 110, so add a concrete detail, not padding.
 - FAQ questions the way people ask: هل، كيف، ما، لماذا، كم. Answers 40–60 words.

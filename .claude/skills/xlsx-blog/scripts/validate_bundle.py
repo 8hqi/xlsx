@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate an XLSX blog bundle (content/blog/<topic>.json) before generating its migration.
+"""Validate an MCP Data Kit blog bundle (content/blog/<topic>.json) before generating its migration.
 
 Usage:
   validate_bundle.py content/blog/<topic>.json [--update] [--live [ORIGIN]]

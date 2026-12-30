@@ -19,7 +19,7 @@ import './api-to-excel.css'
 
 const EXAMPLE = 'https://jsonplaceholder.typicode.com/posts?_page=1&_limit=10'
 const MAX_ITEMS = 100_000
-// the XLSX server takes 120 requests per minute from a user: stay under it. Directly, just leave the API some air.
+// the MCP Data Kit server takes 120 requests per minute from a user: stay under it. Directly, just leave the API some air.
 const DELAY = { server: 600, browser: 100 }
 // credentials are kept in memory only: neither the headers nor the authentication go to sessionStorage
 const INITIAL = { url: '', via: 'browser' }

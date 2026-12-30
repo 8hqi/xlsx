@@ -12,7 +12,7 @@ import './Navbar.css'
 
 // [href, key, glyph]: the glyph is the "from → to" drawn on the card of the menu (format names, not translated)
 const LINKS = [
-  ['/', 'nav.home', ['XLSX']],
+  ['/', 'nav.home', ['MCP', '+', 'KIT']],
   ['/excel-to-json', 'nav.excelToJson', ['XLSX', '→', '{ }']],
   ['/json-structure', 'nav.jsonStructure', ['{ }', '⇢', '{ { } }']],
   ['/test-api', 'nav.testApi', ['GET', '→', '200']],

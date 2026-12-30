@@ -1,4 +1,6 @@
-# XLSX : Excel → JSON (Next.js)
+# MCP Data Kit : Excel, JSON, API et MCP (Next.js)
+
+Site : https://mcpdatakit.com
 
 Application web **Next.js** (frontend et backend dans le même projet) qui convertit un fichier Excel en JSON, restructure ce JSON, l’envoie à une API pour la tester et le visualise sous forme de graphe ou de schéma de base de données.
 
@@ -36,7 +38,7 @@ Les fichiers sont lus dans le navigateur (dans un worker, pour ne pas bloquer la
 - Ligne de requête (méthode, URL, Envoyer ; Ctrl+Entrée), corps JSON validé avec la ligne de l’erreur, en-têtes activables, authentification Bearer ou Basic (jamais enregistrée).
 - Réponse : statut, durée, taille, corps mis en forme, en-têtes ; copie, téléchargement, ouverture dans le visualiseur ; copie de la requête en cURL.
 - **Une requête par élément** : chaque objet d’un tableau est envoyé dans sa propre requête, avec des marqueurs dans l’URL (`/clients/{{id}}`). Progression, envois simultanés (1 à 8), arrêt, résultat par ligne avec le message de l’API, renvoi des échecs, rapport CSV.
-- **Envoi depuis le serveur XLSX** pour les API qui refusent les appels d’un navigateur (CORS) : utilisateurs connectés seulement, adresses publiques seulement (pas de localhost ni de réseau privé), redirections non suivies, 30 s et 5 Mo au plus, 120 requêtes par minute.
+- **Envoi depuis le serveur MCP Data Kit** pour les API qui refusent les appels d’un navigateur (CORS) : utilisateurs connectés seulement, adresses publiques seulement (pas de localhost ni de réseau privé), redirections non suivies, 30 s et 5 Mo au plus, 120 requêtes par minute.
 - **Requêtes enregistrées** dans le compte et requêtes récentes.
 
 ### 4. Visualiseur (`/visualizer`)
@@ -100,7 +102,7 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 ### 14. Excel vers MCP (`/excel-to-mcp`)
 Chaque ligne d’un fichier Excel, CSV, ODS ou JSON devient un appel d’un outil MCP (5 000 lignes au plus) : essai d’une ligne, accord, envoi une par une, rapport Excel ou CSV. Une ligne dont le résultat est inconnu est signalée et n’est pas renvoyée d’elle-même.
 
-### 15. XLSX dans un assistant (`/mcp-server`, `/api/mcp`)
+### 15. MCP Data Kit dans un assistant (`/mcp-server`, `/api/mcp`)
 Le site est aussi un serveur MCP public : un assistant comme Claude peut lire un classeur, en créer un, comparer deux tableaux, créer des données fictives ou un script SQL. Sans compte, rien n’est conservé et aucune adresse n’est ouverte. Limites : 4 Mo par requête, 5 000 lignes, 120 requêtes par minute et par adresse.
 
 ### 16. Mises à jour automatiques (`/automations`)
@@ -112,13 +114,13 @@ Le site est aussi un serveur MCP public : un assistant comme Claude peut lire un
 
 - Mots de passe hachés avec bcrypt. Session : JWT (HS256, `JWT_SECRET`) dans un cookie **httpOnly** `token`.
 - **Connexion avec Google** (facultative, `src/lib/google.js`) : flux OpenID Connect avec `state`, `nonce` et PKCE ; seuls les e-mails vérifiés par Google sont acceptés. Si un compte avec mot de passe utilise déjà l’e-mail, Google n’y est associé qu’après une connexion avec ce mot de passe (les e-mails ne sont pas vérifiés à l’inscription).
-- Les outils sont accessibles sans compte. Un compte sert à enregistrer des structures et des requêtes, et à envoyer depuis le serveur XLSX ; ces routes API vérifient l’utilisateur.
+- Les outils sont accessibles sans compte. Un compte sert à enregistrer des structures et des requêtes, et à envoyer depuis le serveur MCP Data Kit ; ces routes API vérifient l’utilisateur.
 - Pour `/account`, le middleware (`src/middleware.js`) vérifie la signature et redirige vers `/login?next=…` ; après connexion, l’utilisateur revient sur la page demandée (chemins du site uniquement).
 - La page du compte, la page de connexion et les routes API vérifient aussi l’utilisateur en base (`src/lib/auth.js`) : un compte supprimé ou une session antérieure au dernier changement de mot de passe (`session_version`) n’est plus accepté.
 - Limites de fréquence (`src/lib/rateLimit.js`) : connexion (par adresse et par compte), inscription, contact, changement de mot de passe, envoi depuis le serveur. Elles sont gardées en mémoire : avec plusieurs instances, utiliser un stockage partagé.
 - **Envoi depuis le serveur** (`/api/proxy`, `src/lib/ssrf.js`) : seules les adresses publiques sont jointes. L’adresse est vérifiée au moment de la connexion, et c’est elle qui est utilisée : un nom de domaine qui change d’adresse entre-temps ne mène pas au réseau du serveur.
 - Chaque donnée enregistrée appartient à un utilisateur ; les routes ne lisent et ne suppriment que celles de l’utilisateur connecté.
-- **MCP** : les clés et les jetons OAuth restent en mémoire dans la page et disparaissent quand on la quitte ; ils ne vont qu’au serveur choisi et à son service de connexion (et passent par `/api/proxy` si l’envoi depuis le serveur XLSX est choisi). OAuth utilise PKCE (S256), `state`, `resource` et la vérification de l’émetteur ; https est obligatoire, sauf sur `localhost`.
+- **MCP** : les clés et les jetons OAuth restent en mémoire dans la page et disparaissent quand on la quitte ; ils ne vont qu’au serveur choisi et à son service de connexion (et passent par `/api/proxy` si l’envoi depuis le serveur MCP Data Kit est choisi). OAuth utilise PKCE (S256), `state`, `resource` et la vérification de l’émetteur ; https est obligatoire, sauf sur `localhost`.
 - **Mises à jour automatiques** : l’accès au serveur MCP (clé ou jetons OAuth) est chiffré avec AES-256-GCM (`src/lib/secretBox.js`) par une clé distincte, `AUTOMATION_KEY`, et n’est jamais renvoyé par l’API. Supprimer la mise à jour ou le compte l’efface.
 
 ## Routes API

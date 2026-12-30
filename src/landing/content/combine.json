@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "combine excel files",
-    "title": "Combine Excel files into one table, free | XLSX",
+    "title": "Combine Excel files into one table, free | MCP Data Kit",
     "description": "Combine Excel files for free: stack monthly files or sheets into one table, or add columns from a second sheet like VLOOKUP. Nothing is uploaded.",
     "heading": "Combine Excel files without Power Query or formulas",
     "intro": [
@@ -87,7 +87,7 @@
   },
   "fr": {
     "keyword": "fusionner des fichiers excel",
-    "title": "Fusionner des fichiers Excel en un tableau | XLSX",
+    "title": "Fusionner des fichiers Excel en un tableau | MCP Data Kit",
     "description": "Fusionner des fichiers Excel gratuitement : empilez fichiers mensuels ou feuilles en un tableau, ou ajoutez des colonnes comme RECHERCHEV. Sans envoi.",
     "heading": "Fusionner des fichiers Excel sans Power Query ni formule",
     "intro": [
@@ -173,7 +173,7 @@
   },
   "ar": {
     "keyword": "دمج ملفات excel",
-    "title": "دمج ملفات Excel في جدول واحد مجانًا | XLSX",
+    "title": "دمج ملفات Excel في جدول واحد مجانًا | MCP Data Kit",
     "description": "دمج ملفات Excel مجانًا: اجمع الملفات الشهرية أو أوراق المصنف في جدول واحد، أو أضف أعمدة من ورقة ثانية مثل VLOOKUP. لا يُرفع أي ملف إلى الخادم.",
     "heading": "دمج ملفات Excel دون Power Query ودون صيغ",
     "intro": [

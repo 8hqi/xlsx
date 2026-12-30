@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "fake data generator",
-    "title": "Fake data generator for Excel, CSV and JSON | XLSX",
+    "title": "Fake data generator for Excel, CSV and JSON | MCP Data Kit",
     "description": "Free fake data generator. Describe your fields and download up to 50,000 made-up records in Excel, CSV or JSON, with Moroccan, French or US names.",
     "heading": "A fake data generator built around your structure",
     "intro": [
@@ -87,7 +87,7 @@
   },
   "fr": {
     "keyword": "générateur de données fictives",
-    "title": "Générateur de données fictives Excel, CSV et JSON | XLSX",
+    "title": "Générateur de données fictives Excel, CSV et JSON | MCP Data Kit",
     "description": "Générateur de données fictives gratuit : décrivez vos champs et téléchargez jusqu’à 50 000 enregistrements en Excel, CSV ou JSON, avec noms marocains.",
     "heading": "Un générateur de données fictives qui suit votre structure",
     "intro": [
@@ -173,7 +173,7 @@
   },
   "ar": {
     "keyword": "مولد بيانات وهمية",
-    "title": "مولد بيانات وهمية بصيغة Excel وCSV وJSON | XLSX",
+    "title": "مولد بيانات وهمية بصيغة Excel وCSV وJSON | MCP Data Kit",
     "description": "مولد بيانات وهمية مجاني: صف الحقول ونزّل حتى 50,000 سجل مختلق بصيغة Excel أو CSV أو JSON، بأسماء وأماكن من المغرب أو فرنسا أو الولايات المتحدة.",
     "heading": "مولد بيانات وهمية يتبع البنية التي تحددها",
     "intro": [

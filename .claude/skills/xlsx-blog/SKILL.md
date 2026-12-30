@@ -1,13 +1,13 @@
 ---
 name: xlsx-blog
-description: Plans, writes and ships the XLSX web app's multilingual SEO blog articles (English, French, Arabic) end to end. It picks a topic with search demand that doesn't compete with existing articles or the tool landing pages, writes all three languages natively with sourced facts, adds Unsplash images and internal links to the tools (Excel to JSON, test API, combine, compare, MCP...), builds the JSON bundle in content/blog/, generates the Prisma migration that publishes it and its Jest test, and runs the indexing sprint after deploy. It also owns the blog strategy (pillar map, cadence, refreshes, Arabic SEO, backlinks). Use it whenever the user wants a blog post or article for the XLSX site, more organic traffic or SEO content, the next topic, a refresh of an article, internal links, getting pages indexed, or the content plan, even if they only say "write me a blog", "an article like the others", "bring traffic" or "what should we publish next".
+description: Plans, writes and ships the MCP Data Kit web app's multilingual SEO blog articles (English, French, Arabic) end to end. It picks a topic with search demand that doesn't compete with existing articles or the tool landing pages, writes all three languages natively with sourced facts, adds Unsplash images and internal links to the tools (Excel to JSON, test API, combine, compare, MCP...), builds the JSON bundle in content/blog/, generates the Prisma migration that publishes it and its Jest test, and runs the indexing sprint after deploy. It also owns the blog strategy (pillar map, cadence, refreshes, Arabic SEO, backlinks). Use it whenever the user wants a blog post or article for the MCP Data Kit site, more organic traffic or SEO content, the next topic, a refresh of an article, internal links, getting pages indexed, or the content plan, even if they only say "write me a blog", "an article like the others", "bring traffic" or "what should we publish next".
 ---
 
-# XLSX blog
+# MCP Data Kit blog
 
-XLSX is a set of free browser tools for spreadsheets, JSON, APIs and MCP (Excel to JSON, JSON
+MCP Data Kit is a set of free browser tools for spreadsheets, JSON, APIs and MCP (Excel to JSON, JSON
 structure, test API, API to Excel, combine, compare, fake data, visualizer, MCP to file, Excel to
-MCP, XLSX as an MCP server, automatic updates), in English, French and Arabic. Files are read in the
+MCP, MCP Data Kit as an MCP server, automatic updates), in English, French and Arabic. Files are read in the
 browser and never uploaded; that privacy line is part of every pitch.
 
 Each article is **one row of the `posts` table per language**, each with its own slug, served at
@@ -68,7 +68,7 @@ failure handling are in `references/workflow.md`: read it on the first `write` o
    which is often not a translation. Arabic tech queries mix Arabic and Latin words ("تحويل ملف
    Excel إلى JSON"). Pick the pillar and the main tool from the strategy.
 3. **Gather facts** before prose. Every number or behaviour of another product (Excel limits, an
-   API spec, the MCP spec) gets a source URL, publisher and date, fetched this session. XLSX claims
+   API spec, the MCP spec) gets a source URL, publisher and date, fetched this session. MCP Data Kit claims
    only from the files in "Always start here" step 3, including limits (for example: the server
    send in Test API is for signed-in users only, at most 30 s and 5 MB).
 4. **Write a brief** (`seo-content-brief`): 6–9 H2s as questions, a table, a worked example with a

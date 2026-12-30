@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search and pick Unsplash photos for an XLSX blog article, following the Unsplash API terms.
+"""Search and pick Unsplash photos for an MCP Data Kit blog article, following the Unsplash API terms.
 
 Usage:
   unsplash_pick.py search "spreadsheet laptop" ["json code screen" ...] [--per-page 6]

@@ -41,7 +41,7 @@ Expect, for each URL:
   English one, the same set on all three pages. Fewer means a row is missing, not published, or has
   another `translation_key` (the scaffold sets it to the topic); a single-language article has none;
 - no `noindex` (a draft gets one: the migration didn't run, or `status` isn't `published`);
-- `<title>` = the title + " | XLSX", once; the description = the excerpt;
+- `<title>` = the title + " | MCP Data Kit", once; the description = the excerpt;
 - `<article lang="ar" dir="rtl">` for Arabic.
 
 Old and wrong-language addresses redirect permanently (308):

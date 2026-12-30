@@ -1,7 +1,7 @@
 // Rows of a file -> calls of an MCP tool, one per row. The calls change real data on someone's service:
 // a row that can't be converted is left out whole, and a row that may have been received is never sent again here.
 // A browser may still repeat a request by itself when a connection it reuses is cut before any answer (Chrome does, even
-// for a POST) and nothing tells the page: the page says so, and sending through the XLSX server avoids it.
+// for a POST) and nothing tells the page: the page says so, and sending through the MCP Data Kit server avoids it.
 import { convertValue } from "../converter";
 import { findLists, valueAt } from "../fetchPages";
 import { isPlainObject } from "../jsonGraph";
@@ -15,7 +15,7 @@ export const MAX_FAILURES = 5;
 export const MAX_UNCERTAIN = 2;
 const MAX_WAITS = 5;
 const MAX_WAIT = 120_000;
-// the XLSX server counts requests per minute
+// the MCP Data Kit server counts requests per minute
 const SERVER_LIMIT_WAIT = 21_000;
 const CALL_TIMEOUT = 120_000;
 // when stopping, the call being made is left this long to answer

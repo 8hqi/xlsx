@@ -9,10 +9,10 @@ import { retryAfterMs } from "../fetchPages";
 
 export const MODERN = "2026-07-28";
 export const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const CLIENT = { name: "XLSX", version: "1.0.0" };
+const CLIENT = { name: "MCP Data Kit", version: "1.0.0" };
 const MAX_LIST_PAGES = 50;
 const UNSUPPORTED_VERSION = -32022;
-// no use trying the other generation: these come from the XLSX server or the user
+// no use trying the other generation: these come from the MCP Data Kit server or the user
 const FINAL = ["aborted", "unauthorized", "tooManyRequests", "privateAddress", "dnsFailed", "invalidUrl", "invalidRequest", "requestTooLarge", "auth", "forbidden"];
 
 const failure = (code, extra) => Object.assign(new Error(code), { code, ...extra });
@@ -60,7 +60,7 @@ const textOf = (content) => (Array.isArray(content) ? content.filter((c) => c?.t
  *   rpc            the server refused the request (message)
  *   toolError      the tool ran and failed (message)
  *   inputRequired  the tool asks questions while it runs, which this page can't answer
- *   truncated      the reply is over the limit of the XLSX server
+ *   truncated      the reply is over the limit of the MCP Data Kit server
  *   and the codes of performRequest when there is no response
  */
 export function createMcpClient({ url, via, getHeaders = () => ({}), send }) {

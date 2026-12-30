@@ -21,7 +21,7 @@ at another language's address, a slug that doesn't exist).
 ### Out of the new article
 | Link | Count | Rule |
 |---|---|---|
-| Main tool (`bundle.tool`) | 1 in the first paragraph, 1 in the closing CTA | At the reader's language address: `/fr/excel-to-json`, `/ar/excel-to-json`; anchor = what the tool does ("convertir un fichier Excel en JSON"), not "XLSX" |
+| Main tool (`bundle.tool`) | 1 in the first paragraph, 1 in the closing CTA | At the reader's language address: `/fr/excel-to-json`, `/ar/excel-to-json`; anchor = what the tool does ("convertir un fichier Excel en JSON"), not "MCP Data Kit" |
 | Related tools | 1–2 | Where the reader needs them (`/visualizer` after the JSON, `/test-api` before an API), language-prefixed like the main tool |
 | Articles | 3–8 distinct, same language | Once 3 exist in that language, at their address (`/fr/blog/<slug>` from French). Spread across sections |
 | "Also in" line | optional, 1 per other language | A reader convenience only: hreflang already ties the versions (shared `translation_key`). When present, each at its own address: `[Français](/fr/blog/<fr-slug>) · [العربية](/ar/blog/<ar-slug>)` |

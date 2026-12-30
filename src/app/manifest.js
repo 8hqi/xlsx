@@ -4,8 +4,8 @@ const icon = (size, purpose) => ({ src: `/icons/${purpose}-${size}.png`, sizes: 
 export default function manifest() {
 	return {
 		id: "/",
-		name: "XLSX: Excel to JSON",
-		short_name: "XLSX",
+		name: "MCP Data Kit: Excel, JSON, API and MCP tools",
+		short_name: "MCP Data Kit",
 		description: "Convert, clean, check, combine and compare spreadsheets. Your files stay on your device.",
 		start_url: "/excel-to-json",
 		scope: "/",

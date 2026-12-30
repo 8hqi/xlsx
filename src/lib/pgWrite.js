@@ -63,7 +63,7 @@ async function withDatabase(connection, { ms, readOnly = false, checkHost = publ
 		ssl: verify === false ? { rejectUnauthorized: false } : { rejectUnauthorized: true, ...(ca.trim() && { ca }) },
 		connectionTimeoutMillis: CONNECT_MS,
 		// said here, or pg would read the variables of this server
-		sslnegotiation: "postgres", application_name: "XLSX", client_encoding: "UTF8",
+		sslnegotiation: "postgres", application_name: "MCP Data Kit", client_encoding: "UTF8",
 		stream: () => {
 			socket = new net.Socket();
 			const connect = socket.connect.bind(socket);

@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { idParam } from "@/lib/validate";
 import PostEditor from "@/Components/Blog/PostEditor";
 
-export const metadata = { title: "Blog | XLSX", robots: { index: false } };
+export const metadata = { title: "Blog | MCP Data Kit", robots: { index: false } };
 
 export default async function Page({ params }) {
 	const { id: param } = await params;

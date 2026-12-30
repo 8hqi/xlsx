@@ -36,7 +36,7 @@ describe("2026-07-28", () => {
 		expect(found.headers.get("content-type")).toMatch(/^application\/json/);
 		expect(found.body.result).toMatchObject({
 			resultType: "complete", supportedVersions: ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"], capabilities: { tools: {} }, cacheScope: "public",
-			_meta: { "io.modelcontextprotocol/serverInfo": { name: "xlsx" } },
+			_meta: { "io.modelcontextprotocol/serverInfo": { name: "mcp-data-kit" } },
 		});
 		const list = (await modern("tools/list")).body.result;
 		expect(list.tools).toHaveLength(5);
@@ -79,7 +79,7 @@ describe("2026-07-28", () => {
 describe("the versions before", () => {
 	test("initialize gives the version asked for, or the latest one", async () => {
 		const start = async (protocolVersion) => (await post(rpc("initialize", { protocolVersion, capabilities: {}, clientInfo: {} }))).body.result;
-		expect(await start("2025-06-18")).toMatchObject({ protocolVersion: "2025-06-18", serverInfo: { name: "xlsx" }, capabilities: { tools: {} } });
+		expect(await start("2025-06-18")).toMatchObject({ protocolVersion: "2025-06-18", serverInfo: { name: "mcp-data-kit" }, capabilities: { tools: {} } });
 		expect((await start("1999-01-01")).protocolVersion).toBe("2025-11-25");
 		expect((await start("2025-06-18")).resultType).toBeUndefined();
 	});
@@ -202,7 +202,7 @@ describe("with the client of the site", () => {
 	};
 
 	test("modern", async () => {
-		expect(await drive((r) => r)).toEqual({ name: "XLSX", version: "2026-07-28", tools: true, resources: false });
+		expect(await drive((r) => r)).toEqual({ name: "MCP Data Kit", version: "2026-07-28", tools: true, resources: false });
 		expect(seen.every(([, version]) => version === "2026-07-28")).toBe(true);
 	});
 

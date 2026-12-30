@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory of the XLSX blog: articles (from content/blog/*.json and the blog migrations), the tool
+"""Inventory of the MCP Data Kit blog: articles (from content/blog/*.json and the blog migrations), the tool
 pages they can link to, and the Unsplash photos already used.
 
 Usage:

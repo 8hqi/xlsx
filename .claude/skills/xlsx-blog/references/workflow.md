@@ -54,7 +54,7 @@ Before prose, list every fact in `meta.json` → `sources` (url, publisher, date
 session. Typical sources: Microsoft Support (Excel limits, date system), RFC 8259 (JSON), MDN (CORS,
 HTTP), the MCP specification (modelcontextprotocol.io), vendor docs for the APIs you name.
 
-XLSX claims come only from `README.md`, `src/landing/content/<tool>.json` and the locale files.
+MCP Data Kit claims come only from `README.md`, `src/landing/content/<tool>.json` and the locale files.
 Say what it does not do when it matters (no AI in "Suivre un format"; masking is not certified
 anonymization; server send needs an account, 30 s, 5 MB, public addresses only; automatic updates
 need an account). **Gate:** no number or product behaviour in the outline lacks a source.
@@ -106,7 +106,7 @@ python3 $K/validate_bundle.py content/blog/<topic>.json --live https://<origin>
 ```
 Fix every ERROR. For each WARN, fix it or write down why not. Then `seo-content` on the EN or FR
 version for E-E-A-T and thin-content signals. Check what the validator can't: no invented numbers,
-XLSX claims match the sources in step 3, anchors describe their target, each language reads natively.
+MCP Data Kit claims match the sources in step 3, anchors describe their target, each language reads natively.
 
 ## 8. Ship
 

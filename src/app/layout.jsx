@@ -9,11 +9,11 @@ import "./globals.css";
 export async function generateMetadata() {
 	return {
 		metadataBase: new URL(siteOrigin(await headers())),
-		title: "XLSX: Excel, JSON, API and MCP tools",
+		title: "MCP Data Kit: Excel, JSON, API and MCP tools",
 		description: "Free tools to convert Excel to JSON, reshape JSON, test APIs, compare and combine spreadsheets, and connect them to MCP servers.",
-		applicationName: "XLSX",
-		appleWebApp: { capable: true, title: "XLSX" },
-		openGraph: { siteName: "XLSX", type: "website" },
+		applicationName: "MCP Data Kit",
+		appleWebApp: { capable: true, title: "MCP Data Kit" },
+		openGraph: { siteName: "MCP Data Kit", type: "website" },
 	};
 }
 

@@ -1,4 +1,4 @@
-# XLSX blog strategy
+# MCP Data Kit blog strategy
 
 Read this before `plan` and `write`. Update the **Backlog** and **Log** whenever you validate,
 publish or drop a topic, so the next session starts from current facts. Current slugs live in
@@ -11,7 +11,7 @@ Organic visitors who open a tool. The tools are free and need no account, so the
 worth writing when:
 
 1. **People search it**, checked on a live SERP, not guessed.
-2. **An XLSX tool is the natural next step** for the reader, in the first paragraph.
+2. **An MCP Data Kit tool is the natural next step** for the reader, in the first paragraph.
 3. **It doesn't compete with the tool landing.** Each tool page has its own landing text and
    keyword per language (`src/landing/content/<tool>.json`). The landing owns the head term; the
    blog owns the questions, problems, comparisons and how-tos around it, and links the landing.
@@ -60,7 +60,7 @@ The landing keywords per language are in `content-inventory.md` (the "Tool and s
 | Factor | 1 | 2 | 3 |
 |---|---|---|---|
 | Demand (live SERP) | forums only, few results | tutorials and Q&A, some PAA | many guides, PAA, tools competing |
-| Fit (an XLSX tool is the next step) | tangential | helpful context | the reader opens the tool to do it |
+| Fit (an MCP Data Kit tool is the next step) | tangential | helpful context | the reader opens the tool to do it |
 | Links (internal) | pillar has < 2 articles | 2–4 | 5+ and a tool that needs supporting articles |
 | Difficulty | thin results, forums, machine-translated | mid (vendor blogs, Medium) | Microsoft, MDN, Stack Overflow top answer, big SaaS |
 

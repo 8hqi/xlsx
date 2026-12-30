@@ -13,10 +13,10 @@ beforeEach(() => {
 
 test("the e-mail holds the message, its files and a link", () => {
 	const mail = contactEmail(message, "https://x.test");
-	expect(mail.subject).toBe("[XLSX] Bug : message de Amal");
+	expect(mail.subject).toBe("[MCP Data Kit] Bug : message de Amal");
 	expect(mail.replyTo).toEqual({ name: "Amal", address: "amal@example.com" });
 	for (const part of ["Ligne 1\nLigne 2", "- capture.png (2,0 Mo)", "https://x.test/admin/messages"]) expect(mail.text).toContain(part);
-	expect(contactEmail({ ...message, name: "A\r\nBcc: b@x.test", files: [] }).subject).toBe("[XLSX] Bug : message de A Bcc: b@x.test");
+	expect(contactEmail({ ...message, name: "A\r\nBcc: b@x.test", files: [] }).subject).toBe("[MCP Data Kit] Bug : message de A Bcc: b@x.test");
 });
 
 test("nothing is sent until it is set up", async () => {

@@ -10,7 +10,7 @@ import PostList from "@/Components/Blog/PostList";
 export async function generateMetadata() {
 	const page = await pageLanguage();
 	const i18n = createI18n(page.lang);
-	const title = `${i18n.t("blog.title")} | XLSX`;
+	const title = `${i18n.t("blog.title")} | MCP Data Kit`;
 	const description = i18n.t("blog.text");
 	return {
 		title: { absolute: title },

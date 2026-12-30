@@ -3,7 +3,7 @@ import { readBody } from "./http";
 const failure = (code) => Object.assign(new Error(code), { code });
 
 /**
- * Sends one request from the browser or through the XLSX server.
+ * Sends one request from the browser or through the MCP Data Kit server.
  * redirect: "error" refuses redirections, which would take custom headers (an API key) to another site.
  * The browser drops Authorization itself, and the server never follows any.
  * credentials: "omit" leaves the cookies of this site out, when the address comes from someone else.

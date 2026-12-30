@@ -301,7 +301,7 @@ export function detectPaging(response, url, listPath = []) {
 
 const RETRIES = 3;
 const MAX_WAIT = 120_000;
-// the XLSX server counts requests per minute: three waits cover a whole minute
+// the MCP Data Kit server counts requests per minute: three waits cover a whole minute
 const SERVER_LIMIT_WAIT = 21_000;
 // APIs with a cursor may send an empty page in the middle of a list, but not go on for ever
 const EMPTY_PAGES = 3;

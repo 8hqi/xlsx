@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "excel to json converter",
-    "title": "Excel to JSON converter, free and in your browser | XLSX",
+    "title": "Excel to JSON converter, free and in your browser | MCP Data Kit",
     "description": "Free Excel to JSON converter. Turn xlsx, csv or ods rows into nested JSON, set types, clean and check the data, then copy it or load it into a database.",
     "heading": "An Excel to JSON converter that builds the JSON you need",
     "intro": [
@@ -87,7 +87,7 @@
   },
   "fr": {
     "keyword": "convertir excel en json",
-    "title": "Convertir Excel en JSON gratuitement, en ligne | XLSX",
+    "title": "Convertir Excel en JSON gratuitement, en ligne | MCP Data Kit",
     "description": "Convertir Excel en JSON gratuitement : clés imbriquées, types, nettoyage et contrôle des lignes, puis copie, téléchargement ou chargement en base.",
     "heading": "Convertir Excel en JSON, avec la structure que vous voulez",
     "intro": [
@@ -173,7 +173,7 @@
   },
   "ar": {
     "keyword": "تحويل excel إلى json",
-    "title": "تحويل Excel إلى JSON مجانًا داخل المتصفح | XLSX",
+    "title": "تحويل Excel إلى JSON مجانًا داخل المتصفح | MCP Data Kit",
     "description": "أداة مجانية لتحويل Excel إلى JSON: مفاتيح متداخلة وأنواع للقيم وتنظيف الصفوف وفحصها، ثم النسخ أو التنزيل بعدة صيغ أو التحميل في قاعدة بيانات.",
     "heading": "تحويل Excel إلى JSON بالبنية التي تحتاجها",
     "intro": [

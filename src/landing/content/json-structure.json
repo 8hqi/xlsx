@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "rename json keys",
-    "title": "Rename JSON keys, nest and flatten them online | XLSX",
+    "title": "Rename JSON keys, nest and flatten them online | MCP Data Kit",
     "description": "Rename JSON keys, nest them into objects, flatten nested objects or leave keys out, for free. Your JSON stays in your browser. Download JSON, CSV or Excel.",
     "heading": "Rename JSON keys and change the structure of your JSON",
     "intro": [
@@ -87,7 +87,7 @@
   },
   "fr": {
     "keyword": "modifier la structure d’un json",
-    "title": "Modifier la structure d’un JSON en ligne | XLSX",
+    "title": "Modifier la structure d’un JSON en ligne | MCP Data Kit",
     "description": "Modifier la structure d’un JSON gratuitement : renommez les clés, imbriquez-les, aplatissez les objets ou excluez des clés. Vos données restent chez vous.",
     "heading": "Modifier la structure d’un JSON sans écrire de code",
     "intro": [
@@ -173,7 +173,7 @@
   },
   "ar": {
     "keyword": "تعديل بنية JSON",
-    "title": "تعديل بنية JSON وإعادة تسمية المفاتيح | XLSX",
+    "title": "تعديل بنية JSON وإعادة تسمية المفاتيح | MCP Data Kit",
     "description": "تعديل بنية JSON مجانًا: أعد تسمية المفاتيح، واجمعها في كائنات، وسطّح الكائنات المتداخلة، أو استبعد مفاتيح. تبقى بياناتك في متصفحك دون أي رفع.",
     "heading": "تعديل بنية JSON دون كتابة كود",
     "intro": [

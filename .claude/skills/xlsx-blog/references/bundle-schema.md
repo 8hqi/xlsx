@@ -18,7 +18,7 @@ strings is where quotes and newlines go wrong.
   "posts": {
     "en": {
       "slug": "nested-json-to-excel",     // unique across ALL posts (any language); see "Slugs" below
-      "title": "How to convert nested JSON to Excel",   // H1 and <title> ("<title> | XLSX"); ≤ 53 chars
+      "title": "How to convert nested JSON to Excel",   // H1 and <title> ("<title> | MCP Data Kit"); ≤ 53 chars
       "excerpt": "…",                     // meta description and card text; 120–160 chars (app max 300)
       "focus_keyword": "convert nested json to excel",
       "secondary_keywords": ["flatten json to excel", "json to excel nested"],
@@ -45,7 +45,7 @@ strings is where quotes and newlines go wrong.
 | `slug` | `posts.<lang>.slug` | the address `/blog/<slug>` (en), `/fr/blog/<slug>`, `/ar/blog/<slug>` (`postPath`), also the canonical (`src/app/blog/[slug]/page.jsx`) |
 | `lang` | the key (`en`/`fr`/`ar`) | the address prefix, so `<html lang dir>` and the site header; `<article lang dir>`; the lists `/fr/blog`, `/ar/blog` put their language first |
 | `translation_key` | the bundle's `topic` (slugified, ≤ 100) | `alternates.languages` (hreflang) to every published row with the same key, `x-default` = the English one; sitemap alternates; where a wrong-language address redirects |
-| `title` | `title` | H1, and `<title>` = `title + " | XLSX"`, og:title |
+| `title` | `title` | H1, and `<title>` = `title + " | MCP Data Kit"`, og:title |
 | `excerpt` | `excerpt` | meta description, og:description, card text |
 | `content` | `content` | Markdown rendered by `src/Components/Blog/Markdown.jsx` |
 | `cover_url` | `cover.url` | cover image (with `alt=""`), card image, og:image |

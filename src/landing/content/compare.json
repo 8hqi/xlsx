@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "compare two excel files",
-    "title": "Compare two Excel files and export the changes | XLSX",
+    "title": "Compare two Excel files and export the changes | MCP Data Kit",
     "description": "Compare two Excel files for free: see the rows added, removed or changed between two versions and download only the changes. Files stay in your browser.",
     "heading": "Compare two Excel files row by row, by key",
     "intro": [
@@ -87,7 +87,7 @@
   },
   "fr": {
     "keyword": "comparer deux fichiers excel",
-    "title": "Comparer deux fichiers Excel et exporter l’écart | XLSX",
+    "title": "Comparer deux fichiers Excel et exporter l’écart | MCP Data Kit",
     "description": "Comparer deux fichiers Excel gratuitement : lignes ajoutées, supprimées ou modifiées entre deux versions, et export des seuls changements. Sans envoi.",
     "heading": "Comparer deux fichiers Excel ligne par ligne, par clé",
     "intro": [
@@ -173,7 +173,7 @@
   },
   "ar": {
     "keyword": "مقارنة ملفين excel",
-    "title": "مقارنة ملفين Excel وتصدير التغييرات مجانًا | XLSX",
+    "title": "مقارنة ملفين Excel وتصدير التغييرات مجانًا | MCP Data Kit",
     "description": "مقارنة ملفين Excel مجانًا: اعرف الصفوف التي أضيفت أو حُذفت أو تغيّرت بين نسختين من ملف، ونزّل التغييرات فقط. تبقى الملفات في متصفحك ولا تُرفع.",
     "heading": "مقارنة ملفين Excel صفًا بصف حسب المفتاح",
     "intro": [

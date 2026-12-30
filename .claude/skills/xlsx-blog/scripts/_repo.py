@@ -15,8 +15,8 @@ from pathlib import Path
 LOCALES = ("en", "fr", "ar")
 # What src/utils/blog.js enforces (POST_LIMITS)
 LIMITS = {"title": 150, "excerpt": 300, "content": 100_000, "slug": 100, "translationKey": 100}
-# The page <title> is `${post.title} | XLSX` (src/app/blog/[slug]/page.jsx)
-TITLE_SUFFIX = " | XLSX"
+# The page <title> is `${post.title} | MCP Data Kit` (src/app/blog/[slug]/page.jsx)
+TITLE_SUFFIX = " | MCP Data Kit"
 BUNDLE_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -26,7 +26,7 @@ def repo_root() -> Path:
         for p in (start, *start.parents):
             if (p / "prisma" / "schema.prisma").is_file() and (p / "src" / "utils" / "blog.js").is_file():
                 return p
-    raise SystemExit("Cannot find the XLSX repo (prisma/schema.prisma + src/utils/blog.js). Run from inside it.")
+    raise SystemExit("Cannot find the MCP Data Kit repo (prisma/schema.prisma + src/utils/blog.js). Run from inside it.")
 
 
 def content_dir() -> Path:

@@ -103,7 +103,7 @@ real("PostgreSQL", () => {
 	afterAll(() => admin?.end());
 	const closed = async () => {
 		for (let i = 0; i < 20; i++) {
-			if ((await sql("SELECT count(*)::int AS n FROM pg_stat_activity WHERE application_name = 'XLSX'"))[0].n === 0) return true;
+			if ((await sql("SELECT count(*)::int AS n FROM pg_stat_activity WHERE application_name = 'MCP Data Kit'"))[0].n === 0) return true;
 			await new Promise((done) => setTimeout(done, 50));
 		}
 		return false;

@@ -37,7 +37,7 @@ export async function generateMetadata({ params }) {
 	const languages = await versions(post);
 	const multilingual = Object.keys(languages).length > 1;
 	return {
-		title: `${post.title} | XLSX`,
+		title: `${post.title} | MCP Data Kit`,
 		description,
 		alternates: {
 			canonical: own,

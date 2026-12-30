@@ -1,12 +1,12 @@
 {
   "en": {
     "keyword": "online api tester",
-    "title": "Online API tester: send requests for free | XLSX",
+    "title": "Online API tester: send requests for free | MCP Data Kit",
     "description": "Free online API tester. Send GET, POST, PUT, PATCH or DELETE requests with headers and auth, read the response, and send one request per Excel row.",
     "heading": "A free online API tester that works with your spreadsheet data",
     "intro": [
       "Test API is an online API tester: enter a URL, choose a method and press Send to read the status, time, headers and body of the response. It is free and opens without an account. You can add headers, a JSON body, and a bearer token or a user name and password.",
-      "Most online testers stop at one request at a time. Here, the data you convert in Excel to JSON lands in the body, and a JSON array can go out as one request per item. When an API blocks calls from a browser because of CORS, signed-in users can send the same request from the XLSX server."
+      "Most online testers stop at one request at a time. Here, the data you convert in Excel to JSON lands in the body, and a JSON array can go out as one request per item. When an API blocks calls from a browser because of CORS, signed-in users can send the same request from the MCP Data Kit server."
     ],
     "steps": [
       {
@@ -15,7 +15,7 @@
       },
       {
         "title": "Press Send",
-        "text": "Click Send or press Ctrl+Enter from anywhere on the page. Choose whether the request leaves from this browser or from the XLSX server."
+        "text": "Click Send or press Ctrl+Enter from anywhere on the page. Choose whether the request leaves from this browser or from the MCP Data Kit server."
       },
       {
         "title": "Read the response",
@@ -41,7 +41,7 @@
       },
       {
         "title": "From the browser or the server",
-        "text": "From this browser, the request reaches localhost, but the API must allow CORS. From the XLSX server, it works with APIs that block browsers, on public addresses only."
+        "text": "From this browser, the request reaches localhost, but the API must allow CORS. From the MCP Data Kit server, it works with APIs that block browsers, on public addresses only."
       },
       {
         "title": "Recent and saved requests",
@@ -65,15 +65,15 @@
     "questions": [
       {
         "q": "Is this online API tester free?",
-        "a": "Yes. Test API is free and opens without an account. An account only lets you save requests and send them from the XLSX server."
+        "a": "Yes. Test API is free and opens without an account. An account only lets you save requests and send them from the MCP Data Kit server."
       },
       {
         "q": "Why does my request get no response?",
-        "a": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site, which is called CORS. Signed-in users can send the same request from the XLSX server, which avoids it."
+        "a": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site, which is called CORS. Signed-in users can send the same request from the MCP Data Kit server, which avoids it."
       },
       {
         "q": "Can I test an API that runs on localhost?",
-        "a": "Yes, send it from this browser. The XLSX server only calls public addresses, so it can't reach localhost or a private network."
+        "a": "Yes, send it from this browser. The MCP Data Kit server only calls public addresses, so it can't reach localhost or a private network."
       },
       {
         "q": "How do I send every row of an Excel file to an API?",
@@ -87,12 +87,12 @@
   },
   "fr": {
     "keyword": "tester une api en ligne",
-    "title": "Tester une API en ligne gratuitement | XLSX",
+    "title": "Tester une API en ligne gratuitement | MCP Data Kit",
     "description": "Tester une API en ligne gratuitement : requêtes GET, POST, PUT, PATCH ou DELETE avec en-têtes et authentification, et une requête par ligne Excel.",
     "heading": "Tester une API en ligne avec les données de vos tableaux",
     "intro": [
       "Pour tester une API en ligne, saisissez l’URL, choisissez la méthode et cliquez sur Envoyer : le statut, le temps, les en-têtes et le corps de la réponse s’affichent. L’outil est gratuit et s’ouvre sans compte. Vous pouvez ajouter des en-têtes, un corps JSON et un jeton Bearer ou un nom d’utilisateur et un mot de passe.",
-      "La plupart des testeurs en ligne envoient une requête à la fois. Ici, les données converties dans Excel vers JSON arrivent dans le corps, et un tableau JSON peut partir en une requête par élément. Quand une API bloque les appels depuis un navigateur (CORS), les utilisateurs connectés peuvent envoyer la même requête depuis le serveur XLSX."
+      "La plupart des testeurs en ligne envoient une requête à la fois. Ici, les données converties dans Excel vers JSON arrivent dans le corps, et un tableau JSON peut partir en une requête par élément. Quand une API bloque les appels depuis un navigateur (CORS), les utilisateurs connectés peuvent envoyer la même requête depuis le serveur MCP Data Kit."
     ],
     "steps": [
       {
@@ -101,7 +101,7 @@
       },
       {
         "title": "Envoyez-la",
-        "text": "Cliquez sur Envoyer ou appuyez sur Ctrl+Entrée. Choisissez si la requête part de ce navigateur ou du serveur XLSX."
+        "text": "Cliquez sur Envoyer ou appuyez sur Ctrl+Entrée. Choisissez si la requête part de ce navigateur ou du serveur MCP Data Kit."
       },
       {
         "title": "Lisez la réponse",
@@ -127,7 +127,7 @@
       },
       {
         "title": "Depuis le navigateur ou le serveur",
-        "text": "Depuis ce navigateur, la requête atteint localhost, mais l’API doit autoriser ce site (CORS). Depuis le serveur XLSX, elle passe avec les API qui bloquent les navigateurs, vers des adresses publiques seulement."
+        "text": "Depuis ce navigateur, la requête atteint localhost, mais l’API doit autoriser ce site (CORS). Depuis le serveur MCP Data Kit, elle passe avec les API qui bloquent les navigateurs, vers des adresses publiques seulement."
       },
       {
         "title": "Requêtes récentes et enregistrées",
@@ -151,15 +151,15 @@
     "questions": [
       {
         "q": "Cet outil pour tester une API est-il gratuit ?",
-        "a": "Oui. Il est gratuit et s’ouvre sans compte. Un compte sert seulement à enregistrer vos requêtes et à les envoyer depuis le serveur XLSX."
+        "a": "Oui. Il est gratuit et s’ouvre sans compte. Un compte sert seulement à enregistrer vos requêtes et à les envoyer depuis le serveur MCP Data Kit."
       },
       {
         "q": "Pourquoi ma requête ne reçoit-elle aucune réponse ?",
-        "a": "Le serveur est peut-être arrêté ou l’URL erronée. Souvent, l’API n’accepte pas les appels d’un navigateur depuis un autre site : c’est le CORS. Une fois connecté, vous pouvez envoyer la même requête depuis le serveur XLSX, ce qui évite ce problème."
+        "a": "Le serveur est peut-être arrêté ou l’URL erronée. Souvent, l’API n’accepte pas les appels d’un navigateur depuis un autre site : c’est le CORS. Une fois connecté, vous pouvez envoyer la même requête depuis le serveur MCP Data Kit, ce qui évite ce problème."
       },
       {
         "q": "Peut-on tester une API en localhost ?",
-        "a": "Oui, en l’envoyant depuis ce navigateur. Le serveur XLSX n’appelle que des adresses publiques : il n’atteint ni localhost ni un réseau privé."
+        "a": "Oui, en l’envoyant depuis ce navigateur. Le serveur MCP Data Kit n’appelle que des adresses publiques : il n’atteint ni localhost ni un réseau privé."
       },
       {
         "q": "Comment envoyer chaque ligne d’un fichier Excel à une API ?",
@@ -173,12 +173,12 @@
   },
   "ar": {
     "keyword": "اختبار API اونلاين",
-    "title": "اختبار API اونلاين مجانًا | XLSX",
+    "title": "اختبار API اونلاين مجانًا | MCP Data Kit",
     "description": "اختبار API اونلاين مجانًا: أرسل طلبات GET وPOST وPUT وPATCH وDELETE مع الترويسات والمصادقة، واقرأ الاستجابة، وأرسل طلبًا لكل صف من ملف Excel.",
     "heading": "اختبار API اونلاين باستخدام بيانات جداولك",
     "intro": [
       "لاختبار API اونلاين، أدخل الرابط واختر الطريقة واضغط إرسال، فتظهر أمامك حالة الاستجابة ومدتها وترويساتها ومحتواها. الأداة مجانية وتُفتح دون حساب ودون تثبيت أي برنامج. يمكنك إضافة ترويسات ومحتوى JSON، ثم اختيار نوع المصادقة: رمز Bearer أو اسم مستخدم وكلمة مرور، فيُضاف كترويسة Authorization.",
-      "معظم أدوات الاختبار على الإنترنت ترسل طلبًا واحدًا في كل مرة. هنا تصل البيانات التي حوّلتها في Excel إلى JSON إلى محتوى الطلب، ويمكن إرسال مصفوفة JSON بطلب مستقل لكل عنصر. وإذا كانت الواجهة تحظر الطلبات القادمة من المتصفح بسبب CORS، يستطيع المستخدم المسجَّل إرسال الطلب نفسه من خادم XLSX."
+      "معظم أدوات الاختبار على الإنترنت ترسل طلبًا واحدًا في كل مرة. هنا تصل البيانات التي حوّلتها في Excel إلى JSON إلى محتوى الطلب، ويمكن إرسال مصفوفة JSON بطلب مستقل لكل عنصر. وإذا كانت الواجهة تحظر الطلبات القادمة من المتصفح بسبب CORS، يستطيع المستخدم المسجَّل إرسال الطلب نفسه من خادم MCP Data Kit."
     ],
     "steps": [
       {
@@ -187,7 +187,7 @@
       },
       {
         "title": "أرسله",
-        "text": "اضغط إرسال أو Ctrl+Enter من أي مكان في الصفحة. اختر هل يُرسل الطلب من هذا المتصفح أم من خادم XLSX."
+        "text": "اضغط إرسال أو Ctrl+Enter من أي مكان في الصفحة. اختر هل يُرسل الطلب من هذا المتصفح أم من خادم MCP Data Kit."
       },
       {
         "title": "اقرأ الاستجابة",
@@ -213,7 +213,7 @@
       },
       {
         "title": "من المتصفح أو من الخادم",
-        "text": "من هذا المتصفح يصل الطلب إلى localhost، لكن يجب أن تسمح الواجهة لهذا الموقع (CORS). ومن خادم XLSX يعمل مع الواجهات التي تحظر المتصفحات، نحو العناوين العامة فقط."
+        "text": "من هذا المتصفح يصل الطلب إلى localhost، لكن يجب أن تسمح الواجهة لهذا الموقع (CORS). ومن خادم MCP Data Kit يعمل مع الواجهات التي تحظر المتصفحات، نحو العناوين العامة فقط."
       },
       {
         "title": "الطلبات الأخيرة والمحفوظة",
@@ -237,15 +237,15 @@
     "questions": [
       {
         "q": "هل أداة اختبار API هذه مجانية؟",
-        "a": "نعم. الأداة مجانية وتُفتح دون حساب. الحساب يفيد فقط في حفظ الطلبات وإرسالها من خادم XLSX."
+        "a": "نعم. الأداة مجانية وتُفتح دون حساب. الحساب يفيد فقط في حفظ الطلبات وإرسالها من خادم MCP Data Kit."
       },
       {
         "q": "لماذا لا يصلني أي رد على طلبي؟",
-        "a": "قد يكون الخادم متوقفًا أو الرابط خاطئًا. وغالبًا لا تقبل الواجهة الطلبات القادمة من متصفح على موقع آخر، وهذا ما يسمى CORS. بعد تسجيل الدخول يمكنك إرسال الطلب نفسه من خادم XLSX لتجاوز ذلك."
+        "a": "قد يكون الخادم متوقفًا أو الرابط خاطئًا. وغالبًا لا تقبل الواجهة الطلبات القادمة من متصفح على موقع آخر، وهذا ما يسمى CORS. بعد تسجيل الدخول يمكنك إرسال الطلب نفسه من خادم MCP Data Kit لتجاوز ذلك."
       },
       {
         "q": "هل يمكن اختبار API يعمل على localhost؟",
-        "a": "نعم، أرسله من هذا المتصفح. خادم XLSX لا يتصل إلا بالعناوين العامة، فلا يصل إلى localhost ولا إلى شبكة خاصة."
+        "a": "نعم، أرسله من هذا المتصفح. خادم MCP Data Kit لا يتصل إلا بالعناوين العامة، فلا يصل إلى localhost ولا إلى شبكة خاصة."
       },
       {
         "q": "كيف أرسل كل صفوف ملف Excel إلى API؟",

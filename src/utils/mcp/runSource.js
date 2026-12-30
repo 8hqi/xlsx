@@ -4,7 +4,7 @@ import { fetchAll } from "../fetchPages";
 import { argumentFields, toolPages } from "./extract";
 
 export const MAX_ITEMS = 100_000;
-/** Pause between two pages: the XLSX server takes 120 requests per minute from a user. */
+/** Pause between two pages: the MCP Data Kit server takes 120 requests per minute from a user. */
 export const PAGE_DELAY = { server: 600, browser: 100 };
 
 // the server may send anything: only a text can be shown

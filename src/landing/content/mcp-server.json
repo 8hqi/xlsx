@@ -1,11 +1,11 @@
 {
   "en": {
     "keyword": "excel mcp server for claude",
-    "title": "Excel MCP server for Claude, nothing to install | XLSX",
+    "title": "Excel MCP server for Claude, nothing to install | MCP Data Kit",
     "description": "An Excel MCP server for Claude and other assistants: read spreadsheets, make Excel and CSV files, compare lists. Free, with no account and no key.",
     "heading": "An Excel MCP server for Claude and other assistants",
     "intro": [
-      "XLSX is an Excel MCP server for Claude: add its address as a connector, and the assistant can read your spreadsheets, make files and compare lists during a conversation. MCP (Model Context Protocol) is the standard that lets an assistant use the tools of another service.",
+      "MCP Data Kit is an Excel MCP server for Claude: add its address as a connector, and the assistant can read your spreadsheets, make files and compare lists during a conversation. MCP (Model Context Protocol) is the standard that lets an assistant use the tools of another service.",
       "There is nothing to install on your computer: the server is already online, and you paste one address, with no account and no key. It works in Claude on the web and on your computer, in Claude Code, and in other assistants that support MCP over HTTP."
     ],
     "steps": [
@@ -83,11 +83,11 @@
   },
   "fr": {
     "keyword": "serveur MCP Excel pour Claude",
-    "title": "Serveur MCP Excel pour Claude, sans installation | XLSX",
+    "title": "Serveur MCP Excel pour Claude, sans installation | MCP Data Kit",
     "description": "Un serveur MCP Excel pour Claude et d’autres assistants : lire des tableaux, créer des fichiers Excel ou CSV, comparer des listes. Gratuit, sans compte.",
     "heading": "Un serveur MCP Excel pour Claude et les autres assistants",
     "intro": [
-      "XLSX est un serveur MCP Excel pour Claude : ajoutez son adresse comme connecteur, et l’assistant pourra lire vos tableaux, créer des fichiers et comparer des listes pendant une conversation. MCP (Model Context Protocol) est le standard qui permet à un assistant d’utiliser les outils d’un autre service.",
+      "MCP Data Kit est un serveur MCP Excel pour Claude : ajoutez son adresse comme connecteur, et l’assistant pourra lire vos tableaux, créer des fichiers et comparer des listes pendant une conversation. MCP (Model Context Protocol) est le standard qui permet à un assistant d’utiliser les outils d’un autre service.",
       "Rien à installer sur votre ordinateur : le serveur est déjà en ligne, et vous collez une adresse, sans compte et sans clé. Il fonctionne dans Claude sur le web et sur ordinateur, dans Claude Code, et dans les autres assistants compatibles MCP en HTTP."
     ],
     "steps": [
@@ -165,11 +165,11 @@
   },
   "ar": {
     "keyword": "خادم MCP لـ Excel في Claude",
-    "title": "خادم MCP لـ Excel في Claude دون تثبيت | XLSX",
+    "title": "خادم MCP لـ Excel في Claude دون تثبيت | MCP Data Kit",
     "description": "خادم MCP لـ Excel في Claude والمساعدات الأخرى: قراءة الجداول، وإنشاء ملفات Excel وCSV، ومقارنة القوائم. مجاني، بلا حساب وبلا مفتاح ودون أي تثبيت.",
     "heading": "خادم MCP لـ Excel في Claude والمساعدات الأخرى",
     "intro": [
-      "XLSX خادم MCP لـ Excel في Claude: أضف عنوانه كموصل، فيصبح المساعد قادرًا على قراءة جداولك وإنشاء الملفات ومقارنة القوائم أثناء المحادثة. ‏MCP أو Model Context Protocol هو المعيار الذي يتيح للمساعد الذكي استعمال أدوات خدمة أخرى وقراءة بياناتها عند الطلب.",
+      "MCP Data Kit خادم MCP لـ Excel في Claude: أضف عنوانه كموصل، فيصبح المساعد قادرًا على قراءة جداولك وإنشاء الملفات ومقارنة القوائم أثناء المحادثة. ‏MCP أو Model Context Protocol هو المعيار الذي يتيح للمساعد الذكي استعمال أدوات خدمة أخرى وقراءة بياناتها عند الطلب.",
       "لا شيء تثبّته على حاسوبك: الخادم متاح على الإنترنت، وتلصق عنوانًا واحدًا، بلا حساب وبلا مفتاح. ويعمل في Claude على الويب وعلى الحاسوب، وفي Claude Code، وفي المساعدات الأخرى التي تدعم MCP عبر HTTP."
     ],
     "steps": [

@@ -1,7 +1,7 @@
 {
   "en": {
     "keyword": "excel to mcp server",
-    "title": "Excel to MCP server: one tool call per row | XLSX",
+    "title": "Excel to MCP server: one tool call per row | MCP Data Kit",
     "description": "Excel to MCP server: each row of your Excel, CSV, ODS or JSON file runs one MCP tool. Try one row first, then send the others. Free, in your browser.",
     "heading": "Excel to MCP server, one row at a time",
     "intro": [
@@ -69,7 +69,7 @@
       },
       {
         "q": "Can the same row be sent twice?",
-        "a": "Not by this page. But if the connection is cut during a call, the browser may send that row again by itself. If a duplicate would be serious, sign in and send from the XLSX server."
+        "a": "Not by this page. But if the connection is cut during a call, the browser may send that row again by itself. If a duplicate would be serious, sign in and send from the MCP Data Kit server."
       },
       {
         "q": "Is my file uploaded?",
@@ -83,7 +83,7 @@
   },
   "fr": {
     "keyword": "Excel vers un serveur MCP",
-    "title": "Excel vers un serveur MCP : un appel par ligne | XLSX",
+    "title": "Excel vers un serveur MCP : un appel par ligne | MCP Data Kit",
     "description": "Excel vers un serveur MCP : chaque ligne de votre fichier Excel, CSV, ODS ou JSON lance un outil. Essayez une ligne, puis envoyez les autres. Gratuit.",
     "heading": "D’Excel vers un serveur MCP, ligne par ligne",
     "intro": [
@@ -151,7 +151,7 @@
       },
       {
         "q": "Une ligne peut-elle partir deux fois ?",
-        "a": "Pas à cause de cette page. Mais si la connexion est coupée pendant un appel, le navigateur peut renvoyer la ligne tout seul. Si un doublon serait grave, connectez-vous et envoyez depuis le serveur XLSX."
+        "a": "Pas à cause de cette page. Mais si la connexion est coupée pendant un appel, le navigateur peut renvoyer la ligne tout seul. Si un doublon serait grave, connectez-vous et envoyez depuis le serveur MCP Data Kit."
       },
       {
         "q": "Mon fichier est-il envoyé en ligne ?",
@@ -165,7 +165,7 @@
   },
   "ar": {
     "keyword": "من Excel إلى خادم MCP",
-    "title": "من Excel إلى خادم MCP: تشغيل واحد لكل صف | XLSX",
+    "title": "من Excel إلى خادم MCP: تشغيل واحد لكل صف | MCP Data Kit",
     "description": "من Excel إلى خادم MCP مجانًا: كل صف في ملف Excel أو CSV أو ODS أو JSON يشغّل أداة MCP مرة واحدة. جرّب صفًا واحدًا أولًا، ثم أرسل بقية الصفوف.",
     "heading": "من Excel إلى خادم MCP، صفًا بعد صف",
     "intro": [
@@ -233,7 +233,7 @@
       },
       {
         "q": "هل يمكن أن يُرسل الصف نفسه مرتين؟",
-        "a": "ليس بسبب هذه الصفحة. لكن إذا انقطع الاتصال أثناء التشغيل فقد يعيد المتصفح إرسال الصف من تلقائه. إذا كان التكرار خطيرًا فسجّل الدخول وأرسل من خادم XLSX."
+        "a": "ليس بسبب هذه الصفحة. لكن إذا انقطع الاتصال أثناء التشغيل فقد يعيد المتصفح إرسال الصف من تلقائه. إذا كان التكرار خطيرًا فسجّل الدخول وأرسل من خادم MCP Data Kit."
       },
       {
         "q": "هل يُرفع ملفي إلى الإنترنت؟",

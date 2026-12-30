@@ -1,11 +1,11 @@
 {
   "en": {
     "keyword": "json visualizer",
-    "title": "JSON visualizer: graph, database schema and SQL | XLSX",
+    "title": "JSON visualizer: graph, database schema and SQL | MCP Data Kit",
     "description": "Free JSON visualizer. See a JSON or Excel file as a graph, infer its database tables, draw a diagram from CREATE TABLE and export SQL, Mermaid or Excel.",
     "heading": "A JSON visualizer that also draws your database",
     "intro": [
-      "This JSON visualizer draws your data as a graph you can search, fold and export as a PNG. Open a JSON or Excel file, paste JSON, or load the sample data. It is free, needs no account and runs in your browser like the other XLSX tools.",
+      "This JSON visualizer draws your data as a graph you can search, fold and export as a PNG. Open a JSON or Excel file, paste JSON, or load the sample data. It is free, needs no account and runs in your browser like the other MCP Data Kit tools.",
       "Most JSON viewers stop at the tree. Here the same data also becomes database tables: nested objects and arrays turn into related tables with their keys. You can draw a diagram from your own CREATE TABLE statements, then export a SQL script, a Mermaid ER diagram or an Excel file."
     ],
     "steps": [
@@ -87,11 +87,11 @@
   },
   "fr": {
     "keyword": "visualiser un json",
-    "title": "Visualiser un JSON en graphe ou en schéma SQL | XLSX",
+    "title": "Visualiser un JSON en graphe ou en schéma SQL | MCP Data Kit",
     "description": "Visualiser un JSON gratuitement : graphe interactif, schéma de base de données déduit des données ou d’un CREATE TABLE, export SQL, Mermaid ou Excel.",
     "heading": "Visualiser un JSON, puis le voir comme une base de données",
     "intro": [
-      "Pour visualiser un JSON, ouvrez un fichier JSON ou Excel, ou collez du JSON : il s’affiche en graphe que vous pouvez fouiller, replier et exporter en PNG. Le visualiseur est gratuit, sans compte, et s’ouvre dans votre navigateur comme les autres outils XLSX.",
+      "Pour visualiser un JSON, ouvrez un fichier JSON ou Excel, ou collez du JSON : il s’affiche en graphe que vous pouvez fouiller, replier et exporter en PNG. Le visualiseur est gratuit, sans compte, et s’ouvre dans votre navigateur comme les autres outils MCP Data Kit.",
       "La plupart des visionneuses JSON s’arrêtent à l’arbre. Ici, les mêmes données deviennent aussi des tables : les objets imbriqués et les tableaux forment des tables liées, avec leurs clés. Vous pouvez aussi dessiner un diagramme à partir de vos CREATE TABLE, puis exporter un script SQL, un diagramme ER Mermaid ou un fichier Excel."
     ],
     "steps": [
@@ -173,11 +173,11 @@
   },
   "ar": {
     "keyword": "عارض JSON",
-    "title": "عارض JSON: مخطط ومخطط قاعدة بيانات وSQL | XLSX",
+    "title": "عارض JSON: مخطط ومخطط قاعدة بيانات وSQL | MCP Data Kit",
     "description": "عارض JSON مجاني: اعرض ملف JSON أو Excel كمخطط تفاعلي، واستنتج جداول قاعدة البيانات أو ارسمها من CREATE TABLE، ثم صدّر SQL أو Mermaid أو Excel.",
     "heading": "عارض JSON يرسم قاعدة بياناتك أيضًا",
     "intro": [
-      "يرسم عارض JSON بياناتك كمخطط يمكنك البحث فيه وطيّ أجزائه وتصديره كصورة PNG. افتح ملف JSON أو Excel، أو الصق JSON، أو حمّل البيانات النموذجية، أو أرسل إليه نتيجة أداة أخرى. الأداة مجانية ولا تحتاج إلى حساب، وتعمل في متصفحك مثل باقي أدوات XLSX.",
+      "يرسم عارض JSON بياناتك كمخطط يمكنك البحث فيه وطيّ أجزائه وتصديره كصورة PNG. افتح ملف JSON أو Excel، أو الصق JSON، أو حمّل البيانات النموذجية، أو أرسل إليه نتيجة أداة أخرى. الأداة مجانية ولا تحتاج إلى حساب، وتعمل في متصفحك مثل باقي أدوات MCP Data Kit.",
       "تكتفي أغلب أدوات عرض JSON بالشجرة. هنا تتحول البيانات نفسها أيضًا إلى جداول قاعدة بيانات: تصبح الكائنات المتداخلة والمصفوفات جداول مرتبطة بمفاتيحها. ويمكنك رسم مخطط من أوامر CREATE TABLE الخاصة بك، ثم تصدير سكربت SQL أو مخطط علاقات Mermaid أو ملف Excel."
     ],
     "steps": [
