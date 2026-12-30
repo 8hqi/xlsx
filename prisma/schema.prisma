@@ -101,22 +101,24 @@ model ContactFile {
 
 // An article of the blog, written by an admin in /admin/blog
 model Post {
-  id          Int       @id @default(autoincrement())
-  slug        String    @unique // its address: /blog/<slug>
-  lang        String // en, fr or ar
-  title       String
-  excerpt     String    @default("")
-  content     String    @default("") // Markdown (src/utils/markdown.js)
-  coverUrl    String?   @map("cover_url")
-  status      String    @default("draft") // "draft" or "published"
-  publishedAt DateTime? @map("published_at") // first publication
-  authorId    Int?      @map("author_id")
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
+  id             Int       @id @default(autoincrement())
+  slug           String    @unique // its address: /blog/<slug> in English, /fr/blog/<slug>, /ar/blog/<slug>
+  lang           String // en, fr or ar
+  translationKey String?   @map("translation_key") // the same for the versions of one article in other languages
+  title          String
+  excerpt        String    @default("")
+  content        String    @default("") // Markdown (src/utils/markdown.js)
+  coverUrl       String?   @map("cover_url")
+  status         String    @default("draft") // "draft" or "published"
+  publishedAt    DateTime? @map("published_at") // first publication
+  authorId       Int?      @map("author_id")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
 
   author User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
 
   @@index([status, publishedAt])
+  @@index([translationKey])
   @@map("posts")
 }
 

@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "combine excel files",
+    "title": "Combine Excel files into one table, free | XLSX",
+    "description": "Combine Excel files for free: stack monthly files or sheets into one table, or add columns from a second sheet like VLOOKUP. Nothing is uploaded.",
+    "heading": "Combine Excel files without Power Query or formulas",
+    "intro": [
+      "To combine Excel files, drop them into Combine spreadsheets: their rows are put under one another in a single table that you download as Excel or CSV. Twelve monthly files, or several sheets of one workbook, become one table. The tool is free, needs no account, and reads the files in your browser without uploading them.",
+      "Most online mergers just paste files together, and Power Query asks you to set up a query. Here, columns are matched by their name, even when the order differs, and you see which columns are missing from a file or spelled differently. A second mode adds columns from another sheet through a shared column, like VLOOKUP without the formula."
+    ],
+    "steps": [
+      {
+        "title": "Choose what to do",
+        "text": "Pick Stack files to put files under one another, or Match two sheets to bring in columns from a second sheet."
+      },
+      {
+        "title": "Add your files",
+        "text": "Choose or drop Excel, CSV or ODS files. Set the header row of each file, its order, and the sheets to include."
+      },
+      {
+        "title": "Download the result",
+        "text": "Check the preview and the notes on the columns, then download the table as Excel or CSV, or open it in Excel to JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Columns matched by name",
+        "text": "Capital letters, accents and spaces around a header don't matter. A column that is missing in one file is left empty for its rows."
+      },
+      {
+        "title": "Notes on uneven files",
+        "text": "You see which columns are only in one sheet and which were spelled differently but treated as the same, so a renamed header doesn't go unnoticed."
+      },
+      {
+        "title": "Every sheet of a workbook",
+        "text": "When a file holds several sheets, tick the ones to add. A source column can say which file or sheet each row comes from."
+      },
+      {
+        "title": "Match two sheets, like VLOOKUP",
+        "text": "Choose a shared column, such as a customer number, and the columns to add. Keep or drop the rows without a match, and ignore capital letters if needed."
+      },
+      {
+        "title": "Clear matching rules",
+        "text": "The number 1 and the text “1” match, “007” and “7” don't, and empty cells never match. Values that appear several times in the second sheet use their first row."
+      },
+      {
+        "title": "Files stay on your device",
+        "text": "The files are read in your browser and never uploaded. They can be .xlsx, .xls, .xlsm, .xlsb, .ods or .csv."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Monthly reports into one year",
+        "text": "An accountant stacks twelve monthly sales exports into one table, with a source column that keeps the month of each row."
+      },
+      {
+        "title": "Adding prices to an order list",
+        "text": "A shop manager matches the orders sheet with the product sheet on the product code, and adds the price and category columns."
+      },
+      {
+        "title": "Branch files into one list",
+        "text": "An HR team merges the staff lists sent by each branch, then checks the columns that some branches named differently."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How do I combine several Excel files into one?",
+        "a": "Open Combine spreadsheets, choose Stack files and add your files. Their rows are put under one another and columns with the same name are matched. Download the result as Excel or CSV."
+      },
+      {
+        "q": "What if my files don't have the same columns?",
+        "a": "Columns are matched by name, so their order doesn't matter. A column missing in one file is left empty for its rows, and the tool lists the columns that aren't in every sheet so you can check a renamed header."
+      },
+      {
+        "q": "Can I do a VLOOKUP between two files without a formula?",
+        "a": "Yes. Choose Match two sheets, pick the shared column in each sheet and tick the columns to add. You see how many rows found a match and which values were not found."
+      },
+      {
+        "q": "Are my files uploaded to a server?",
+        "a": "No. Combine spreadsheets reads the files in your browser and never uploads them. No account is needed."
+      },
+      {
+        "q": "Is there a size limit?",
+        "a": "An Excel sheet holds 1,048,576 rows and 16,384 columns at most. If the result is larger, download it as CSV."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "fusionner des fichiers excel",
+    "title": "Fusionner des fichiers Excel en un tableau | XLSX",
+    "description": "Fusionner des fichiers Excel gratuitement : empilez fichiers mensuels ou feuilles en un tableau, ou ajoutez des colonnes comme RECHERCHEV. Sans envoi.",
+    "heading": "Fusionner des fichiers Excel sans Power Query ni formule",
+    "intro": [
+      "Pour fusionner des fichiers Excel, déposez-les dans Combiner des tableaux : leurs lignes sont mises bout à bout dans un seul tableau, à télécharger en Excel ou en CSV. Douze fichiers mensuels, ou plusieurs feuilles d’un classeur, deviennent un seul tableau. C’est gratuit, sans compte, et les fichiers sont lus dans votre navigateur sans être envoyés.",
+      "La plupart des outils en ligne collent les fichiers l’un après l’autre, et Power Query demande de construire une requête. Ici, les colonnes sont associées par leur nom, même dans un ordre différent, et vous voyez celles qui manquent dans un fichier ou qui sont écrites autrement. Un second mode ajoute les colonnes d’une autre feuille grâce à une colonne commune, comme RECHERCHEV sans la formule."
+    ],
+    "steps": [
+      {
+        "title": "Choisissez l’opération",
+        "text": "Empiler des fichiers pour les mettre bout à bout, ou Rapprocher deux feuilles pour ajouter les colonnes d’une deuxième feuille."
+      },
+      {
+        "title": "Ajoutez vos fichiers",
+        "text": "Choisissez ou déposez des fichiers Excel, CSV ou ODS. Réglez la ligne des en-têtes de chacun, leur ordre et les feuilles à inclure."
+      },
+      {
+        "title": "Téléchargez le résultat",
+        "text": "Vérifiez l’aperçu et les remarques sur les colonnes, puis téléchargez le tableau en Excel ou en CSV, ou ouvrez-le dans Excel vers JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Colonnes associées par leur nom",
+        "text": "Les majuscules, les accents et les espaces autour d’un en-tête ne comptent pas. Une colonne absente d’un fichier reste vide pour ses lignes."
+      },
+      {
+        "title": "Écarts signalés",
+        "text": "Vous voyez les colonnes présentes dans une seule feuille et celles écrites autrement mais traitées comme la même. Un en-tête renommé ne passe pas inaperçu."
+      },
+      {
+        "title": "Toutes les feuilles d’un classeur",
+        "text": "Quand un fichier contient plusieurs feuilles, cochez celles à ajouter. Une colonne peut indiquer d’où vient chaque ligne."
+      },
+      {
+        "title": "Rapprocher deux feuilles, comme RECHERCHEV",
+        "text": "Choisissez une colonne commune, par exemple un numéro client, et les colonnes à ajouter. Gardez ou retirez les lignes sans correspondance, et ignorez les majuscules si besoin."
+      },
+      {
+        "title": "Des règles claires",
+        "text": "Le nombre 1 et le texte « 1 » correspondent, « 007 » et « 7 » non, et les cellules vides ne correspondent jamais. Une valeur présente plusieurs fois dans la deuxième feuille prend sa première ligne."
+      },
+      {
+        "title": "Les fichiers restent chez vous",
+        "text": "Les fichiers sont lus dans votre navigateur et ne sont jamais envoyés. Formats acceptés : .xlsx, .xls, .xlsm, .xlsb, .ods et .csv."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Les mois d’une année",
+        "text": "Un comptable empile douze exports mensuels de ventes en un seul tableau, avec une colonne qui garde le mois de chaque ligne."
+      },
+      {
+        "title": "Ajouter les prix aux commandes",
+        "text": "Un gérant de boutique rapproche la feuille des commandes et celle des produits sur le code article, et ajoute le prix et la catégorie."
+      },
+      {
+        "title": "Les listes de chaque agence",
+        "text": "Le service RH fusionne les listes du personnel envoyées par chaque agence, puis vérifie les colonnes nommées autrement."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment fusionner plusieurs fichiers Excel en un seul ?",
+        "a": "Ouvrez Combiner des tableaux, choisissez Empiler des fichiers et ajoutez vos fichiers. Leurs lignes sont mises bout à bout et les colonnes de même nom sont associées. Téléchargez ensuite le résultat en Excel ou en CSV."
+      },
+      {
+        "q": "Et si mes fichiers n’ont pas les mêmes colonnes ?",
+        "a": "Les colonnes sont associées par leur nom, leur ordre ne compte donc pas. Une colonne absente d’un fichier reste vide pour ses lignes, et l’outil liste les colonnes qui ne sont pas dans toutes les feuilles."
+      },
+      {
+        "q": "Peut-on faire une RECHERCHEV entre deux fichiers sans formule ?",
+        "a": "Oui. Choisissez Rapprocher deux feuilles, indiquez la colonne commune dans chaque feuille et cochez les colonnes à ajouter. Vous voyez combien de lignes ont une correspondance et quelles valeurs n’ont pas été trouvées."
+      },
+      {
+        "q": "Mes fichiers sont-ils envoyés sur un serveur ?",
+        "a": "Non. Les fichiers sont lus dans votre navigateur et ne sont jamais envoyés. Aucun compte n’est nécessaire."
+      },
+      {
+        "q": "Y a-t-il une limite de taille ?",
+        "a": "Une feuille Excel contient au plus 1 048 576 lignes et 16 384 colonnes. Si le résultat est plus grand, téléchargez-le en CSV."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "دمج ملفات excel",
+    "title": "دمج ملفات Excel في جدول واحد مجانًا | XLSX",
+    "description": "دمج ملفات Excel مجانًا: اجمع الملفات الشهرية أو أوراق المصنف في جدول واحد، أو أضف أعمدة من ورقة ثانية مثل VLOOKUP. لا يُرفع أي ملف إلى الخادم.",
+    "heading": "دمج ملفات Excel دون Power Query ودون صيغ",
+    "intro": [
+      "لدمج ملفات Excel، أضفها إلى أداة دمج الجداول، فتوضع صفوفها بعضها تحت بعض في جدول واحد تنزّله بصيغة Excel أو CSV. اثنا عشر ملفًا شهريًا، أو عدة أوراق من مصنف واحد، تصبح جدولًا واحدًا. الأداة مجانية ولا تحتاج إلى حساب، وتُقرأ الملفات في متصفحك ولا تُرفع أبدًا.",
+      "معظم أدوات الدمج على الإنترنت تلصق الملفات بعضها وراء بعض، وPower Query يطلب منك إعداد استعلام. هنا تُطابَق الأعمدة حسب أسمائها حتى لو اختلف ترتيبها، وترى الأعمدة الناقصة في ملف ما أو المكتوبة بشكل مختلف. وهناك وضع ثانٍ يضيف أعمدة من ورقة أخرى بواسطة عمود مشترك، مثل VLOOKUP دون كتابة الصيغة."
+    ],
+    "steps": [
+      {
+        "title": "اختر العملية",
+        "text": "اختر تجميع الملفات لوضعها بعضها تحت بعض، أو مطابقة ورقتين لإضافة أعمدة من ورقة ثانية."
+      },
+      {
+        "title": "أضف ملفاتك",
+        "text": "اختر ملفات Excel أو CSV أو ODS أو اسحبها إلى الصفحة. حدد صف العناوين في كل ملف، وترتيب الملفات، والأوراق المطلوبة."
+      },
+      {
+        "title": "نزّل النتيجة",
+        "text": "راجع المعاينة والملاحظات على الأعمدة، ثم نزّل الجدول بصيغة Excel أو CSV، أو افتحه في أداة Excel إلى JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "مطابقة الأعمدة حسب الاسم",
+        "text": "لا تُحسب حالة الأحرف اللاتينية ولا علاماتها ولا المسافات حول العنوان. والعمود الغائب عن ملف ما يبقى فارغًا في صفوفه."
+      },
+      {
+        "title": "تنبيه عند اختلاف الملفات",
+        "text": "ترى الأعمدة الموجودة في ورقة واحدة فقط، والأعمدة المكتوبة بشكل مختلف التي عوملت كعمود واحد، فلا يمر عنوان معدّل دون أن تلاحظه."
+      },
+      {
+        "title": "كل أوراق المصنف",
+        "text": "إذا كان الملف يضم عدة أوراق، حدد الأوراق التي تريد إضافتها. ويمكن إضافة عمود يبيّن مصدر كل صف."
+      },
+      {
+        "title": "مطابقة ورقتين مثل VLOOKUP",
+        "text": "اختر عمودًا مشتركًا، مثل رقم العميل، والأعمدة المراد إضافتها. احتفظ بالصفوف التي ليس لها مقابل أو احذفها، وتجاهل حالة الأحرف عند الحاجة."
+      },
+      {
+        "title": "قواعد واضحة للمطابقة",
+        "text": "الرقم 1 والنص «1» متطابقان، أما «007» و«7» فمختلفان، والخلايا الفارغة لا تتطابق أبدًا. وإذا تكررت قيمة في الورقة الثانية يُستخدم أول صف لها."
+      },
+      {
+        "title": "الملفات تبقى على جهازك",
+        "text": "تُقرأ الملفات في متصفحك ولا تُرفع أبدًا. الصيغ المقبولة: .xlsx و.xls و.xlsm و.xlsb و.ods و.csv."
+      }
+    ],
+    "uses": [
+      {
+        "title": "تقارير الأشهر في سنة واحدة",
+        "text": "محاسب يجمع اثني عشر ملف مبيعات شهريًا في جدول واحد، مع عمود يحفظ شهر كل صف."
+      },
+      {
+        "title": "إضافة الأسعار إلى الطلبات",
+        "text": "مدير متجر يطابق ورقة الطلبات مع ورقة المنتجات عبر رمز المنتج، ويضيف عمودي السعر والفئة."
+      },
+      {
+        "title": "قوائم الفروع في قائمة واحدة",
+        "text": "فريق الموارد البشرية يدمج قوائم الموظفين التي يرسلها كل فرع، ثم يراجع الأعمدة التي سمّتها بعض الفروع بشكل مختلف."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كيف أدمج عدة ملفات Excel في ملف واحد؟",
+        "a": "افتح أداة دمج الجداول، واختر تجميع الملفات، وأضف ملفاتك. توضع الصفوف بعضها تحت بعض، وتُطابَق الأعمدة التي تحمل الاسم نفسه. ثم نزّل النتيجة بصيغة Excel أو CSV."
+      },
+      {
+        "q": "ماذا لو لم تكن الأعمدة نفسها في كل الملفات؟",
+        "a": "تُطابَق الأعمدة حسب أسمائها، فلا يهم ترتيبها. العمود الغائب عن ملف يبقى فارغًا في صفوفه، وتعرض الأداة الأعمدة غير الموجودة في كل الأوراق لتتحقق من العناوين المعدّلة."
+      },
+      {
+        "q": "هل يمكن عمل VLOOKUP بين ملفين دون صيغة؟",
+        "a": "نعم. اختر مطابقة ورقتين، وحدد العمود المشترك في كل ورقة، وأشّر على الأعمدة المراد إضافتها. سترى عدد الصفوف التي وُجد لها مقابل والقيم التي لم يُعثر عليها."
+      },
+      {
+        "q": "هل تُرفع ملفاتي إلى خادم؟",
+        "a": "لا. تقرأ الأداة الملفات في متصفحك ولا ترفعها أبدًا، ولا تحتاج إلى حساب."
+      },
+      {
+        "q": "هل يوجد حد لحجم الملفات؟",
+        "a": "تتسع ورقة Excel الواحدة لـ 1,048,576 صفًا و16,384 عمودًا على الأكثر. إذا كانت النتيجة أكبر من ذلك، نزّلها بصيغة CSV."
+      }
+    ]
+  }
+}

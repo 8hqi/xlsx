@@ -561,37 +561,570 @@
 	to { background: var(--code-pick); }
 }
 
-/* ----------------------------------------------------------------- formats */
+/* ------------------------------------------------------------- every tool */
 
-.home .formats {
-	display: grid;
-	gap: 2rem;
-	margin: 0;
-	padding: 0 var(--edge) clamp(4rem, 8vw, 7rem);
+/* the tools as the cells of a sheet: a list, and beside it a dark preview sheet
+   with a formula bar. Pointing at a tool selects it, as a cell is selected. */
+.toolsheet {
+	padding: clamp(2rem, 5vw, 4rem) var(--edge) clamp(3rem, 6vw, 5rem);
 }
 
-.formats__row {
+.home .toolsheet .section-title {
+	margin-bottom: 0.75rem;
+}
+
+.toolsheet__text {
+	max-width: 40rem;
+	margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+	font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+	color: var(--ink-soft);
+}
+
+.toolsheet__book {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 0.5rem 2rem;
-	align-items: baseline;
+	gap: clamp(1.25rem, 2.5vw, 2.5rem);
+	align-items: start;
 }
 
-.home .formats dt {
+/* ---- the list */
+
+.toolsheet__list {
+	padding: 0.5rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 1.5rem;
+}
+
+.toolsheet__group + .toolsheet__group {
+	margin-top: 0.5rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--cell-line);
+}
+
+.home .toolsheet__group-title {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0;
+	padding: 0.75rem 1rem 0.375rem;
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
 	font-weight: 600;
 	color: var(--muted);
 }
 
-.home .formats dd {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem 1.5rem;
+.toolsheet__group ul {
 	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.home .toolsheet__row {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: "name glyph" "what glyph";
+	column-gap: 1rem;
+	align-items: center;
+	padding: 0.75rem 1rem;
+	color: var(--ink);
+	text-decoration: none;
+	border-radius: 0.875rem;
+	transition: background-color 0.15s ease;
+}
+
+/* the selected cell: a cobalt frame with the fill handle at its corner */
+.toolsheet__row::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--cobalt);
+	border-radius: inherit;
+	opacity: 0;
+	transform: scale(0.985);
+	transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+	pointer-events: none;
+}
+
+.toolsheet__row::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset-block-end: -0.25rem;
+	inset-inline-end: 0.875rem;
+	width: 0.5rem;
+	height: 0.5rem;
+	background: var(--cobalt);
+	border: 2px solid var(--surface);
+	box-sizing: content-box;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.home .toolsheet__row:hover {
+	color: var(--ink);
+	background: #f3f5ff;
+}
+
+.toolsheet__row:focus-visible {
+	outline: 3px solid var(--cobalt-deep);
+	outline-offset: 3px;
+}
+
+.toolsheet__name {
+	grid-area: name;
 	font-family: var(--font-display);
-	font-size: clamp(1.25rem, 2.4vw, 2rem);
-	font-weight: 600;
-	line-height: 1.3;
-	letter-spacing: -0.015em;
+	font-size: 1.125rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+.toolsheet__what {
+	grid-area: what;
+	margin-top: 0.125rem;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	color: var(--ink-soft);
+}
+
+.toolsheet__glyph {
+	grid-area: glyph;
+	display: flex;
+	align-items: center;
+	gap: 0.3125rem;
+}
+
+/* a cell drawn as a key cap */
+.toolsheet__cell {
+	padding: 0.25rem 0.4375rem;
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--ink);
+	background: #ffffff;
+	border: 1px solid #8294ec;
+	border-radius: 0.3125rem;
+	box-shadow: 0 2px 0 #8294ec;
+}
+
+.toolsheet__op {
+	font-weight: 700;
+	color: var(--cobalt);
+}
+
+/* ---- the preview: shown beside the list on wide screens only */
+
+.toolsheet__preview {
+	display: none;
+}
+
+@media (min-width: 64rem) {
+	.toolsheet__book {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+	}
+
+	/* the list already names the from → to in large in the preview */
+	.toolsheet__glyph {
+		opacity: 0.55;
+		transition: opacity 0.15s ease;
+	}
+
+	.toolsheet__row[data-active] .toolsheet__glyph {
+		opacity: 1;
+	}
+
+	/* the selected tool is the one the preview shows, so it is only marked beside it */
+	.home .toolsheet__row[data-active] {
+		background: #f3f5ff;
+	}
+
+	.toolsheet__row[data-active]::after,
+	.toolsheet__row[data-active]::before {
+		opacity: 1;
+		transform: none;
+	}
+
+	.toolsheet__preview {
+		position: sticky;
+		top: 6.5rem;
+		display: flex;
+		flex-direction: column;
+		min-height: 30rem;
+		overflow: hidden;
+		color: #ffffff;
+		background: var(--ink);
+		border-radius: 1.5rem;
+		box-shadow: 0 1.5rem 3rem -1.5rem rgba(23, 32, 54, 0.55);
+	}
+
+	/* the formula bar of a sheet */
+	.toolsheet__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+		padding: 1rem 1.375rem;
+		background: #1f2a47;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.toolsheet__fx {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 700;
+		color: var(--ochre);
+		padding-inline-end: 0.875rem;
+		border-inline-end: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	.toolsheet__formula {
+		overflow: hidden;
+		font-family: var(--font-code);
+		font-size: 0.9375rem;
+		color: #dfe4ff;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		background: none;
+		animation: toolsheet-type 0.5s steps(24, end) both;
+	}
+
+	.toolsheet__formula::after {
+		content: "";
+		display: inline-block;
+		width: 2px;
+		height: 1.1em;
+		margin-inline-start: 2px;
+		vertical-align: -0.2em;
+		background: var(--ochre);
+		animation: toolsheet-caret 1s steps(1) infinite;
+	}
+
+	/* the column letters of the sheet, on the same 7.5rem as its cell lines */
+	.toolsheet__heads {
+		display: flex;
+		overflow: hidden;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #8a93ab;
+		background: #1b2541;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.toolsheet__heads span {
+		flex: 0 0 7.5rem;
+		padding-block: 0.3125rem;
+		text-align: center;
+		border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	/* the sheet the formula fills: faint cell lines behind the tool */
+	.toolsheet__stage {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		gap: 0.75rem;
+		padding: clamp(2rem, 3.5vw, 3rem);
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+		background-size: 7.5rem 2.25rem;
+		background-position: -1px -1px;
+	}
+
+	.toolsheet__big {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: auto;
+		padding-top: 1rem;
+		perspective: 40rem;
+	}
+
+	.toolsheet__big .toolsheet__cell {
+		padding: 0.75rem 1.125rem;
+		font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+		border-color: var(--field);
+		border-radius: 0.75rem;
+		box-shadow: 0 0.3125rem 0 var(--field);
+		animation: toolsheet-flap 0.42s cubic-bezier(0.3, 0.7, 0.4, 1.2) both;
+		animation-delay: calc(var(--i) * 70ms);
+		transform-origin: 50% 0;
+	}
+
+	.toolsheet__big .toolsheet__op {
+		font-family: var(--font-display);
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		color: var(--field);
+		animation: toolsheet-op 0.3s ease-out 80ms both;
+	}
+
+	.home .toolsheet__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 3.4vw, 3.25rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.02;
+	}
+
+	.home .toolsheet__desc {
+		max-width: 28rem;
+		margin: 0;
+		font-size: 1.0625rem;
+		color: #c6cdf2;
+	}
+
+	.home .toolsheet__open,
+	.home .toolsheet__open:hover {
+		margin-top: 0.75rem;
+		padding: 0.75rem 1.375rem;
+		font-weight: 600;
+		color: #ffffff;
+		text-decoration: none;
+		background: var(--cobalt);
+		border-radius: 999px;
+		transition: background-color 0.15s ease;
+	}
+
+	.home .toolsheet__open:hover {
+		background: var(--cobalt-hover);
+	}
+}
+
+@keyframes toolsheet-type {
+	from { max-width: 0; }
+	to { max-width: 100%; }
+}
+
+@keyframes toolsheet-caret {
+	50% { opacity: 0; }
+}
+
+@keyframes toolsheet-flap {
+	from { transform: rotateX(-88deg); color: transparent; }
+}
+
+@keyframes toolsheet-op {
+	from { opacity: 0; transform: scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toolsheet__formula,
+	.toolsheet__formula::after,
+	.toolsheet__big .toolsheet__cell,
+	.toolsheet__big .toolsheet__op {
+		animation: none;
+	}
+
+	.toolsheet__row::after {
+		transition: none;
+	}
+}
+
+@media (max-width: 30rem) {
+	.home .toolsheet__row {
+		grid-template-areas: "name" "what" "glyph";
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.toolsheet__glyph {
+		margin-top: 0.5rem;
+	}
+}
+
+/* ------------------------------------------------------------ also in XLSX */
+
+.extras {
+	padding: 0 var(--edge) clamp(4rem, 8vw, 7rem);
+}
+
+.home .extras__title {
+	margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+
+.extras__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1.75rem 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.extras__list li {
+	padding-top: 1rem;
+	border-top: 2px solid var(--ink);
+}
+
+.home .extras__list h3 {
+	margin: 0 0 0.375rem;
+	font-family: var(--font-display);
+	font-size: 1.1875rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.extras__list p {
+	margin: 0;
+	color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toolsheet__row,
+	.toolsheet__row::before,
+	.toolsheet__cell {
+		transition: none;
+	}
+}
+
+/* ----------------------------------------------------------------- formats */
+
+/* two rows that run edge to edge, in opposite directions; "Reads" and "Writes" stay put and the formats pass under them */
+.home .formats {
+	--label-w: calc(var(--edge) + 14rem);
+
+	display: grid;
+	margin: 0;
+	padding: 0 0 clamp(4rem, 8vw, 7rem);
+}
+
+.formats__row {
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.formats__row + .formats__row {
+	border-top: 1px solid var(--cell-line);
+}
+
+.home .formats dt {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	width: var(--label-w);
+	padding-inline-start: var(--edge);
+	box-sizing: border-box;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--ink);
+	pointer-events: none;
+	background: linear-gradient(to right, var(--paper) calc(100% - 5rem), rgba(245, 247, 250, 0));
+}
+
+[dir="rtl"] .home .formats dt {
+	background: linear-gradient(to left, var(--paper) calc(100% - 5rem), rgba(245, 247, 250, 0));
+}
+
+/* the label, with an arrow in or out */
+.home .formats dt .formats__icon {
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0.4375rem;
+	box-sizing: border-box;
+	color: #ffffff;
+	background: var(--cobalt);
+	border-radius: 0.75rem;
+	box-shadow: 0 3px 0 var(--cobalt-deep);
+}
+
+.home .formats dd {
+	margin: 0;
+}
+
+.formats__track {
+	display: flex;
+	width: max-content;
+	animation: formats-run 48s linear infinite;
+}
+
+.formats__row--reverse .formats__track {
+	animation-direction: reverse;
+	animation-duration: 56s;
+}
+
+/* stops under the pointer, to read a name */
+.formats__row:hover .formats__track {
+	animation-play-state: paused;
+}
+
+@keyframes formats-run {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.formats__list {
+	display: flex;
+	flex: none;
+	gap: clamp(2rem, 4vw, 3.75rem);
+	padding-inline-end: clamp(2rem, 4vw, 3.75rem);
+}
+
+.formats__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4.4vw, 4rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.035em;
+	white-space: nowrap;
+	color: var(--ink);
+}
+
+.formats__item .formats__icon {
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	color: var(--cobalt);
+}
+
+.formats__row--reverse .formats__item .formats__icon {
+	color: var(--ochre);
+}
+
+@media (max-width: 47.99rem) {
+	.home .formats {
+		--label-w: calc(var(--edge) + 9.5rem);
+	}
+}
+
+/* still: the formats wrap after the label, and are listed once */
+@media (prefers-reduced-motion: reduce) {
+	.formats__track {
+		width: auto;
+		animation: none;
+	}
+
+	.formats__list {
+		flex-wrap: wrap;
+		flex: 1;
+		row-gap: 0.5rem;
+		padding-inline: var(--label-w) var(--edge);
+	}
+
+	[dir="rtl"] .formats__list {
+		padding-inline: var(--edge) var(--label-w);
+	}
+
+	.formats__list[aria-hidden="true"] {
+		display: none;
+	}
 }
 
 /* ------------------------------------------------------------------ footer */
@@ -601,10 +1134,9 @@
 	position: relative;
 	isolation: isolate;
 	display: grid;
-	gap: 2rem;
+	gap: 1.5rem;
 	align-content: center;
-	min-height: min(40rem, 80vh);
-	padding: 4rem var(--edge);
+	padding: 3rem var(--edge) 2rem;
 	color: #ffffff;
 	background: #1a2440 url("/images/brand/cover-dark.webp") 100% 45% / cover no-repeat;
 }
@@ -625,9 +1157,9 @@
 
 .home .closing__title {
 	max-width: 36rem;
-	margin: 0 0 1rem;
+	margin: 0 0 0.75rem;
 	font-family: var(--font-display);
-	font-size: clamp(2rem, 4.2vw, 3.75rem);
+	font-size: clamp(2rem, 3.6vw, 3.25rem);
 	font-weight: 700;
 	line-height: 1.02;
 	letter-spacing: -0.03em;
@@ -660,10 +1192,22 @@
 .home .closing__links {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-	gap: 2rem 1.5rem;
-	margin-top: 1rem;
-	padding-top: 2rem;
+	gap: 1.5rem;
+	padding-top: 1.5rem;
 	border-top: 1px solid rgba(213, 219, 255, 0.25);
+}
+
+/* the longest list (every file tool) in two columns, so the block stays short
+   enough for the sloth sitting on its top edge to stay in sight at the end of the page */
+@media (min-width: 40rem) {
+	.home .closing__links {
+		grid-template-columns: 2fr 1fr 1fr;
+	}
+
+	.home .closing__links > div:first-child ul {
+		columns: 2;
+		column-gap: 1.5rem;
+	}
 }
 
 .home .closing__links h3 {
@@ -681,7 +1225,7 @@
 
 .home .closing__links a {
 	display: inline-block;
-	padding: 0.375rem 0;
+	padding: 0.25rem 0;
 	color: #d5dbff;
 	text-decoration: none;
 }
@@ -763,12 +1307,6 @@
 
 	[dir="rtl"] .closing::before {
 		display: none;
-	}
-}
-
-@media (min-width: 48rem) {
-	.formats__row {
-		grid-template-columns: 6rem minmax(0, 1fr);
 	}
 }
 

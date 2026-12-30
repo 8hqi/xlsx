@@ -13,7 +13,7 @@ import '../field.css'
 import '../field-app.css'
 import './blog.css'
 
-const FIELDS = ['title', 'slug', 'lang', 'excerpt', 'content', 'coverUrl']
+const FIELDS = ['title', 'slug', 'lang', 'translationKey', 'excerpt', 'content', 'coverUrl']
 const same = (a, b) => FIELDS.every((f) => a[f] === b[f])
 
 const storage = {
@@ -32,7 +32,7 @@ const PostEditor = ({ post }) => {
   const picture = useRef(null)
   const target = useRef('content') // where the chosen picture goes
   const key = `blogDraft:${post?.id ?? 'new'}`
-  const [saved, setSaved] = useState(() => post ?? { title: '', slug: '', lang: baseLanguage(i18n.resolvedLanguage), excerpt: '', content: '', coverUrl: '', status: 'draft' })
+  const [saved, setSaved] = useState(() => post ?? { title: '', slug: '', lang: baseLanguage(i18n.resolvedLanguage), translationKey: '', excerpt: '', content: '', coverUrl: '', status: 'draft' })
   const [form, setForm] = useState(saved)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null) // { kind: 'ok' | 'error', text }
@@ -94,7 +94,7 @@ const PostEditor = ({ post }) => {
         setStatus({ kind: 'error', text: t(`blog.editor.errors.${body.errors ? 'fields' : body.code === 'changed' ? 'changed' : code ?? 'failed'}`) })
         return
       }
-      const next = { ...body.post, coverUrl: body.post.coverUrl ?? '' }
+      const next = { ...body.post, coverUrl: body.post.coverUrl ?? '', translationKey: body.post.translationKey ?? '' }
       setRestored(false)
       if (!post) {
         storage.write(key, null)
@@ -189,7 +189,7 @@ const PostEditor = ({ post }) => {
         <div className="cv-actions">
           <button type="button" className="cv-btn cv-btn--primary" disabled={Boolean(busy) || (published && !dirty)} onClick={() => save('published')}>{t(published ? 'blog.editor.update' : 'blog.editor.publish')}</button>
           <button type="button" className="cv-btn" disabled={Boolean(busy) || (!published && !dirty)} onClick={() => save('draft')}>{t(published ? 'blog.editor.unpublish' : 'blog.editor.save')}</button>
-          {post && <Link className="cv-btn" href={postPath(saved.slug)} target="_blank">{t('blog.admin.view')}</Link>}
+          {post && <Link className="cv-btn" href={postPath(saved.slug, saved.lang)} target="_blank">{t('blog.admin.view')}</Link>}
         </div>
       </header>
 
@@ -218,7 +218,13 @@ const PostEditor = ({ post }) => {
           <span>{t('blog.editor.slug')}</span>
           <input {...input('slug')} dir="ltr" spellCheck="false" placeholder={slugify(form.title)} />
           {error('slug')}
-          <small><bdi dir="ltr">/blog/{address || '…'}</bdi>{published && form.slug !== saved.slug && <> · {t('blog.editor.slugWarning')}</>}</small>
+          <small><bdi dir="ltr">{form.lang === 'en' ? '' : `/${form.lang}`}/blog/{address || '…'}</bdi>{published && form.slug !== saved.slug && <> · {t('blog.editor.slugWarning')}</>}</small>
+        </label>
+        <label className="bl-form__wide">
+          <span>{t('blog.editor.translationKey')}</span>
+          <input {...input('translationKey')} dir="ltr" spellCheck="false" placeholder="excel-to-json-guide" />
+          {error('translationKey')}
+          <small>{t('blog.editor.translationKeyHint')}</small>
         </label>
         <label className="bl-form__wide">
           <span>{t('blog.editor.excerpt')}</span>

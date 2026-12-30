@@ -35,7 +35,32 @@
 		"mcp": "MCP servers",
 		"excelToMcp": "Excel to MCP",
 		"automations": "Automatic updates",
-		"mcpServer": "XLSX in Claude"
+		"mcpServer": "XLSX in Claude",
+		"panel": {
+			"title": "Every tool, one place",
+			"text": "Each one opens in your browser. Your files stay with you.",
+			"home": "See what XLSX does"
+		},
+		"ticker": {
+			"label": "Excel to"
+		},
+		"desc": {
+			"home": "Start here and see what XLSX does",
+			"excelToJson": "Turn a sheet into JSON or load it into a database",
+			"jsonStructure": "Rename, move and nest the keys of a JSON",
+			"testApi": "Send a request and read what comes back",
+			"fakeData": "Make realistic rows in Excel, CSV or JSON",
+			"contactUs": "Ask a question or report a bug",
+			"combine": "Stack files or bring in columns from another sheet",
+			"compare": "See the rows added, removed or changed",
+			"apiToExcel": "Read an API page after page into a sheet",
+			"mcp": "Put what an MCP tool returns in a file",
+			"excelToMcp": "Each row of your file becomes one tool call",
+			"mcpServer": "Let your assistant read and make spreadsheets",
+			"visualizer": "Draw a JSON as a graph or a database diagram",
+			"blog": "Guides and news about Excel, JSON and APIs",
+			"automations": "Get your file again by e-mail, on the days you choose"
+		}
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -97,6 +122,54 @@
 			"data": "JSON and APIs",
 			"site": "XLSX",
 			"about": "Free tools to convert, clean, combine and compare your spreadsheets. They also work on your phone."
+		},
+		"meta": {
+			"title": "XLSX: free Excel, JSON, API and MCP tools",
+			"description": "Convert Excel to JSON, reshape JSON, test APIs, compare and combine spreadsheets, and connect them to MCP servers. Free, no account needed."
+		},
+		"tools": {
+			"title": "Everything XLSX does",
+			"text": "Eleven free tools for spreadsheets, JSON, APIs and AI assistants. Each one opens without an account.",
+			"groups": {
+				"sheets": "Spreadsheets and JSON",
+				"files": "Compare and combine files",
+				"apis": "APIs and AI assistants"
+			},
+			"cols": {
+				"tool": "Tool",
+				"what": "What it does",
+				"io": "From → to"
+			},
+			"open": "Open {{tool}}"
+		},
+		"features": {
+			"title": "Also in XLSX",
+			"items": {
+				"browser": {
+					"title": "Your files stay with you",
+					"text": "Spreadsheets are read in your browser. Nothing is uploaded to convert, combine or compare them."
+				},
+				"free": {
+					"title": "No account to start",
+					"text": "Every tool opens right away. An account only keeps your structures and requests for next time."
+				},
+				"saved": {
+					"title": "Saved work",
+					"text": "Signed in, you save a JSON structure or an API request once and use it again on the next file."
+				},
+				"automations": {
+					"title": "Automatic updates",
+					"text": "XLSX reads your data again on the days you choose and sends you the file by e-mail."
+				},
+				"app": {
+					"title": "Install it as an app",
+					"text": "Add XLSX to your computer or phone and open it like any other app."
+				},
+				"languages": {
+					"title": "English, French, Arabic",
+					"text": "The whole site works in three languages, right to left in Arabic."
+				}
+			}
 		}
 	},
 	"login": {
@@ -1867,7 +1940,9 @@
 				"tooLong": "This text is too long.",
 				"invalid": "This value cannot be used.",
 				"taken": "Another article already has this address."
-			}
+			},
+			"translationKey": "Translation group",
+			"translationKeyHint": "Give the same word to the versions of this article in other languages, like excel-to-json-guide. Each version then names the others for search engines."
 		}
 	},
 	"mcp": {
@@ -2886,5 +2961,13 @@
 			"rows": "Up to {{rows}} rows and {{cells}} values at a time, and {{fake}} rows of test data.",
 			"calls": "The number of requests per minute is limited. If the assistant is told to wait, try again a minute later."
 		}
+	},
+	"landing": {
+		"steps": "How it works",
+		"features": "What you can do",
+		"uses": "Examples",
+		"questions": "Questions",
+		"related": "Related tools",
+		"open": "Open the tool"
 	}
 }

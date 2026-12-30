@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: write-nested-json-article
+expected_outcome: |
+  A valid EN/FR/AR bundle content/blog/<topic>.json on converting nested JSON to Excel, built with build_bundle.py, with sourced facts, unused credited Unsplash photos, links to the tool pages in each language, plus a generated Prisma migration and Jest test that passes. Nothing committed.

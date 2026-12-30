@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plan-next-articles
+expected_outcome: |
+  A ranked list of 4-8 new articles for the XLSX blog, each tied to a pillar and an existing tool page, with EN/FR/AR keywords, a score, the reason, and no topic that targets a tool landing's own keyword or repeats an existing article.

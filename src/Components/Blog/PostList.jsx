@@ -12,10 +12,13 @@ import './blog.css'
 
 const PAGE = 12
 
-/** The published articles: those in the language of the reader first, the others one click away. */
-const PostList = ({ posts, admin }) => {
+/**
+ * The published articles: those in the language of the reader first, the others one click away.
+ * lang: the language named by the address (/fr/blog), which then comes first.
+ */
+const PostList = ({ posts, admin, lang: named = null }) => {
   const { t, i18n } = useTranslation()
-  const own = baseLanguage(i18n.resolvedLanguage)
+  const own = named ?? baseLanguage(i18n.resolvedLanguage)
   const [chosen, setChosen] = useState(null)
   const [count, setCount] = useState(PAGE)
   const langs = LANGUAGES.filter(({ code }) => posts.some((p) => p.lang === code))
@@ -48,7 +51,7 @@ const PostList = ({ posts, admin }) => {
             <li key={post.slug} className="bl-card" lang={post.lang} dir={languageDir(post.lang)}>
               {post.coverUrl && <img className="bl-card__cover" src={post.coverUrl} alt="" loading="lazy" />}
               <div className="bl-card__body">
-                <h2><Link href={postPath(post.slug)}>{post.title}</Link></h2>
+                <h2><Link href={postPath(post.slug, post.lang)}>{post.title}</Link></h2>
                 {post.excerpt && <p>{post.excerpt}</p>}
                 <time dateTime={post.publishedAt}>{formatDay(post.publishedAt, post.lang)}</time>
               </div>

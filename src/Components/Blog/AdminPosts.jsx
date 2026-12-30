@@ -53,7 +53,7 @@ const AdminPosts = ({ posts }) => {
                     <button type="button" className="cv-btn" onClick={() => setConfirm(null)}>{t('apiTester.cancel')}</button>
                   </span>
                   : <span className="bl-rows__tools">
-                    <Link className="cv-btn" href={postPath(post.slug)}>{t('blog.admin.view')}</Link>
+                    <Link className="cv-btn" href={postPath(post.slug, post.lang)}>{t('blog.admin.view')}</Link>
                     <button type="button" className="cv-btn" aria-label={t('mappings.deleteNamed', { name: post.title })} onClick={() => setConfirm(post.id)}>{t('mappings.delete')}</button>
                   </span>}
               </li>

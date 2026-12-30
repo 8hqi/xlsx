@@ -1,0 +1,248 @@
+{
+  "en": {
+    "keyword": "excel to mcp server",
+    "title": "Excel to MCP server: one tool call per row | XLSX",
+    "description": "Excel to MCP server: each row of your Excel, CSV, ODS or JSON file runs one MCP tool. Try one row first, then send the others. Free, in your browser.",
+    "heading": "Excel to MCP server, one row at a time",
+    "intro": [
+      "With Excel to MCP server, each row of your file becomes one call of a tool: choose a tool of the server, then say which column fills each of its values. MCP (Model Context Protocol) is a standard way for a service to offer tools, such as creating a ticket, a contact or a task.",
+      "MCP tools are usually called one at a time by an assistant. When you have two hundred contacts to create, that is slow and hard to check. Here you try one row, read the answer, and then send the others. A report tells you which rows were done, refused or uncertain, and you can download it as an Excel file."
+    ],
+    "steps": [
+      {
+        "title": "Connect and choose a tool",
+        "text": "Enter the address of the server and sign in if it asks you to. Choose the tool that each row will run."
+      },
+      {
+        "title": "Match the columns",
+        "text": "Choose your file, then say which column fills each value of the tool, or give one value for all the rows."
+      },
+      {
+        "title": "Try one row, then send",
+        "text": "Send one row you can check, read the answer of the server, then send the others and download the report."
+      }
+    ],
+    "features": [
+      {
+        "title": "Excel, CSV, ODS or JSON",
+        "text": "Up to 5,000 rows, one call per row. The file is read in your browser."
+      },
+      {
+        "title": "Values checked before sending",
+        "text": "Numbers, whole numbers, yes or no, and choices from a list are checked against what the tool expects. A row with a wrong or missing value is not sent, and you see why."
+      },
+      {
+        "title": "Lists in a cell",
+        "text": "When a value of the tool is a list, the cell can hold several values separated by a comma, a semicolon, a line break or a vertical bar, or a JSON list."
+      },
+      {
+        "title": "A real try before the rest",
+        "text": "You see exactly what will be sent for the row you try. The other rows can only be sent once a row you tried is accepted, and you confirm how many calls will run."
+      },
+      {
+        "title": "No row sent twice by itself",
+        "text": "Rows already sent are never sent again. Uncertain rows wait until you say what happened, and refused rows can go back in the list once their values are right."
+      },
+      {
+        "title": "A warning for risky tools",
+        "text": "If the server says a tool can delete or replace data, the page tells you before you send anything."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Tickets from a list of bugs",
+        "text": "A product manager turns a spreadsheet of reported bugs into tickets, one per row, through the MCP server of the issue tracker."
+      },
+      {
+        "title": "Contacts after an event",
+        "text": "A sales team sends the CSV of a trade fair to its CRM, with the same source value for every row."
+      },
+      {
+        "title": "Tasks for a new project",
+        "text": "A project lead creates the tasks of a plan written in Excel, with a due date and an owner taken from the columns."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What happens if a row fails?",
+        "a": "A refused row is marked in the report with the answer of the server. Once you correct the values, you can put it back in the list and send it again."
+      },
+      {
+        "q": "Can the same row be sent twice?",
+        "a": "Not by this page. But if the connection is cut during a call, the browser may send that row again by itself. If a duplicate would be serious, sign in and send from the XLSX server."
+      },
+      {
+        "q": "Is my file uploaded?",
+        "a": "No. The file is read in your browser, and only the values of each row are sent to the MCP server you chose."
+      },
+      {
+        "q": "Can I stop in the middle?",
+        "a": "Yes. Sending stops once the current row is answered, and the rows already sent won’t be sent again. Sending also stops by itself if several rows fail one after the other."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "Excel vers un serveur MCP",
+    "title": "Excel vers un serveur MCP : un appel par ligne | XLSX",
+    "description": "Excel vers un serveur MCP : chaque ligne de votre fichier Excel, CSV, ODS ou JSON lance un outil. Essayez une ligne, puis envoyez les autres. Gratuit.",
+    "heading": "D’Excel vers un serveur MCP, ligne par ligne",
+    "intro": [
+      "Pour envoyer un fichier Excel vers un serveur MCP, choisissez un outil du serveur, indiquez quelle colonne remplit chacune de ses valeurs, et chaque ligne devient un appel. MCP (Model Context Protocol) est une façon standard pour un service de proposer des outils : créer un ticket, un contact, une tâche.",
+      "En général, un assistant appelle les outils MCP un par un. Avec deux cents contacts à créer, c’est long et difficile à vérifier. Ici, vous essayez une ligne, vous lisez la réponse, puis vous envoyez les autres. Un rapport indique les lignes faites, refusées ou incertaines, et se télécharge en fichier Excel."
+    ],
+    "steps": [
+      {
+        "title": "Se connecter et choisir l’outil",
+        "text": "Saisissez l’adresse du serveur et connectez-vous s’il le demande. Choisissez l’outil que chaque ligne va lancer."
+      },
+      {
+        "title": "Relier les colonnes",
+        "text": "Choisissez votre fichier, puis indiquez quelle colonne remplit chaque valeur de l’outil, ou donnez la même valeur à toutes les lignes."
+      },
+      {
+        "title": "Essayer une ligne, puis envoyer",
+        "text": "Envoyez une ligne que vous pourrez vérifier, lisez la réponse du serveur, puis envoyez les autres et téléchargez le rapport."
+      }
+    ],
+    "features": [
+      {
+        "title": "Excel, CSV, ODS ou JSON",
+        "text": "Jusqu’à 5 000 lignes, un appel par ligne. Le fichier est lu dans votre navigateur."
+      },
+      {
+        "title": "Des valeurs vérifiées avant l’envoi",
+        "text": "Nombres, nombres entiers, oui ou non, choix dans une liste : tout est comparé à ce que l’outil attend. Une ligne avec une valeur fausse ou manquante n’est pas envoyée, et la raison est affichée."
+      },
+      {
+        "title": "Des listes dans une cellule",
+        "text": "Quand une valeur de l’outil est une liste, la cellule peut contenir plusieurs valeurs séparées par une virgule, un point-virgule, un retour à la ligne ou une barre verticale, ou une liste JSON."
+      },
+      {
+        "title": "Un vrai essai avant le reste",
+        "text": "Vous voyez exactement ce qui sera envoyé pour la ligne essayée. Les autres ne peuvent partir qu’une fois cette ligne acceptée, et vous confirmez le nombre d’appels."
+      },
+      {
+        "title": "Aucune ligne renvoyée toute seule",
+        "text": "Les lignes déjà envoyées ne repartent jamais. Les lignes incertaines attendent que vous disiez ce qu’il en est, et les lignes refusées peuvent revenir dans la liste une fois corrigées."
+      },
+      {
+        "title": "Une alerte pour les outils risqués",
+        "text": "Si le serveur dit qu’un outil peut supprimer ou remplacer des données, la page vous prévient avant tout envoi."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Des tickets à partir d’une liste de bugs",
+        "text": "Une cheffe de produit transforme un tableau de bugs signalés en tickets, un par ligne, par le serveur MCP de son outil de suivi."
+      },
+      {
+        "title": "Des contacts après un salon",
+        "text": "Une équipe commerciale envoie le CSV d’un salon dans son CRM, avec la même valeur de source pour toutes les lignes."
+      },
+      {
+        "title": "Les tâches d’un nouveau projet",
+        "text": "Un chef de projet crée les tâches d’un plan écrit dans Excel, avec l’échéance et le responsable pris dans les colonnes."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Que se passe-t-il si une ligne échoue ?",
+        "a": "Une ligne refusée est marquée dans le rapport avec la réponse du serveur. Une fois les valeurs corrigées, vous pouvez la remettre dans la liste et l’envoyer de nouveau."
+      },
+      {
+        "q": "Une ligne peut-elle partir deux fois ?",
+        "a": "Pas à cause de cette page. Mais si la connexion est coupée pendant un appel, le navigateur peut renvoyer la ligne tout seul. Si un doublon serait grave, connectez-vous et envoyez depuis le serveur XLSX."
+      },
+      {
+        "q": "Mon fichier est-il envoyé en ligne ?",
+        "a": "Non. Le fichier est lu dans votre navigateur, et seules les valeurs de chaque ligne partent vers le serveur MCP choisi."
+      },
+      {
+        "q": "Puis-je m’arrêter en cours de route ?",
+        "a": "Oui. L’envoi s’arrête dès la réponse pour la ligne en cours, et les lignes déjà envoyées ne repartiront pas. Il s’arrête aussi tout seul si plusieurs lignes échouent à la suite."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "من Excel إلى خادم MCP",
+    "title": "من Excel إلى خادم MCP: تشغيل واحد لكل صف | XLSX",
+    "description": "من Excel إلى خادم MCP مجانًا: كل صف في ملف Excel أو CSV أو ODS أو JSON يشغّل أداة MCP مرة واحدة. جرّب صفًا واحدًا أولًا، ثم أرسل بقية الصفوف.",
+    "heading": "من Excel إلى خادم MCP، صفًا بعد صف",
+    "intro": [
+      "لإرسال ملف من Excel إلى خادم MCP، اختر إحدى أدوات الخادم، وحدّد العمود الذي يملأ كل قيمة من قيمها، فيصبح كل صف تشغيلًا واحدًا للأداة. ‏MCP أو Model Context Protocol طريقة موحّدة تعرض بها الخدمة أدوات، مثل إنشاء تذكرة أو جهة اتصال أو مهمة.",
+      "عادةً يشغّل المساعد الذكي أدوات MCP واحدة تلو الأخرى، وهذا بطيء ويصعب التحقق منه حين يكون لديك مئتا جهة اتصال. هنا تجرّب صفًا واحدًا وتقرأ الرد، ثم ترسل البقية. ويبيّن التقرير الصفوف المنجزة والمرفوضة وغير المؤكدة، ويمكنك تنزيله ملف Excel."
+    ],
+    "steps": [
+      {
+        "title": "الاتصال واختيار الأداة",
+        "text": "أدخل عنوان الخادم، وسجّل الدخول إذا طلب ذلك. ثم اختر الأداة التي سيشغّلها كل صف."
+      },
+      {
+        "title": "ربط الأعمدة",
+        "text": "اختر ملفك، ثم حدّد العمود الذي يملأ كل قيمة من قيم الأداة، أو أعطِ قيمة واحدة لكل الصفوف."
+      },
+      {
+        "title": "تجربة صف ثم الإرسال",
+        "text": "أرسل صفًا يمكنك التحقق منه، واقرأ رد الخادم، ثم أرسل البقية ونزّل التقرير."
+      }
+    ],
+    "features": [
+      {
+        "title": "Excel أو CSV أو ODS أو JSON",
+        "text": "حتى 5000 صف، وتشغيل واحد لكل صف. يُقرأ الملف في متصفحك."
+      },
+      {
+        "title": "التحقق من القيم قبل الإرسال",
+        "text": "تُقارن الأرقام والأعداد الصحيحة وقيم نعم أو لا والاختيارات من قائمة بما تنتظره الأداة. والصف الذي فيه قيمة خاطئة أو ناقصة لا يُرسل، وترى السبب."
+      },
+      {
+        "title": "قوائم داخل خلية",
+        "text": "إذا كانت قيمة الأداة قائمة، يمكن أن تضم الخلية عدة قيم تفصل بينها فاصلة أو فاصلة منقوطة أو سطر جديد أو خط عمودي، أو قائمة JSON."
+      },
+      {
+        "title": "تجربة حقيقية قبل البقية",
+        "text": "ترى بالضبط ما سيُرسل للصف الذي تجرّبه. ولا تُرسل بقية الصفوف إلا بعد قبول هذا الصف، وتؤكد أنت عدد مرات التشغيل."
+      },
+      {
+        "title": "لا صف يُرسل مرتين من تلقاء نفسه",
+        "text": "الصفوف المرسلة لا تُرسل من جديد. والصفوف غير المؤكدة تنتظر أن تحدّد ما حدث، والمرفوضة يمكن إعادتها إلى القائمة بعد تصحيح قيمها."
+      },
+      {
+        "title": "تنبيه للأدوات الخطرة",
+        "text": "إذا قال الخادم إن الأداة قد تحذف بيانات أو تستبدلها، تنبّهك الصفحة قبل أي إرسال."
+      }
+    ],
+    "uses": [
+      {
+        "title": "تذاكر من قائمة أعطال",
+        "text": "تحوّل مسؤولة منتج جدولًا بالأعطال المبلّغ عنها إلى تذاكر، تذكرة لكل صف، عبر خادم MCP لأداة المتابعة."
+      },
+      {
+        "title": "جهات اتصال بعد معرض",
+        "text": "يرسل فريق المبيعات ملف CSV لمعرض تجاري إلى نظام إدارة العملاء، مع قيمة المصدر نفسها لكل الصفوف."
+      },
+      {
+        "title": "مهام مشروع جديد",
+        "text": "ينشئ مدير مشروع مهام خطة مكتوبة في Excel، مع تاريخ التسليم والمسؤول من الأعمدة."
+      }
+    ],
+    "questions": [
+      {
+        "q": "ماذا يحدث إذا فشل صف؟",
+        "a": "يُعلَّم الصف المرفوض في التقرير مع رد الخادم. وبعد تصحيح القيم، يمكنك إعادته إلى القائمة وإرساله مرة أخرى."
+      },
+      {
+        "q": "هل يمكن أن يُرسل الصف نفسه مرتين؟",
+        "a": "ليس بسبب هذه الصفحة. لكن إذا انقطع الاتصال أثناء التشغيل فقد يعيد المتصفح إرسال الصف من تلقائه. إذا كان التكرار خطيرًا فسجّل الدخول وأرسل من خادم XLSX."
+      },
+      {
+        "q": "هل يُرفع ملفي إلى الإنترنت؟",
+        "a": "لا. يُقرأ الملف في متصفحك، ولا تُرسل إلا قيم كل صف إلى خادم MCP الذي اخترته."
+      },
+      {
+        "q": "هل يمكنني التوقف في المنتصف؟",
+        "a": "نعم. يتوقف الإرسال بعد وصول رد الصف الجاري، ولن تُرسل الصفوف المرسلة من جديد. ويتوقف أيضًا من تلقاء نفسه إذا فشلت عدة صفوف متتالية."
+      }
+    ]
+  }
+}

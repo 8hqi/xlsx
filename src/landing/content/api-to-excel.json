@@ -1,0 +1,248 @@
+{
+  "en": {
+    "keyword": "api to excel",
+    "title": "API to Excel: download every page of an API | XLSX",
+    "description": "API to Excel, free: read a list from a JSON API page after page, with page numbers, offsets, cursors or next links, and download it as Excel or CSV.",
+    "heading": "API to Excel, page after page, without Power Query",
+    "intro": [
+      "API to Excel reads a list from a JSON API, page after page, and gives you one spreadsheet to download as Excel or CSV. Paste the URL that returns your customers, orders or products, check the first page, then fetch the others. It is free and needs no account.",
+      "Most APIs split long lists into pages, and a single call only brings back the first one. Here you say how the API gives the next page: a page number, an offset, a token from the reply or a link. The tool then follows the pages until the list ends and tells you if rows may be missing."
+    ],
+    "steps": [
+      {
+        "title": "Paste the URL of the list",
+        "text": "Enter the address that returns your list and press Read the first page. Add a token or headers if the API needs them."
+      },
+      {
+        "title": "Check how the pages work",
+        "text": "See how many items the first page holds and the total the API announces. Choose the list to read and how to get the next page."
+      },
+      {
+        "title": "Fetch everything",
+        "text": "Press Fetch everything and follow the rows read. Download the result as Excel or CSV, or open it in Excel to JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Five ways to get the next page",
+        "text": "One page only, a page number, an offset, a token from the reply, or a link to the next page found in the reply or in the Link header."
+      },
+      {
+        "title": "Only GET requests",
+        "text": "The tool reads and never writes: only GET requests are sent to the API. You set how many pages to read at most, up to 1,000."
+      },
+      {
+        "title": "Waits when the API asks",
+        "text": "When the API asks to slow down or doesn't answer, the tool waits and tries again. If you stop or an error occurs, the rows read so far are kept."
+      },
+      {
+        "title": "Checks on the result",
+        "text": "You are told when the API sent fewer rows than it announced, sent a page twice, or returned the same id several times."
+      },
+      {
+        "title": "Excel and CSV files",
+        "text": "A text longer than an Excel cell allows is cut in the Excel file and complete in the CSV. Columns that don't fit in a sheet go to the CSV."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Export customers or orders",
+        "text": "Pull the full customer or order list from a shop or CRM API into one Excel file, without writing a script."
+      },
+      {
+        "title": "Check data before a migration",
+        "text": "Download every record of an API to CSV, count the rows and compare them with the total the API announces."
+      },
+      {
+        "title": "Reuse API data in other tools",
+        "text": "Open the result in Excel to JSON to reshape it, or keep the spreadsheet to filter and share."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How do I get API data into Excel for free?",
+        "a": "Paste the URL of the list in API to Excel and press Read the first page. Choose how the API gives the next page, press Fetch everything, then download the Excel file. No account is needed."
+      },
+      {
+        "q": "My API returns only 10 or 100 rows. How do I get the rest?",
+        "a": "The API splits its list into pages. Choose how to get the next page: a page number, an offset, a token or a link. If unsure, check the documentation of the API."
+      },
+      {
+        "q": "Can I use an API that needs a token?",
+        "a": "Yes. Open Authentication and headers and add a bearer token, a user name and password, or your own headers. They are sent with every page and cleared when you leave the page."
+      },
+      {
+        "q": "Why does the request fail from my browser?",
+        "a": "Many APIs don't accept calls from a browser on another site. Signed-in users can send the requests from the XLSX server instead, which reads up to 5 MB per page and only reaches public addresses."
+      },
+      {
+        "q": "How many rows can I download?",
+        "a": "Up to 100,000 rows per run, and up to 1,000 pages. When the page limit you set is reached, you can continue from the next page. At 100,000 rows, reading stops and the tool tells you there are probably more."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "api vers excel",
+    "title": "API vers Excel : toutes les pages en un fichier | XLSX",
+    "description": "API vers Excel, gratuit : lisez une liste d’une API JSON page après page (numéro, décalage, jeton ou lien) et téléchargez-la en Excel ou en CSV.",
+    "heading": "API vers Excel, page après page, sans Power Query",
+    "intro": [
+      "L’outil API vers Excel lit une liste depuis une API JSON, page après page, et vous donne un seul tableau à télécharger en Excel ou en CSV. Collez l’adresse qui renvoie vos clients, commandes ou produits, vérifiez la première page, puis récupérez les autres. C’est gratuit et sans compte.",
+      "La plupart des API découpent les longues listes en pages, et un seul appel ne ramène que la première. Ici, vous indiquez comment l’API donne la page suivante : numéro de page, décalage, jeton de la réponse ou lien. L’outil suit ensuite les pages jusqu’à la fin et vous signale s’il manque peut-être des lignes."
+    ],
+    "steps": [
+      {
+        "title": "Collez l’URL de la liste",
+        "text": "Saisissez l’adresse qui renvoie votre liste et cliquez sur Lire la première page. Ajoutez un jeton ou des en-têtes si l’API le demande."
+      },
+      {
+        "title": "Vérifiez le découpage",
+        "text": "Voyez combien d’éléments contient la première page et le total annoncé par l’API. Choisissez la liste à lire et la façon d’obtenir la page suivante."
+      },
+      {
+        "title": "Récupérez tout",
+        "text": "Cliquez sur Tout récupérer et suivez les lignes lues. Téléchargez le résultat en Excel ou en CSV, ou ouvrez-le dans Excel vers JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Cinq façons d’obtenir la page suivante",
+        "text": "Une seule page, un numéro de page, un décalage, un jeton de la réponse, ou un lien vers la page suivante trouvé dans la réponse ou dans l’en-tête Link."
+      },
+      {
+        "title": "Seulement des requêtes GET",
+        "text": "L’outil lit sans rien modifier : seules des requêtes GET partent vers l’API. Vous fixez le nombre maximal de pages, jusqu’à 1 000."
+      },
+      {
+        "title": "Attend quand l’API le demande",
+        "text": "Si l’API demande de ralentir ou ne répond pas, l’outil attend puis réessaie. En cas d’arrêt ou d’erreur, les lignes déjà lues sont gardées et vous reprenez à la page suivante."
+      },
+      {
+        "title": "Contrôles du résultat",
+        "text": "Vous êtes prévenu quand l’API envoie moins de lignes qu’annoncé, renvoie une page déjà reçue ou répète le même identifiant."
+      },
+      {
+        "title": "Fichiers Excel et CSV",
+        "text": "Un texte trop long pour une cellule Excel est coupé dans le fichier Excel et complet dans le CSV. Les colonnes en trop pour une feuille vont dans le CSV."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Exporter clients ou commandes",
+        "text": "Récupérez toute la liste des clients ou des commandes d’une API de boutique ou de CRM dans un seul fichier Excel, sans script."
+      },
+      {
+        "title": "Contrôler avant une migration",
+        "text": "Téléchargez tous les enregistrements d’une API en CSV, comptez les lignes et comparez-les au total annoncé."
+      },
+      {
+        "title": "Réutiliser les données",
+        "text": "Ouvrez le résultat dans Excel vers JSON pour changer sa structure, ou gardez le tableau pour le filtrer et le partager."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment importer les données d’une API dans Excel gratuitement ?",
+        "a": "Collez l’URL de la liste dans API vers Excel et cliquez sur Lire la première page. Choisissez comment obtenir la page suivante, cliquez sur Tout récupérer, puis téléchargez le fichier Excel. Aucun compte n’est nécessaire."
+      },
+      {
+        "q": "Mon API ne renvoie que 10 ou 100 lignes. Comment avoir le reste ?",
+        "a": "L’API découpe sa liste en pages. Choisissez comment obtenir la page suivante : numéro, décalage, jeton ou lien. En cas de doute, vérifiez le nom du paramètre dans la documentation de l’API."
+      },
+      {
+        "q": "Puis-je utiliser une API qui demande un jeton ?",
+        "a": "Oui. Ouvrez Authentification et en-têtes et ajoutez un jeton Bearer, un nom d’utilisateur et un mot de passe, ou vos propres en-têtes. Ils partent avec chaque page et sont effacés quand vous quittez la page."
+      },
+      {
+        "q": "Pourquoi la requête échoue-t-elle depuis mon navigateur ?",
+        "a": "Beaucoup d’API refusent les appels d’un navigateur venant d’un autre site (CORS). Une fois connecté, vous pouvez envoyer les requêtes depuis le serveur XLSX, qui lit jusqu’à 5 Mo par page et n’atteint que des adresses publiques."
+      },
+      {
+        "q": "Combien de lignes puis-je télécharger ?",
+        "a": "Jusqu’à 100 000 lignes par lecture, et jusqu’à 1 000 pages. Quand la limite de pages que vous avez fixée est atteinte, vous pouvez reprendre à la page suivante. À 100 000 lignes, la lecture s’arrête et l’outil vous prévient qu’il en reste probablement."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "تحويل API إلى Excel",
+    "title": "تحويل API إلى Excel: كل الصفحات في ملف واحد | XLSX",
+    "description": "تحويل API إلى Excel مجانًا: اقرأ قائمة من واجهة JSON صفحة بعد صفحة، برقم الصفحة أو الإزاحة أو الرمز أو الرابط، ثم نزّلها بصيغة Excel أو CSV.",
+    "heading": "تحويل API إلى Excel صفحة بعد صفحة دون Power Query",
+    "intro": [
+      "أداة تحويل API إلى Excel تقرأ قائمة من واجهة JSON صفحة بعد صفحة، وتعطيك جدولًا واحدًا تنزّله بصيغة Excel أو CSV. الصق العنوان الذي يعيد عملاءك أو طلباتك أو منتجاتك، وتحقق من الصفحة الأولى، ثم اجلب البقية. الأداة مجانية ولا تحتاج إلى حساب.",
+      "معظم الواجهات تقسّم القوائم الطويلة إلى صفحات، والطلب الواحد لا يعيد إلا الصفحة الأولى. هنا تحدد كيف تعطي الواجهة الصفحة التالية: رقم الصفحة أو الإزاحة أو رمز من الرد أو رابط. ثم تتبع الأداة الصفحات حتى نهاية القائمة، وتنبهك إذا كانت بعض الصفوف قد تكون ناقصة."
+    ],
+    "steps": [
+      {
+        "title": "الصق رابط القائمة",
+        "text": "أدخل العنوان الذي يعيد قائمتك واضغط قراءة الصفحة الأولى. أضف رمزًا أو ترويسات من قسم المصادقة والترويسات إذا طلبت الواجهة ذلك."
+      },
+      {
+        "title": "تحقق من تقسيم الصفحات",
+        "text": "اعرف عدد العناصر في الصفحة الأولى والعدد الإجمالي الذي تعلنه الواجهة. اختر القائمة المراد قراءتها وطريقة الوصول إلى الصفحة التالية."
+      },
+      {
+        "title": "اجلب الكل",
+        "text": "اضغط جلب الكل وتابع عدد الصفوف المقروءة. نزّل النتيجة بصيغة Excel أو CSV، أو افتحها في أداة Excel إلى JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "خمس طرق للوصول إلى الصفحة التالية",
+        "text": "صفحة واحدة فقط، أو رقم الصفحة، أو الإزاحة، أو رمز من الرد، أو رابط الصفحة التالية في الرد أو في ترويسة Link."
+      },
+      {
+        "title": "طلبات GET فقط",
+        "text": "الأداة تقرأ ولا تغيّر شيئًا، فلا تُرسل إلى الواجهة إلا طلبات GET. وتحدد أنت الحد الأقصى لعدد الصفحات، حتى 1000 صفحة."
+      },
+      {
+        "title": "تنتظر عندما تطلب الواجهة ذلك",
+        "text": "إذا طلبت الواجهة الإبطاء أو لم تُجب، تنتظر الأداة ثم تعيد المحاولة. وعند الإيقاف أو حدوث خطأ تبقى الصفوف المقروءة، ويمكنك المتابعة من الصفحة التالية."
+      },
+      {
+        "title": "تحقق من النتيجة",
+        "text": "تنبهك الأداة إذا أرسلت الواجهة صفوفًا أقل مما أعلنت، أو أعادت صفحة سبق إرسالها، أو كررت المعرّف نفسه."
+      },
+      {
+        "title": "ملفات Excel وCSV",
+        "text": "النص الأطول مما تسمح به خلية Excel يُقصّ في ملف Excel ويبقى كاملًا في CSV. والأعمدة الزائدة عن سعة الورقة تُحفظ في CSV."
+      }
+    ],
+    "uses": [
+      {
+        "title": "تصدير العملاء أو الطلبات",
+        "text": "اجلب قائمة العملاء أو الطلبات كاملة من API متجر إلكتروني أو CRM إلى ملف Excel واحد، دون كتابة أي سكربت."
+      },
+      {
+        "title": "التحقق قبل نقل البيانات",
+        "text": "نزّل كل سجلات الواجهة بصيغة CSV، واحسب عدد الصفوف، وقارنه بالعدد الإجمالي الذي تعلنه الواجهة."
+      },
+      {
+        "title": "إعادة استخدام البيانات",
+        "text": "افتح النتيجة في أداة Excel إلى JSON لتغيير بنيتها، أو احتفظ بالجدول لتصفيته ومشاركته مع فريقك."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كيف أنقل بيانات API إلى Excel مجانًا؟",
+        "a": "الصق رابط القائمة في أداة من API إلى Excel واضغط قراءة الصفحة الأولى. اختر طريقة الوصول إلى الصفحة التالية، واضغط جلب الكل، ثم نزّل ملف Excel. لا حاجة إلى حساب."
+      },
+      {
+        "q": "الواجهة تعيد 10 أو 100 صف فقط، فكيف أحصل على الباقي؟",
+        "a": "الواجهة تقسّم قائمتها إلى صفحات. اختر طريقة الوصول إلى الصفحة التالية: رقم الصفحة أو الإزاحة أو الرمز أو الرابط. وإذا لم تكن متأكدًا، راجع اسم المعامل في توثيق الواجهة."
+      },
+      {
+        "q": "هل يمكن استخدام API يحتاج إلى رمز دخول؟",
+        "a": "نعم. افتح قسم المصادقة والترويسات وأضف رمز Bearer أو اسم مستخدم وكلمة مرور أو ترويساتك الخاصة. تُرسل مع كل صفحة وتُمحى عند مغادرة الصفحة."
+      },
+      {
+        "q": "لماذا يفشل الطلب من متصفحي؟",
+        "a": "كثير من الواجهات لا تقبل الطلبات القادمة من متصفح على موقع آخر (CORS). بعد تسجيل الدخول يمكنك إرسال الطلبات من خادم XLSX، الذي يقرأ حتى 5 MB لكل صفحة ولا يصل إلا إلى العناوين العامة."
+      },
+      {
+        "q": "كم صفًا يمكنني تنزيله؟",
+        "a": "حتى 100,000 صف في كل قراءة، وحتى 1000 صفحة. عند بلوغ حد الصفحات الذي حددته يمكنك المتابعة من الصفحة التالية. أما عند 100,000 صف فتتوقف القراءة وتخبرك الأداة بأن هناك على الأرجح صفوفًا أخرى."
+      }
+    ]
+  }
+}

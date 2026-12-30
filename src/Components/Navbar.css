@@ -1,98 +1,257 @@
-/* The header of every page but login. Same tokens as the home page. */
+/* The header of every page but login: a floating ink bar over the field.
+   Same tokens as the home page (home.css) and the field pages (field.css). */
 
 .app-nav {
+	--nav-ink: #172036;
+	--nav-field: #b7c4ff;
+	--nav-edge: #8294ec;
+	--nav-cobalt: #2f45d8;
+	--nav-cobalt-hover: #2536b8;
+	--nav-cobalt-deep: #1b2a8a;
+	--nav-text: #ffffff;
+	--nav-muted: #aab6ee;
+	--nav-line: rgba(183, 196, 255, 0.18);
+	--nav-gutter: clamp(0.75rem, 2.5vw, 3.5rem);
+	--nav-height: 4.25rem;
+	--font-ui: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+	position: relative;
+	z-index: 40;
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
-	gap: 0.5rem 1.5rem;
-	min-height: 3.5rem;
-	padding: 0.375rem clamp(1rem, 2.5vw, 2rem);
-	font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
-	background: #ffffff;
-	border-bottom: 1px solid #cdd4e0;
+	gap: 1rem;
+	box-sizing: border-box;
+	width: min(100% - 2 * var(--nav-gutter), 96rem);
+	height: var(--nav-height);
+	margin: 0.75rem auto 0;
+	padding-block: 0;
+	padding-inline: 1.25rem 0.5rem;
+	font-family: var(--font-ui);
+	color: var(--nav-text);
+	background: var(--nav-ink);
+	border-radius: 1.375rem;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 14px 32px -16px rgba(23, 32, 54, 0.55);
 }
 
+.app-nav a,
+.app-nav a:hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+.app-nav a:focus-visible,
+.app-nav summary:focus-visible,
+.app-nav button:focus-visible {
+	outline: 2px solid var(--nav-field);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- the logo */
+
+/* a tab hangs under the logo, cut out of the bar */
 .app-nav .app-nav__logo {
+	position: relative;
+	align-self: stretch;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	font-family: "Bricolage Grotesque", "IBM Plex Sans Arabic", system-ui, sans-serif;
+	padding-inline-end: 1rem;
+	font-family: var(--font-display);
 	font-size: 1.375rem;
 	font-weight: 700;
 	letter-spacing: -0.01em;
-	color: #172036;
-	text-decoration: none;
+	white-space: nowrap;
 }
+
+.app-nav__logo::before,
+.app-nav__logo::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	height: 0.625rem;
+	pointer-events: none;
+}
+
+.app-nav__logo::before {
+	inset-inline: 0.625rem 1.625rem;
+	background: var(--nav-ink);
+	border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.app-nav__logo::after {
+	inset-inline: 0 1rem;
+	background:
+		radial-gradient(circle at 0 100%, transparent 0.625rem, var(--nav-ink) calc(0.625rem + 0.5px)) 0 0 / 0.625rem 0.625rem no-repeat,
+		radial-gradient(circle at 100% 100%, transparent 0.625rem, var(--nav-ink) calc(0.625rem + 0.5px)) 100% 0 / 0.625rem 0.625rem no-repeat;
+}
+
+/* ------------------------------------------------- the links, in one segment */
 
 .app-nav__links {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem 1.25rem;
+	align-items: center;
+	gap: 0.125rem;
 	margin-inline-end: auto;
+	padding: 0.25rem;
+	background: rgba(0, 0, 0, 0.18);
+	border: 1px solid var(--nav-line);
+	border-radius: 1rem;
 }
 
-.app-nav__links a {
-	padding: 0.25rem 0;
+.app-nav__links > a,
+.app-nav__more summary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.375rem;
+	padding: 0 0.875rem;
 	font-size: 0.9375rem;
 	font-weight: 500;
-	color: #5b6478;
-	text-decoration: none;
-	border-bottom: 2px solid transparent;
+	white-space: nowrap;
+	color: #dde3ff;
+	border-radius: 0.75rem;
+	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.app-nav__links a:hover {
-	color: #172036;
+.app-nav__links > a:hover,
+.app-nav__more summary:hover {
+	color: var(--nav-text);
+	background: rgba(255, 255, 255, 0.07);
 }
 
-.app-nav__links a[aria-current="page"] {
-	color: #1b2a8a;
-	border-bottom-color: #2f45d8;
+.app-nav__links > a[aria-current="page"],
+.app-nav__more summary.is-current {
+	color: var(--nav-ink);
+	background: var(--nav-field);
 }
+
+/* ------------------------------------------------------------ the ticker */
+
+.app-nav .app-nav__ticker {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding-block: 0.3125rem;
+	padding-inline: 0.3125rem 0.875rem;
+	border: 1px solid var(--nav-line);
+	border-radius: 999px;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.app-nav .app-nav__ticker:hover {
+	border-color: rgba(183, 196, 255, 0.45);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.app-nav__ticker-badge {
+	display: grid;
+	place-items: center;
+	width: 2.375rem;
+	height: 2.375rem;
+	color: #ffffff;
+	background: var(--nav-cobalt);
+	border-radius: 50%;
+	box-shadow: 0 2px 0 var(--nav-cobalt-deep);
+}
+
+.app-nav__ticker-text {
+	display: grid;
+	gap: 0.1875rem;
+}
+
+.app-nav__ticker-label {
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--nav-muted);
+}
+
+.app-nav__ticker-word {
+	display: flex;
+	gap: 2px;
+	perspective: 12rem;
+}
+
+/* one letter of a departure board: two halves, a seam, and a flip when the word changes */
+.app-nav__flap {
+	display: grid;
+	place-items: center;
+	width: 1.0625rem;
+	height: 1.3125rem;
+	font-family: var(--font-display);
+	font-size: 0.875rem;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--nav-field);
+	background:
+		linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)) center / 100% 1px no-repeat,
+		linear-gradient(#0e1529 50%, #121a31 50%);
+	border-radius: 3px;
+	animation: app-nav-flap 0.42s cubic-bezier(0.3, 0.7, 0.4, 1.2) both;
+	animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes app-nav-flap {
+	from {
+		transform: rotateX(-88deg);
+		color: transparent;
+	}
+	60% {
+		color: var(--nav-field);
+	}
+}
+
+/* -------------------------------------------------------------- the account */
 
 .app-nav__account {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.875rem;
+}
+
+.app-nav .lang-switch {
+	--ls-ink: #ffffff;
+	--ls-line: var(--nav-line);
 }
 
 .app-nav .app-nav__logout {
 	font-size: 0.9375rem;
 	font-weight: 500;
-	color: #2f45d8;
+	white-space: nowrap;
 }
 
-.app-nav a:focus-visible {
-	outline: 2px solid #2f45d8;
-	outline-offset: 2px;
-	border-radius: 2px;
+.app-nav .app-nav__logout:hover {
+	color: var(--nav-field);
 }
 
 .app-nav .app-nav__account-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	padding: 0.25rem 0.625rem 0.25rem 0.25rem;
+	padding-block: 0.25rem;
+	padding-inline: 0.25rem 0.75rem;
 	font-size: 0.875rem;
 	font-weight: 600;
-	color: #172036;
-	text-decoration: none;
-	border: 1px solid #cdd4e0;
+	border: 1px solid var(--nav-line);
 	border-radius: 999px;
 }
 
 .app-nav .app-nav__account-link:hover,
 .app-nav .app-nav__account-link[aria-current="page"] {
-	border-color: #2f45d8;
+	border-color: var(--nav-field);
 }
 
 .app-nav__avatar {
 	display: grid;
 	place-items: center;
-	width: 1.75rem;
-	height: 1.75rem;
+	width: 1.875rem;
+	height: 1.875rem;
 	font-size: 0.8125rem;
-	color: #ffffff;
-	background: #2f45d8;
+	font-weight: 700;
+	color: var(--nav-ink);
+	background: var(--nav-field);
 	border-radius: 50%;
 }
 
@@ -103,24 +262,65 @@
 	white-space: nowrap;
 }
 
-@media (max-width: 47.99rem) {
-	.app-nav__username {
-		display: none;
-	}
+/* the cobalt button of the field, with its arrow in a tile */
+.app-nav .app-nav__signup {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3.125rem;
+	padding-inline: 1.25rem 0.375rem;
+	font-family: var(--font-display);
+	font-size: 1rem;
+	font-weight: 700;
+	white-space: nowrap;
+	color: #ffffff;
+	background: var(--nav-cobalt);
+	border-radius: 1rem;
+	box-shadow: 0 3px 0 var(--nav-cobalt-deep);
+	transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* the "More tools" menu, next to the links */
+.app-nav .app-nav__signup:hover {
+	background: var(--nav-cobalt-hover);
+}
+
+.app-nav .app-nav__signup:active {
+	transform: translateY(2px);
+	box-shadow: 0 1px 0 var(--nav-cobalt-deep);
+}
+
+.app-nav__signup-disc {
+	display: grid;
+	place-items: center;
+	width: 2.375rem;
+	height: 2.375rem;
+	color: var(--nav-cobalt-deep);
+	background: var(--nav-field);
+	border-radius: 0.75rem;
+}
+
+.app-nav__arrow {
+	transition: transform 0.2s ease;
+}
+
+[dir="rtl"] .app-nav__arrow {
+	scale: -1 1;
+}
+
+.app-nav__signup:hover .app-nav__arrow {
+	transform: translateX(2px);
+}
+
+/* ------------------------------------------- the "More tools" menu, a panel */
+
+/* static: the panel is placed against the whole bar, not against its summary */
 .app-nav__more {
-	position: relative;
+	position: static;
 }
 
 .app-nav__more summary {
-	padding: 0.25rem 0;
-	font-size: 0.9375rem;
-	font-weight: 500;
-	color: #5b6478;
+	gap: 0.5rem;
 	list-style: none;
-	border-bottom: 2px solid transparent;
 	cursor: pointer;
 }
 
@@ -130,150 +330,272 @@
 
 .app-nav__more summary::after {
 	content: "";
-	display: inline-block;
 	width: 0.375rem;
 	height: 0.375rem;
-	margin-inline-start: 0.5rem;
 	border: solid currentColor;
 	border-width: 0 1.5px 1.5px 0;
-	transform: translateY(-0.15rem) rotate(45deg);
+	transform: translateY(-0.125rem) rotate(45deg);
+	transition: transform 0.2s ease;
 }
 
-.app-nav__more summary:hover {
-	color: #172036;
+.app-nav__more[open] summary {
+	color: var(--nav-text);
+	background: rgba(255, 255, 255, 0.1);
 }
 
-.app-nav__more summary.is-current {
-	color: #1b2a8a;
-	border-bottom-color: #2f45d8;
+.app-nav__more[open] summary.is-current {
+	color: var(--nav-ink);
+	background: var(--nav-field);
 }
 
-.app-nav__more summary:focus-visible {
-	outline: 2px solid #2f45d8;
-	outline-offset: 2px;
-	border-radius: 2px;
+.app-nav__more[open] summary::after {
+	transform: translateY(0.125rem) rotate(225deg);
 }
 
-.app-nav__more-list {
+.app-nav__panel {
 	position: absolute;
-	inset-block-start: calc(100% + 0.375rem);
-	inset-inline-start: -0.75rem;
-	z-index: 30;
+	inset-inline: 0;
+	top: calc(100% + 0.875rem);
+	z-index: 50;
+	display: grid;
+	grid-template-columns: minmax(15rem, 19rem) 1fr;
+	gap: 0.75rem;
+	box-sizing: border-box;
+	max-height: calc(100vh - var(--nav-height) - 2.5rem);
+	max-height: calc(100dvh - var(--nav-height) - 2.5rem);
+	overflow-y: auto;
+	padding: 0.75rem;
+	color: var(--nav-ink);
+	background: #f4f6ff;
+	border: 1px solid #dde3fb;
+	border-radius: 1.75rem;
+	box-shadow: 0 2px 4px rgba(23, 32, 54, 0.06), 0 30px 60px -24px rgba(23, 32, 54, 0.45);
+	transform-origin: 50% 0;
+	animation: app-nav-panel 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes app-nav-panel {
+	from {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.985);
+	}
+}
+
+/* stays in view while the cards scroll */
+.app-nav__intro {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-	min-width: 13rem;
-	padding: 0.5rem 0.75rem;
-	background: #ffffff;
-	border: 1px solid #cdd4e0;
-	border-radius: 0.75rem;
-	box-shadow: 0 8px 24px rgba(23, 32, 54, 0.16);
+	align-items: flex-start;
+	gap: 0.75rem;
+	min-height: 17rem;
+	padding: 1.75rem 1.5rem;
+	color: #ffffff;
+	background: var(--nav-ink);
+	border-radius: 1.25rem;
 }
 
-.app-nav .app-nav__more-list a {
-	padding: 0.5rem 0;
-	color: #172036;
+.app-nav__intro-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.875rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
 }
 
-/* the list is white on every page, the field included */
-.app-nav.app-nav--field .app-nav__more summary {
-	color: #172036;
+:lang(ar) .app-nav__intro-title {
+	line-height: 1.3;
+	letter-spacing: 0;
 }
 
-.app-nav .app-nav__signup {
-	display: inline-flex;
-	align-items: center;
-	min-height: 2.5rem;
-	padding: 0 1rem;
+.app-nav__intro-text {
+	max-width: 15rem;
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: #c9d2ff;
+}
+
+.app-nav .app-nav__intro-link {
+	position: relative;
+	z-index: 1;
+	margin-top: 0.5rem;
+	padding: 0.625rem 1.125rem;
 	font-size: 0.9375rem;
 	font-weight: 600;
+	color: var(--nav-field);
+	border: 1px solid rgba(183, 196, 255, 0.5);
+	border-radius: 999px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav .app-nav__intro-link:hover {
+	color: var(--nav-ink);
+	background: var(--nav-field);
+}
+
+/* the sloth at work, peeking from the corner */
+.app-nav__intro-mascot {
+	position: absolute;
+	inset-inline-end: -0.75rem;
+	bottom: -2.25rem;
+	width: 8.5rem;
+	height: auto;
+	pointer-events: none;
+}
+
+[dir="rtl"] .app-nav__intro-mascot {
+	scale: -1 1;
+}
+
+.app-nav__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+	gap: 0.625rem;
+	align-content: start;
+}
+
+.app-nav .app-nav__card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.5rem 0.5rem 0.875rem;
+	background: #ffffff;
+	border: 1px solid #dde3fb;
+	border-radius: 1.125rem;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-nav .app-nav__card:hover {
+	border-color: var(--nav-edge);
+	box-shadow: 0 10px 22px -16px rgba(23, 32, 54, 0.5);
+}
+
+.app-nav .app-nav__card[aria-current="page"] {
+	border-color: var(--nav-cobalt);
+	box-shadow: 0 0 0 1px var(--nav-cobalt);
+}
+
+/* what the tool does, drawn with cells of a sheet */
+.app-nav__glyph {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	height: 4.25rem;
+	margin-bottom: 0.5rem;
+	background-color: #e3e9ff;
+	background-image:
+		linear-gradient(rgba(130, 148, 236, 0.22) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(130, 148, 236, 0.22) 1px, transparent 1px);
+	background-size: 1.25rem 1.25rem;
+	background-position: -1px -1px;
+	border-radius: 0.75rem;
+}
+
+.app-nav__glyph-cell {
+	padding: 0.3125rem 0.5rem;
+	font-family: var(--font-display);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--nav-ink);
+	background: #ffffff;
+	border: 1px solid var(--nav-edge);
+	border-radius: 0.375rem;
+	box-shadow: 0 2px 0 var(--nav-edge);
+	transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.app-nav__glyph-op {
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--nav-cobalt);
+}
+
+.app-nav__card:hover .app-nav__glyph-cell {
+	transform: translateY(-2px);
+}
+
+.app-nav__card:hover .app-nav__glyph-cell:last-child {
+	transition-delay: 60ms;
+}
+
+.app-nav__card[aria-current="page"] .app-nav__glyph-cell {
 	color: #ffffff;
-	text-decoration: none;
-	background: #2f45d8;
-	border-radius: 0.625rem;
-	box-shadow: 0 3px 0 #1b2a8a;
+	background: var(--nav-cobalt);
+	border-color: var(--nav-cobalt-deep);
+	box-shadow: 0 2px 0 var(--nav-cobalt-deep);
 }
 
-.app-nav .app-nav__signup:hover {
-	background: #2536b8;
+.app-nav__card-title {
+	padding-inline: 0.5rem;
+	font-family: var(--font-display);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
 }
 
-.app-nav__install {
-	margin-top: 0.25rem;
-	border-top: 1px solid #cdd4e0;
+.app-nav__card-text {
+	display: -webkit-box;
+	padding-inline: 0.5rem;
+	overflow: hidden;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: #4b5573;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.app-nav__panel-foot {
+	grid-column: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 0.5rem 1.5rem;
+}
+
+.app-nav__panel-foot:empty {
+	display: none;
 }
 
 .app-nav__install button {
-	width: 100%;
-	padding: 0.5rem 0;
+	padding: 0.5rem 0.25rem;
 	font: inherit;
 	font-size: 0.9375rem;
 	font-weight: 600;
 	text-align: start;
-	color: #2f45d8;
+	color: var(--nav-cobalt);
 	background: none;
 	border: 0;
 	cursor: pointer;
 }
 
-.app-nav__install button:focus-visible {
-	outline: 2px solid #2f45d8;
-	outline-offset: 2px;
+.app-nav__install button:hover {
+	color: var(--nav-cobalt-deep);
 }
 
 .app-nav__install p {
-	max-width: 15rem;
+	max-width: 22rem;
 	margin: 0 0 0.5rem;
+	padding-inline: 0.25rem;
 	font-size: 0.875rem;
 	line-height: 1.45;
 	color: #2c3760;
 }
 
-/* ------------------------------------------------------------- on the field */
-
-/* same width, sides and height on every page: nothing moves from one page to the other */
-.app-nav.app-nav--field {
-	flex-wrap: nowrap;
-	max-width: 100rem;
-	height: 5rem;
-	margin: 0 auto;
-	padding: 0 clamp(1.25rem, 4vw, 3.5rem);
-	background: transparent;
-	border-bottom: 0;
-}
-
-.app-nav--field .app-nav__logo,
-.app-nav--field .app-nav__links a,
-.app-nav--field .app-nav__logout,
-.app-nav--field .app-nav__more summary {
-	white-space: nowrap;
-}
-
-.app-nav--field .app-nav__links {
-	flex-wrap: nowrap;
-	column-gap: 1rem;
-}
-
-.app-nav--field .app-nav__links a,
-.app-nav--field .app-nav__links a:hover,
-.app-nav--field .app-nav__logout {
-	color: #172036;
-}
-
-.app-nav--field .app-nav__links > a:hover {
-	border-bottom-color: #172036;
-}
-
-.app-nav--field .app-nav__links a[aria-current="page"] {
-	color: #1b2a8a;
-	border-bottom-color: #2f45d8;
-}
-
-.app-nav--field .app-nav__account-link {
-	border-color: rgba(23, 32, 54, 0.35);
-}
-
-.app-nav--field .lang-switch {
-	--ls-line: rgba(23, 32, 54, 0.35);
+.app-nav .app-nav__menu-account a {
+	display: inline-block;
+	padding: 0.5rem 0.25rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--nav-cobalt);
 }
 
 /* the scroll bar keeps its place on short pages, or the header would move sideways */
@@ -284,9 +606,16 @@ html:has(.app-nav--field) {
 /* ------------------------------------------------------------ narrow screens */
 
 .app-nav__menu-label,
-.app-nav__more-list .app-nav__menu-link,
+.app-nav__cards .app-nav__menu-link,
 .app-nav__menu-account {
 	display: none;
+}
+
+/* the ticker has room on wide screens only, or once the links are in the menu */
+@media (max-width: 111.99rem) and (min-width: 86rem), (max-width: 51.99rem) {
+	.app-nav .app-nav__ticker {
+		display: none;
+	}
 }
 
 /* the links do not fit on one line any more: they fold in the menu */
@@ -300,24 +629,57 @@ html:has(.app-nav--field) {
 		display: inline;
 	}
 
-	.app-nav__more-list .app-nav__menu-link {
-		display: block;
+	.app-nav .app-nav__cards .app-nav__menu-link {
+		display: flex;
+	}
+}
+
+@media (max-width: 63.99rem) {
+	.app-nav__panel {
+		grid-template-columns: 1fr;
 	}
 
-	.app-nav__more-list {
-		max-height: calc(100vh - 6rem);
-		max-height: calc(100dvh - 6rem);
-		overflow-y: auto;
+	.app-nav__intro {
+		display: none;
+	}
+
+	.app-nav__panel-foot {
+		grid-column: 1;
+	}
+}
+
+@media (max-width: 47.99rem) {
+	.app-nav__username {
+		display: none;
+	}
+
+	.app-nav__cards {
+		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	}
+
+	.app-nav__glyph {
+		height: 3.25rem;
+	}
+
+	.app-nav__card-text {
+		display: none;
 	}
 }
 
 @media (max-width: 39.99rem) {
-	.app-nav.app-nav--field {
-		gap: 0.75rem;
+	.app-nav {
+		gap: 0.5rem;
+		padding-inline: 0.875rem 0.375rem;
+		border-radius: 1.125rem;
+	}
+
+	.app-nav .app-nav__logo {
+		padding-inline-end: 0.25rem;
+		font-size: 1.1875rem;
 	}
 
 	.app-nav__account {
-		gap: 0.625rem;
+		gap: 0.5rem;
 	}
 
 	.app-nav .app-nav__logout,
@@ -326,9 +688,18 @@ html:has(.app-nav--field) {
 	}
 
 	.app-nav__menu-account {
-		display: flex;
-		flex-direction: column;
-		margin-top: 0.25rem;
-		border-top: 1px solid #cdd4e0;
+		display: block;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.app-nav__flap,
+	.app-nav__panel {
+		animation: none;
+	}
+
+	.app-nav *,
+	.app-nav *::after {
+		transition: none !important;
 	}
 }

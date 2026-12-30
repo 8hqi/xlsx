@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "rename json keys",
+    "title": "Rename JSON keys, nest and flatten them online | XLSX",
+    "description": "Rename JSON keys, nest them into objects, flatten nested objects or leave keys out, for free. Your JSON stays in your browser. Download JSON, CSV or Excel.",
+    "heading": "Rename JSON keys and change the structure of your JSON",
+    "intro": [
+      "To rename JSON keys, open a .json file or paste JSON, then click a key and type its new name. The same page nests keys into objects, flattens nested objects and leaves keys out. Your data stays in your browser, and the tool is free without an account.",
+      "Many online tools do one of these jobs: a renamer here, a flattener there. JSON structure does them together, on every object of an array at once, and shows the result next to the original. It also tells you when a key is only present in some of the objects, so you decide what happens where it is missing."
+    ],
+    "steps": [
+      {
+        "title": "Open your JSON",
+        "text": "Choose a .json file or paste JSON. It must be an object or an array of objects."
+      },
+      {
+        "title": "Change the keys",
+        "text": "Click a key to rename it. Tick keys to group them under a new key, or ungroup a nested object to flatten it."
+      },
+      {
+        "title": "Use the result",
+        "text": "Copy or download the new JSON, export it as CSV or Excel, send it to an API or open it in the visualizer."
+      }
+    ],
+    "features": [
+      {
+        "title": "Rename at any level",
+        "text": "Click any key, at the top level or inside a nested object, and type its new name. A key cannot take a name already used at its level."
+      },
+      {
+        "title": "Nest and flatten",
+        "text": "Group keys under a new object, ungroup an object to bring its keys up a level, or move one key out of its group."
+      },
+      {
+        "title": "Leave keys out or combine them",
+        "text": "Leave out the keys your target doesn't need. Combine first and last name into one key, with the separator you choose."
+      },
+      {
+        "title": "Missing keys handled",
+        "text": "Each key shows how many objects have it. Where it is missing, leave it out or set it to null."
+      },
+      {
+        "title": "Original, result, graph and tables",
+        "text": "Switch between the original JSON, the result, a graph of it and its tables, which can be turned into a SQL script for your database."
+      },
+      {
+        "title": "Save the structure",
+        "text": "With an account, save the keys you built and apply them to other JSON with the same keys, or share them with a link."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Matching an API contract",
+        "text": "A response from one service uses user_name and zip. You rename them to fullName and postalCode before sending the data to another API."
+      },
+      {
+        "title": "Flattening for a spreadsheet",
+        "text": "An export with nested address objects is flattened, then downloaded as CSV or Excel for a colleague who works in a sheet."
+      },
+      {
+        "title": "Cleaning up an export",
+        "text": "A JSON export carries internal ids and debug fields. You leave them out and keep only the keys the next system reads."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How do I rename keys in a JSON array?",
+        "a": "Open or paste the array and click the key to rename. The new name applies to that key in every object of the array, and the result updates right away."
+      },
+      {
+        "q": "Can I flatten nested JSON?",
+        "a": "Yes. Ungroup a nested object and its keys move up to the level above. To get flat columns, you can also download the result as CSV, where address.city becomes a column."
+      },
+      {
+        "q": "Is my JSON sent to a server?",
+        "a": "No. Your data stays in your browser. Only the structures you choose to save are kept, and they hold the keys, not your data."
+      },
+      {
+        "q": "What if some objects don't have a key?",
+        "a": "The key shows in how many objects it appears. Choose whether a missing key is left out of the result or set to null."
+      },
+      {
+        "q": "Can I start from an Excel file instead?",
+        "a": "Yes. Use Excel to JSON: it opens the sheet and gives you the same key editing, with the columns as keys."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "modifier la structure d’un json",
+    "title": "Modifier la structure d’un JSON en ligne | XLSX",
+    "description": "Modifier la structure d’un JSON gratuitement : renommez les clés, imbriquez-les, aplatissez les objets ou excluez des clés. Vos données restent chez vous.",
+    "heading": "Modifier la structure d’un JSON sans écrire de code",
+    "intro": [
+      "Pour modifier la structure d’un JSON, ouvrez un fichier .json ou collez du JSON, puis renommez, regroupez ou excluez les clés. Un objet imbriqué peut aussi être aplati en un clic. Vos données restent dans votre navigateur, et l’outil est gratuit, sans compte.",
+      "Beaucoup d’outils en ligne font une seule de ces tâches : renommer d’un côté, aplatir de l’autre. Structure JSON les réunit, sur tous les objets d’un tableau à la fois, et affiche le résultat à côté de l’original. Il indique aussi quand une clé n’est présente que dans une partie des objets, pour que vous décidiez quoi faire en son absence."
+    ],
+    "steps": [
+      {
+        "title": "Ouvrez votre JSON",
+        "text": "Choisissez un fichier .json ou collez du JSON. Il doit s’agir d’un objet ou d’un tableau d’objets."
+      },
+      {
+        "title": "Modifiez les clés",
+        "text": "Cliquez sur une clé pour la renommer. Cochez des clés pour les regrouper sous une nouvelle clé, ou dégroupez un objet imbriqué pour l’aplatir."
+      },
+      {
+        "title": "Utilisez le résultat",
+        "text": "Copiez ou téléchargez le nouveau JSON, exportez-le en CSV ou Excel, envoyez-le à une API ou ouvrez-le dans le visualiseur."
+      }
+    ],
+    "features": [
+      {
+        "title": "Renommer à tous les niveaux",
+        "text": "Cliquez sur une clé, au premier niveau ou dans un objet imbriqué, et tapez son nouveau nom. Deux clés d’un même niveau ne peuvent pas porter le même nom."
+      },
+      {
+        "title": "Imbriquer et aplatir",
+        "text": "Regroupez des clés dans un nouvel objet, dégroupez un objet pour remonter ses clés d’un niveau, ou sortez une seule clé de son groupe."
+      },
+      {
+        "title": "Exclure ou combiner des clés",
+        "text": "Excluez les clés dont la cible n’a pas besoin. Combinez prénom et nom en une seule clé, avec le séparateur de votre choix."
+      },
+      {
+        "title": "Clés absentes",
+        "text": "Chaque clé indique dans combien d’objets elle se trouve. Là où elle manque, omettez-la ou mettez-la à null."
+      },
+      {
+        "title": "Original, résultat, graphe et tables",
+        "text": "Passez du JSON d’origine au résultat, à son graphe et à ses tables, que vous pouvez transformer en script SQL pour votre base."
+      },
+      {
+        "title": "Enregistrer la structure",
+        "text": "Avec un compte, enregistrez les clés construites pour les appliquer à d’autres JSON ayant les mêmes clés, ou partagez-les par un lien."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Respecter le contrat d’une API",
+        "text": "La réponse d’un service utilise user_name et zip. Vous les renommez en fullName et postalCode avant d’envoyer les données à une autre API."
+      },
+      {
+        "title": "Aplatir pour un tableur",
+        "text": "Un export avec des adresses imbriquées est aplati, puis téléchargé en CSV ou Excel pour un collègue qui travaille dans une feuille."
+      },
+      {
+        "title": "Alléger un export",
+        "text": "Un export JSON contient des identifiants internes et des champs de débogage. Vous les excluez pour ne garder que les clés lues par le système suivant."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment renommer une clé dans un tableau JSON ?",
+        "a": "Ouvrez ou collez le tableau, puis cliquez sur la clé à renommer. Le nouveau nom s’applique à cette clé dans chaque objet du tableau, et le résultat se met à jour aussitôt."
+      },
+      {
+        "q": "Peut-on aplatir un JSON imbriqué ?",
+        "a": "Oui. Dégroupez un objet imbriqué : ses clés remontent au niveau supérieur. Pour des colonnes à plat, téléchargez aussi le résultat en CSV, où adresse.ville devient une colonne."
+      },
+      {
+        "q": "Mon JSON est-il envoyé sur un serveur ?",
+        "a": "Non. Vos données restent dans votre navigateur. Seules les structures que vous choisissez d’enregistrer sont conservées, avec les clés et sans vos données."
+      },
+      {
+        "q": "Que se passe-t-il si une clé manque dans certains objets ?",
+        "a": "La clé indique dans combien d’objets elle apparaît. Vous choisissez si une clé absente est omise du résultat ou mise à null."
+      },
+      {
+        "q": "Peut-on partir d’un fichier Excel ?",
+        "a": "Oui, avec Excel vers JSON : il ouvre la feuille et propose la même modification des clés, avec les colonnes comme clés."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "تعديل بنية JSON",
+    "title": "تعديل بنية JSON وإعادة تسمية المفاتيح | XLSX",
+    "description": "تعديل بنية JSON مجانًا: أعد تسمية المفاتيح، واجمعها في كائنات، وسطّح الكائنات المتداخلة، أو استبعد مفاتيح. تبقى بياناتك في متصفحك دون أي رفع.",
+    "heading": "تعديل بنية JSON دون كتابة كود",
+    "intro": [
+      "لتعديل بنية JSON، افتح ملف ‎.json أو الصق JSON، ثم أعد تسمية المفاتيح أو اجمعها في كائنات أو استبعدها. ويمكن تسطيح أي كائن متداخل بنقرة واحدة، وترى النتيجة بجانب الأصل وهي تتغير. تبقى بياناتك في متصفحك، والأداة مجانية ولا تحتاج إلى حساب.",
+      "تقوم أغلب الأدوات على الإنترنت بمهمة واحدة: إعادة التسمية في أداة، والتسطيح في أخرى. تجمع «بنية JSON» هذه المهام، وتطبّقها على كل كائنات المصفوفة دفعة واحدة. كما تبيّن لك المفاتيح الموجودة في بعض الكائنات فقط، لتقرر ما يحدث حين يغيب المفتاح."
+    ],
+    "steps": [
+      {
+        "title": "افتح ملف JSON",
+        "text": "اختر ملف ‎.json أو الصق JSON. يجب أن يكون كائنًا أو مصفوفة من الكائنات."
+      },
+      {
+        "title": "عدّل المفاتيح",
+        "text": "انقر على مفتاح لإعادة تسميته. حدّد مفاتيح لتجميعها تحت مفتاح جديد، أو فك تجميع كائن متداخل لتسطيحه."
+      },
+      {
+        "title": "استعمل النتيجة",
+        "text": "انسخ JSON الجديد أو نزّله، أو صدّره بصيغة CSV أو Excel، أو أرسله إلى API، أو افتحه في العارض."
+      }
+    ],
+    "features": [
+      {
+        "title": "إعادة التسمية في كل المستويات",
+        "text": "انقر على أي مفتاح، في المستوى الأول أو داخل كائن متداخل، واكتب اسمه الجديد. ولا يمكن لمفتاحين في المستوى نفسه أن يحملا الاسم نفسه."
+      },
+      {
+        "title": "التداخل والتسطيح",
+        "text": "اجمع مفاتيح في كائن جديد، أو فك تجميع كائن لترفع مفاتيحه مستوى واحدًا، أو أخرج مفتاحًا واحدًا من مجموعته."
+      },
+      {
+        "title": "استبعاد المفاتيح أو دمجها",
+        "text": "استبعد المفاتيح التي لا يحتاجها النظام المستقبِل. وادمج الاسم واللقب في مفتاح واحد بالفاصل الذي تختاره."
+      },
+      {
+        "title": "المفاتيح الناقصة",
+        "text": "يبيّن كل مفتاح عدد الكائنات التي تحتويه. وحيث يغيب، احذفه أو عيّنه null."
+      },
+      {
+        "title": "الأصل والنتيجة والمخطط والجداول",
+        "text": "انتقل بين JSON الأصلي والنتيجة ومخططها وجداولها، ويمكن تحويل الجداول إلى سكربت SQL لقاعدة بياناتك."
+      },
+      {
+        "title": "حفظ البنية",
+        "text": "بحساب، احفظ المفاتيح التي بنيتها لتطبيقها على ملفات JSON أخرى بالمفاتيح نفسها، أو شاركها عبر رابط."
+      }
+    ],
+    "uses": [
+      {
+        "title": "مطابقة عقد واجهة API",
+        "text": "يستعمل رد إحدى الخدمات user_name وzip، فتعيد تسميتهما إلى fullName وpostalCode قبل إرسال البيانات إلى API أخرى."
+      },
+      {
+        "title": "التسطيح من أجل جدول",
+        "text": "يُسطَّح ملف تصدير فيه عناوين متداخلة، ثم يُنزَّل بصيغة CSV أو Excel لزميل يعمل في جدول بيانات."
+      },
+      {
+        "title": "تخفيف ملف تصدير",
+        "text": "يحتوي ملف JSON على معرّفات داخلية وحقول للتصحيح، فتستبعدها ولا تُبقي إلا المفاتيح التي يقرؤها النظام التالي."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كيف أعيد تسمية مفتاح في مصفوفة JSON؟",
+        "a": "افتح المصفوفة أو الصقها، ثم انقر على المفتاح. يُطبَّق الاسم الجديد على هذا المفتاح في كل كائنات المصفوفة، وتتحدث النتيجة فورًا."
+      },
+      {
+        "q": "هل يمكن تسطيح JSON متداخل؟",
+        "a": "نعم. فك تجميع الكائن المتداخل فترتفع مفاتيحه إلى المستوى الأعلى. وللحصول على أعمدة مسطّحة، نزّل النتيجة بصيغة CSV حيث يصبح address.city عمودًا."
+      },
+      {
+        "q": "هل يُرسل ملف JSON إلى خادم؟",
+        "a": "لا. تبقى بياناتك في متصفحك. لا يُحفظ إلا ما تختار حفظه من بنى، وهي تضم المفاتيح دون بياناتك."
+      },
+      {
+        "q": "ماذا لو غاب مفتاح عن بعض الكائنات؟",
+        "a": "يعرض المفتاح عدد الكائنات التي يظهر فيها. وتختار أن يُحذف المفتاح الناقص من النتيجة أو أن يُعيَّن null."
+      },
+      {
+        "q": "هل يمكن البدء من ملف Excel؟",
+        "a": "نعم، عبر أداة «Excel إلى JSON»: تفتح الورقة وتتيح التعديل نفسه على المفاتيح، مع الأعمدة كمفاتيح."
+      }
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "excel to json converter",
+    "title": "Excel to JSON converter, free and in your browser | XLSX",
+    "description": "Free Excel to JSON converter. Turn xlsx, csv or ods rows into nested JSON, set types, clean and check the data, then copy it or load it into a database.",
+    "heading": "An Excel to JSON converter that builds the JSON you need",
+    "intro": [
+      "This Excel to JSON converter turns each row of your sheet into a JSON object, keyed by its column headers. Drop an xlsx, xls, csv or ods file and the result appears next to the sheet. The file is read in your browser and never uploaded, and you don't need an account.",
+      "Most converters stop at a flat list of rows. Here you group columns into nested objects, rename keys, choose a type for each value and decide what an empty cell becomes. When several rows describe one order, they can become one object with a list of lines. You check the result before you copy or download it."
+    ],
+    "steps": [
+      {
+        "title": "Open a spreadsheet",
+        "text": "Drop an Excel, CSV or ODS file on the page, or try it with sample data. Pick the sheet and the row that holds the headers."
+      },
+      {
+        "title": "Shape the keys",
+        "text": "Tick columns to group them under a new key, click a key to rename it, and leave out the columns you don't need."
+      },
+      {
+        "title": "Take the result",
+        "text": "Copy the JSON, download it, send it to an API or open it in the visualizer. Every change can be undone."
+      }
+    ],
+    "features": [
+      {
+        "title": "Nested objects and lists",
+        "text": "Group columns such as city and zip under address. With One entry per row, rows with the same order number become one object with a list."
+      },
+      {
+        "title": "Types and empty cells",
+        "text": "Read a key as text, number, integer, true/false or date. An empty cell becomes null, empty text, or the key is left out."
+      },
+      {
+        "title": "Clean and check the data",
+        "text": "Remove extra spaces and duplicate rows, convert dates and phone numbers, hide personal data. Checks list the rows with blank cells, repeated values or wrong emails."
+      },
+      {
+        "title": "Match a format",
+        "text": "Paste an example of the JSON your API expects, or start from a template such as Contacts or Shopify products. The columns are matched to its keys and you check each match."
+      },
+      {
+        "title": "Several output formats",
+        "text": "Download JSON, JSON Lines, CSV or Excel. The result can be a list or an object holding the list under a key you name."
+      },
+      {
+        "title": "Load into a database",
+        "text": "Get a SQL script or CSV files for PostgreSQL, MySQL, MariaDB, SQLite, SQL Server or Oracle, or files for MongoDB, Cassandra and Elasticsearch."
+      }
+    ],
+    "uses": [
+      {
+        "title": "A developer feeding an API",
+        "text": "A product list kept in Excel becomes the JSON body an endpoint expects, then goes straight to Test API to read the response."
+      },
+      {
+        "title": "An office importing contacts",
+        "text": "A sheet of customers is cleaned, checked for missing emails and turned into the contacts format of a CRM."
+      },
+      {
+        "title": "A team with a monthly file",
+        "text": "The keys built once are saved as a structure and applied to next month's file, matched by column header."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is my Excel file uploaded to a server?",
+        "a": "No. The file is read in your browser and never uploaded. Only the structures you choose to save are stored, and they hold keys and rules, not your data."
+      },
+      {
+        "q": "Can I convert Excel to nested JSON?",
+        "a": "Yes. Tick the columns to group, type a key such as address and choose Group. You can nest groups inside groups and move a key back out at any time."
+      },
+      {
+        "q": "How do I convert several rows into one object with a list?",
+        "a": "Turn on One entry per row for the keys that change on each row, such as the lines of an invoice. Rows that share the same key, such as an order number, become one object."
+      },
+      {
+        "q": "Which files can I open?",
+        "a": "Excel files (.xlsx and .xls), CSV and ODS. If the workbook has several sheets, you choose the one to convert."
+      },
+      {
+        "q": "Do I need an account?",
+        "a": "No. The converter is free and open without an account. An account only lets you save your structures and share them with a link."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "convertir excel en json",
+    "title": "Convertir Excel en JSON gratuitement, en ligne | XLSX",
+    "description": "Convertir Excel en JSON gratuitement : clés imbriquées, types, nettoyage et contrôle des lignes, puis copie, téléchargement ou chargement en base.",
+    "heading": "Convertir Excel en JSON, avec la structure que vous voulez",
+    "intro": [
+      "Pour convertir Excel en JSON, déposez votre fichier : chaque ligne devient un objet dont les clés sont les en-têtes de colonnes. Les fichiers xlsx, xls, csv et ods sont acceptés. Le fichier est lu dans votre navigateur, jamais envoyé sur un serveur, et aucun compte n’est demandé.",
+      "La plupart des convertisseurs rendent une liste plate. Ici, vous regroupez des colonnes dans des objets imbriqués, renommez les clés, choisissez le type de chaque valeur et ce que devient une cellule vide. Plusieurs lignes d’une même commande peuvent former un seul objet avec sa liste d’articles. Vous voyez le résultat avant de le copier."
+    ],
+    "steps": [
+      {
+        "title": "Ouvrez un classeur",
+        "text": "Déposez un fichier Excel, CSV ou ODS, ou essayez avec des données d’exemple. Choisissez la feuille et la ligne des en-têtes."
+      },
+      {
+        "title": "Organisez les clés",
+        "text": "Cochez des colonnes pour les regrouper sous une nouvelle clé, cliquez sur une clé pour la renommer et excluez les colonnes inutiles."
+      },
+      {
+        "title": "Récupérez le résultat",
+        "text": "Copiez le JSON, téléchargez-le, envoyez-le à une API ou ouvrez-le dans le visualiseur. Chaque modification peut être annulée."
+      }
+    ],
+    "features": [
+      {
+        "title": "Objets imbriqués et listes",
+        "text": "Regroupez ville et code postal sous adresse. Avec Une entrée par ligne, les lignes d’un même numéro de commande forment un objet avec une liste."
+      },
+      {
+        "title": "Types et cellules vides",
+        "text": "Lisez une clé comme texte, nombre, entier, vrai/faux ou date. Une cellule vide devient null, un texte vide, ou la clé est omise."
+      },
+      {
+        "title": "Nettoyer et contrôler",
+        "text": "Enlevez les espaces en trop et les doublons, convertissez dates et téléphones, masquez les données personnelles. Les contrôles signalent cellules vides, valeurs répétées et e-mails invalides."
+      },
+      {
+        "title": "Associer un format",
+        "text": "Collez un exemple du JSON attendu par votre API, ou partez d’un modèle comme Contacts ou Produits Shopify. Les colonnes sont associées à ses clés et vous vérifiez chaque association."
+      },
+      {
+        "title": "Plusieurs formats de sortie",
+        "text": "Téléchargez en JSON, JSON Lines, CSV ou Excel. Le résultat peut être une liste, ou un objet qui la place sous la clé de votre choix."
+      },
+      {
+        "title": "Charger en base de données",
+        "text": "Obtenez un script SQL ou des fichiers CSV pour PostgreSQL, MySQL, MariaDB, SQLite, SQL Server ou Oracle, ou des fichiers pour MongoDB, Cassandra et Elasticsearch."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Un développeur qui alimente une API",
+        "text": "Un catalogue tenu dans Excel devient le corps JSON attendu par un endpoint, puis part dans Tester une API pour lire la réponse."
+      },
+      {
+        "title": "Un service qui importe des contacts",
+        "text": "Une liste de clients est nettoyée, contrôlée pour les e-mails manquants et mise au format contacts d’un CRM."
+      },
+      {
+        "title": "Une équipe avec un fichier mensuel",
+        "text": "Les clés construites une fois sont enregistrées comme structure et appliquées au fichier du mois suivant, colonne par colonne selon l’en-tête."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Mon fichier Excel est-il envoyé sur un serveur ?",
+        "a": "Non. Le fichier est lu dans votre navigateur, jamais envoyé. Seules les structures que vous choisissez d’enregistrer sont conservées, avec les clés et les règles, sans vos données."
+      },
+      {
+        "q": "Peut-on convertir Excel en JSON imbriqué ?",
+        "a": "Oui. Cochez les colonnes, tapez une clé comme adresse et choisissez Regrouper. Les groupes peuvent contenir d’autres groupes, et une clé peut en ressortir à tout moment."
+      },
+      {
+        "q": "Comment regrouper plusieurs lignes dans un seul objet ?",
+        "a": "Activez Une entrée par ligne sur les clés qui changent à chaque ligne, comme les lignes d’une facture. Les lignes qui partagent une même clé, comme le numéro de commande, deviennent un seul objet."
+      },
+      {
+        "q": "Quels fichiers peut-on ouvrir ?",
+        "a": "Les fichiers Excel (.xlsx et .xls), CSV et ODS. Si le classeur contient plusieurs feuilles, vous choisissez celle à convertir."
+      },
+      {
+        "q": "Faut-il créer un compte ?",
+        "a": "Non. Le convertisseur est gratuit et s’ouvre sans compte. Un compte sert seulement à enregistrer vos structures et à les partager par un lien."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "تحويل excel إلى json",
+    "title": "تحويل Excel إلى JSON مجانًا داخل المتصفح | XLSX",
+    "description": "أداة مجانية لتحويل Excel إلى JSON: مفاتيح متداخلة وأنواع للقيم وتنظيف الصفوف وفحصها، ثم النسخ أو التنزيل بعدة صيغ أو التحميل في قاعدة بيانات.",
+    "heading": "تحويل Excel إلى JSON بالبنية التي تحتاجها",
+    "intro": [
+      "لتحويل Excel إلى JSON، أفلت ملفك في الصفحة أو اختره من جهازك: يصبح كل صف كائنًا مفاتيحه هي رؤوس الأعمدة، وتظهر النتيجة بجانب الورقة. تقبل الأداة ملفات xlsx وxls وcsv وods. يُقرأ الملف في متصفحك ولا يُرفع إلى أي خادم، ولا تحتاج إلى حساب.",
+      "تكتفي أغلب أدوات التحويل بقائمة مسطّحة من الصفوف. هنا تجمع الأعمدة في كائنات متداخلة، وتعيد تسمية المفاتيح، وتختار نوع كل قيمة وما تصير إليه الخلية الفارغة. ويمكن لعدة صفوف من الطلب نفسه أن تكوّن كائنًا واحدًا فيه قائمة بالمنتجات. وترى النتيجة قبل نسخها أو تنزيلها."
+    ],
+    "steps": [
+      {
+        "title": "افتح جدول بيانات",
+        "text": "أفلت ملف Excel أو CSV أو ODS، أو جرّب ببيانات نموذجية. اختر الورقة والصف الذي يحتوي على الرؤوس."
+      },
+      {
+        "title": "رتّب المفاتيح",
+        "text": "حدّد أعمدة لتجميعها تحت مفتاح جديد، وانقر على مفتاح لإعادة تسميته، واستبعد الأعمدة التي لا تحتاجها."
+      },
+      {
+        "title": "خذ النتيجة",
+        "text": "انسخ JSON أو نزّله أو أرسله إلى API أو افتحه في العارض. ويمكنك التراجع عن أي تغيير."
+      }
+    ],
+    "features": [
+      {
+        "title": "كائنات متداخلة وقوائم",
+        "text": "اجمع المدينة والرمز البريدي تحت address. ومع خيار «عنصر لكل صف» تصبح صفوف رقم الطلب نفسه كائنًا واحدًا فيه قائمة."
+      },
+      {
+        "title": "الأنواع والخلايا الفارغة",
+        "text": "اقرأ المفتاح كنص أو رقم أو عدد صحيح أو صح/خطأ أو تاريخ. وتصبح الخلية الفارغة null أو نصًا فارغًا، أو يُحذف المفتاح."
+      },
+      {
+        "title": "تنظيف البيانات وفحصها",
+        "text": "أزل المسافات الزائدة والصفوف المكررة، وحوّل التواريخ وأرقام الهاتف، وأخفِ البيانات الشخصية. ويعرض الفحص الخلايا الفارغة والقيم المكررة وعناوين البريد غير الصحيحة."
+      },
+      {
+        "title": "مطابقة صيغة",
+        "text": "الصق مثالًا عن JSON الذي تنتظره واجهة API، أو ابدأ من قالب مثل جهات الاتصال أو منتجات Shopify. تُطابَق الأعمدة مع مفاتيحه وتراجع كل مطابقة."
+      },
+      {
+        "title": "عدة صيغ للنتيجة",
+        "text": "نزّل النتيجة بصيغة JSON أو JSON Lines أو CSV أو Excel. ويمكن أن تكون قائمة، أو كائنًا يضع القائمة تحت مفتاح تسمّيه."
+      },
+      {
+        "title": "التحميل في قاعدة بيانات",
+        "text": "احصل على سكربت SQL أو ملفات CSV لـ PostgreSQL أو MySQL أو MariaDB أو SQLite أو SQL Server أو Oracle، أو على ملفات لـ MongoDB وCassandra وElasticsearch."
+      }
+    ],
+    "uses": [
+      {
+        "title": "مطوّر يغذّي واجهة API",
+        "text": "تتحول قائمة منتجات محفوظة في Excel إلى جسم JSON الذي ينتظره الـ endpoint، ثم تُرسل إلى «اختبار API» لقراءة الرد."
+      },
+      {
+        "title": "مكتب يستورد جهات اتصال",
+        "text": "يُنظَّف جدول الزبائن ويُفحص بحثًا عن البريد الناقص، ثم يُحوَّل إلى صيغة جهات الاتصال في نظام CRM."
+      },
+      {
+        "title": "فريق يتلقى ملفًا كل شهر",
+        "text": "تُحفظ المفاتيح التي بُنيت مرة واحدة كبنية، وتُطبَّق على ملف الشهر التالي بمطابقة رؤوس الأعمدة."
+      }
+    ],
+    "questions": [
+      {
+        "q": "هل يُرفع ملف Excel إلى خادم؟",
+        "a": "لا. يُقرأ الملف في متصفحك ولا يُرفع أبدًا. لا يُحفظ إلا ما تختار حفظه من بنيات، وهي تضم المفاتيح والقواعد دون بياناتك."
+      },
+      {
+        "q": "هل يمكن تحويل Excel إلى JSON متداخل؟",
+        "a": "نعم. حدّد الأعمدة، واكتب مفتاحًا مثل address، ثم اختر «تجميع». ويمكن أن تحتوي المجموعات على مجموعات أخرى، وأن تُخرج أي مفتاح منها متى شئت."
+      },
+      {
+        "q": "كيف أجمع عدة صفوف في كائن واحد؟",
+        "a": "فعّل «عنصر لكل صف» على المفاتيح التي تتغير في كل صف، مثل بنود الفاتورة. وتصبح الصفوف التي تشترك في مفتاح واحد، مثل رقم الطلب، كائنًا واحدًا."
+      },
+      {
+        "q": "ما الملفات التي يمكن فتحها؟",
+        "a": "ملفات Excel (‎.xlsx و‎.xls) وCSV وODS. وإذا كان المصنف يضم عدة أوراق، تختار الورقة التي تريد تحويلها."
+      },
+      {
+        "q": "هل أحتاج إلى حساب؟",
+        "a": "لا. الأداة مجانية وتعمل دون حساب. يفيد الحساب فقط في حفظ بنياتك ومشاركتها عبر رابط."
+      }
+    ]
+  }
+}

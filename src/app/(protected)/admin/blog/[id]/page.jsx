@@ -12,6 +12,6 @@ export default async function Page({ params }) {
 	await requireAdmin(`/admin/blog/${id ?? ""}`);
 	const post = id && (await prisma.post.findUnique({ where: { id } }));
 	if (!post) notFound();
-	const { title, slug, lang, status, excerpt, content, coverUrl, updatedAt } = post;
-	return <PostEditor key={id} post={{ id, title, slug, lang, status, excerpt, content, coverUrl: coverUrl ?? "", updatedAt: updatedAt.toISOString() }} />;
+	const { title, slug, lang, translationKey, status, excerpt, content, coverUrl, updatedAt } = post;
+	return <PostEditor key={id} post={{ id, title, slug, lang, translationKey: translationKey ?? "", status, excerpt, content, coverUrl: coverUrl ?? "", updatedAt: updatedAt.toISOString() }} />;
 }

@@ -35,7 +35,32 @@
 		"mcp": "Serveurs MCP",
 		"excelToMcp": "Excel vers MCP",
 		"automations": "Mises à jour automatiques",
-		"mcpServer": "XLSX dans Claude"
+		"mcpServer": "XLSX dans Claude",
+		"panel": {
+			"title": "Tous les outils, au même endroit",
+			"text": "Chacun s’ouvre dans votre navigateur. Vos fichiers restent chez vous.",
+			"home": "Découvrir XLSX"
+		},
+		"ticker": {
+			"label": "Excel vers"
+		},
+		"desc": {
+			"home": "Commencez ici et découvrez XLSX",
+			"excelToJson": "Transformez une feuille en JSON ou chargez-la en base",
+			"jsonStructure": "Renommez, déplacez et imbriquez les clés d’un JSON",
+			"testApi": "Envoyez une requête et lisez la réponse",
+			"fakeData": "Des lignes réalistes en Excel, CSV ou JSON",
+			"contactUs": "Posez une question ou signalez un bug",
+			"combine": "Empilez des fichiers ou ajoutez les colonnes d’une autre feuille",
+			"compare": "Voyez les lignes ajoutées, supprimées ou modifiées",
+			"apiToExcel": "Lisez une API page après page dans une feuille",
+			"mcp": "Mettez dans un fichier ce que renvoie un outil MCP",
+			"excelToMcp": "Chaque ligne du fichier devient un appel d’outil",
+			"mcpServer": "Votre assistant lit et crée des feuilles de calcul",
+			"visualizer": "Dessinez un JSON en graphe ou en schéma de base",
+			"blog": "Guides et nouveautés sur Excel, JSON et les API",
+			"automations": "Recevez votre fichier par e-mail, les jours choisis"
+		}
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -97,6 +122,54 @@
 			"data": "JSON et API",
 			"site": "XLSX",
 			"about": "Des outils gratuits pour convertir, nettoyer, combiner et comparer vos tableurs. Ils marchent aussi sur téléphone."
+		},
+		"meta": {
+			"title": "XLSX : outils gratuits Excel, JSON, API et MCP",
+			"description": "Convertissez Excel en JSON, restructurez un JSON, testez une API, comparez et combinez des fichiers, reliez-les à un serveur MCP. Gratuit, sans compte."
+		},
+		"tools": {
+			"title": "Tout ce que fait XLSX",
+			"text": "Onze outils gratuits pour les feuilles de calcul, le JSON, les API et les assistants IA. Chacun s’ouvre sans compte.",
+			"groups": {
+				"sheets": "Feuilles de calcul et JSON",
+				"files": "Comparer et combiner des fichiers",
+				"apis": "API et assistants IA"
+			},
+			"cols": {
+				"tool": "Outil",
+				"what": "Ce qu’il fait",
+				"io": "De → vers"
+			},
+			"open": "Ouvrir {{tool}}"
+		},
+		"features": {
+			"title": "Et aussi dans XLSX",
+			"items": {
+				"browser": {
+					"title": "Vos fichiers restent chez vous",
+					"text": "Les feuilles de calcul sont lues dans votre navigateur. Rien n’est envoyé pour les convertir, les combiner ou les comparer."
+				},
+				"free": {
+					"title": "Pas de compte pour commencer",
+					"text": "Chaque outil s’ouvre tout de suite. Un compte sert seulement à garder vos structures et vos requêtes."
+				},
+				"saved": {
+					"title": "Votre travail enregistré",
+					"text": "Connecté, vous enregistrez une structure JSON ou une requête d’API une fois, et la réutilisez sur le fichier suivant."
+				},
+				"automations": {
+					"title": "Mises à jour automatiques",
+					"text": "XLSX relit vos données les jours que vous choisissez et vous envoie le fichier par e-mail."
+				},
+				"app": {
+					"title": "À installer comme une application",
+					"text": "Ajoutez XLSX à votre ordinateur ou à votre téléphone et ouvrez-le comme une autre application."
+				},
+				"languages": {
+					"title": "Français, anglais, arabe",
+					"text": "Tout le site fonctionne en trois langues, de droite à gauche en arabe."
+				}
+			}
 		}
 	},
 	"login": {
@@ -1867,7 +1940,9 @@
 				"tooLong": "Ce texte est trop long.",
 				"invalid": "Cette valeur ne peut pas être utilisée.",
 				"taken": "Un autre article a déjà cette adresse."
-			}
+			},
+			"translationKey": "Groupe de traduction",
+			"translationKeyHint": "Donnez le même mot aux versions de cet article dans les autres langues, par exemple excel-to-json-guide. Chaque version indique alors les autres aux moteurs de recherche."
 		}
 	},
 	"mcp": {
@@ -2889,5 +2964,13 @@
 			"rows": "Jusqu’à {{rows}} lignes et {{cells}} valeurs à la fois, et {{fake}} lignes de données de test.",
 			"calls": "Le nombre de requêtes par minute est limité. Si l’assistant doit attendre, réessayez une minute plus tard."
 		}
+	},
+	"landing": {
+		"steps": "Comment ça marche",
+		"features": "Ce que vous pouvez faire",
+		"uses": "Exemples d’usage",
+		"questions": "Questions fréquentes",
+		"related": "Outils liés",
+		"open": "Ouvrir l’outil"
 	}
 }

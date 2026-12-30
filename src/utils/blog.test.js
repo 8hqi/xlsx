@@ -1,4 +1,4 @@
-import { imageMime, readPost, slugify } from "./blog";
+import { imageMime, postPath, readPost, slugify } from "./blog";
 
 const post = { title: " Créer un JSON, vite ! ", lang: "fr", content: "Bonjour", status: "published" };
 
@@ -11,7 +11,7 @@ test("addresses", () => {
 });
 
 test("a post, as it is stored", () => {
-	expect(readPost(post)).toEqual({ data: { title: "Créer un JSON, vite !", slug: "creer-un-json-vite", lang: "fr", status: "published", excerpt: "", content: "Bonjour", coverUrl: null } });
+	expect(readPost(post)).toEqual({ data: { title: "Créer un JSON, vite !", slug: "creer-un-json-vite", lang: "fr", status: "published", excerpt: "", content: "Bonjour", coverUrl: null, translationKey: null } });
 	expect(readPost({ ...post, slug: "Mon Adresse", role: "admin", id: 4 }).data).toMatchObject({ slug: "mon-adresse" });
 	expect(Object.keys(readPost({ ...post, authorId: 9 }).data)).not.toContain("authorId");
 });
@@ -36,4 +36,18 @@ test("pictures are known by their bytes", () => {
 	expect(imageMime(of("GIF89a"))).toBe("image/gif");
 	expect(imageMime(of("RIFF1234WEBP"))).toBe("image/webp");
 	expect([of("<svg onload=alert(1)>"), of("<html>"), of("")].map(imageMime)).toEqual([null, null, null]);
+});
+
+test("the versions of an article share a translation key, written like an address", () => {
+	expect(readPost({ ...post, translationKey: "Guide Excel → JSON" }).data.translationKey).toBe("guide-excel-json");
+	expect(readPost({ ...post, translationKey: "  " }).data.translationKey).toBeNull();
+	expect(readPost({ ...post, translationKey: 4 }).errors).toEqual({ translationKey: "invalid" });
+	expect(readPost({ ...post, translationKey: "a".repeat(101) }).errors).toEqual({ translationKey: "tooLong" });
+});
+
+test("an article lives at the address of its language", () => {
+	expect(postPath("creer-un-json", "fr")).toBe("/fr/blog/creer-un-json");
+	expect(postPath("json-guide", "en")).toBe("/blog/json-guide");
+	expect(postPath("json-guide")).toBe("/blog/json-guide");
+	expect(postPath("دليل", "ar")).toBe(`/ar/blog/${encodeURIComponent("دليل")}`);
 });

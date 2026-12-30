@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "json visualizer",
+    "title": "JSON visualizer: graph, database schema and SQL | XLSX",
+    "description": "Free JSON visualizer. See a JSON or Excel file as a graph, infer its database tables, draw a diagram from CREATE TABLE and export SQL, Mermaid or Excel.",
+    "heading": "A JSON visualizer that also draws your database",
+    "intro": [
+      "This JSON visualizer draws your data as a graph you can search, fold and export as a PNG. Open a JSON or Excel file, paste JSON, or load the sample data. It is free, needs no account and runs in your browser like the other XLSX tools.",
+      "Most JSON viewers stop at the tree. Here the same data also becomes database tables: nested objects and arrays turn into related tables with their keys. You can draw a diagram from your own CREATE TABLE statements, then export a SQL script, a Mermaid ER diagram or an Excel file."
+    ],
+    "steps": [
+      {
+        "title": "Load your data",
+        "text": "Open a JSON or Excel file, paste JSON, or choose Open in visualizer on the Excel to JSON, JSON structure or Test API pages."
+      },
+      {
+        "title": "Explore the graph",
+        "text": "Search keys or values, click a nested key to collapse it, and click a value to copy its path."
+      },
+      {
+        "title": "Switch to the schema",
+        "text": "See the tables inferred from the data, adjust names and types, then export SQL, Mermaid or Excel."
+      }
+    ],
+    "features": [
+      {
+        "title": "Interactive JSON graph",
+        "text": "Expand or collapse every node, choose how many items show per array and reset the layout. Export the graph as a PNG image."
+      },
+      {
+        "title": "Search and copy paths",
+        "text": "Search keys or values and step through the matches with Enter. Click a value to copy its path."
+      },
+      {
+        "title": "Schema from the data",
+        "text": "Tables are inferred from the JSON: nested objects and arrays become related tables, with primary and foreign keys."
+      },
+      {
+        "title": "Schema from SQL",
+        "text": "Paste CREATE TABLE statements from PostgreSQL, MySQL, SQLite or SQL Server, or open a .sql file, to draw the diagram."
+      },
+      {
+        "title": "Edit the diagram",
+        "text": "Double-click a table name to rename it, change a column type with its selector, and select a table to highlight its relations."
+      },
+      {
+        "title": "SQL and other exports",
+        "text": "Generate SQL for PostgreSQL, MySQL / MariaDB, SQLite or SQL Server, with the data as INSERT if you want. Or export a Mermaid ER diagram or an Excel file."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Reading an unknown API response",
+        "text": "A developer pastes a long response, folds the parts they don't need and copies the path of the field to use in code."
+      },
+      {
+        "title": "Planning tables for imported data",
+        "text": "A product file with nested variants is turned into linked tables, and the SQL script creates them in PostgreSQL."
+      },
+      {
+        "title": "Documenting a database",
+        "text": "An analyst pastes the CREATE TABLE statements of an existing database and exports a Mermaid diagram for the project docs."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How do I view JSON as a graph?",
+        "a": "Open a .json file or paste JSON, and the JSON graph tab draws it. Click a nested key to collapse it and use the search box to find a key or a value."
+      },
+      {
+        "q": "Can I turn JSON into SQL tables?",
+        "a": "Yes. The database schema tab infers tables from the data, and the SQL & export tab writes the CREATE TABLE statements for your database. Tick Include the data to add INSERT statements."
+      },
+      {
+        "q": "Can I open an Excel file in the visualizer?",
+        "a": "Yes. Excel files open directly. You can also send a converted sheet here from Excel to JSON with Open in visualizer."
+      },
+      {
+        "q": "Can I draw a diagram from an existing database?",
+        "a": "Yes. Switch to From SQL and paste CREATE TABLE statements from PostgreSQL, MySQL, SQLite or SQL Server. Relations come from the foreign keys."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Yes. The visualizer is free and opens without an account."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "visualiser un json",
+    "title": "Visualiser un JSON en graphe ou en schéma SQL | XLSX",
+    "description": "Visualiser un JSON gratuitement : graphe interactif, schéma de base de données déduit des données ou d’un CREATE TABLE, export SQL, Mermaid ou Excel.",
+    "heading": "Visualiser un JSON, puis le voir comme une base de données",
+    "intro": [
+      "Pour visualiser un JSON, ouvrez un fichier JSON ou Excel, ou collez du JSON : il s’affiche en graphe que vous pouvez fouiller, replier et exporter en PNG. Le visualiseur est gratuit, sans compte, et s’ouvre dans votre navigateur comme les autres outils XLSX.",
+      "La plupart des visionneuses JSON s’arrêtent à l’arbre. Ici, les mêmes données deviennent aussi des tables : les objets imbriqués et les tableaux forment des tables liées, avec leurs clés. Vous pouvez aussi dessiner un diagramme à partir de vos CREATE TABLE, puis exporter un script SQL, un diagramme ER Mermaid ou un fichier Excel."
+    ],
+    "steps": [
+      {
+        "title": "Chargez vos données",
+        "text": "Ouvrez un fichier JSON ou Excel, collez du JSON, ou choisissez Ouvrir dans le visualiseur depuis Excel vers JSON, Structure JSON ou Tester une API."
+      },
+      {
+        "title": "Explorez le graphe",
+        "text": "Recherchez des clés ou des valeurs, cliquez sur une clé imbriquée pour la replier et sur une valeur pour copier son chemin."
+      },
+      {
+        "title": "Passez au schéma",
+        "text": "Voyez les tables déduites des données, ajustez noms et types, puis exportez en SQL, Mermaid ou Excel."
+      }
+    ],
+    "features": [
+      {
+        "title": "Graphe JSON interactif",
+        "text": "Dépliez ou repliez tous les nœuds, choisissez le nombre d’éléments affichés par tableau et réinitialisez la disposition. Exportez le graphe en image PNG."
+      },
+      {
+        "title": "Recherche et chemins",
+        "text": "Recherchez des clés ou des valeurs et passez d’un résultat à l’autre avec Entrée. Un clic sur une valeur copie son chemin."
+      },
+      {
+        "title": "Schéma à partir des données",
+        "text": "Les tables sont déduites du JSON : objets imbriqués et tableaux deviennent des tables liées, avec clés primaires et étrangères."
+      },
+      {
+        "title": "Schéma à partir de SQL",
+        "text": "Collez des CREATE TABLE de PostgreSQL, MySQL, SQLite ou SQL Server, ou ouvrez un fichier .sql, pour dessiner le diagramme."
+      },
+      {
+        "title": "Modifier le diagramme",
+        "text": "Double-cliquez sur le nom d’une table pour la renommer, changez le type d’une colonne et sélectionnez une table pour voir ses relations."
+      },
+      {
+        "title": "SQL et autres exports",
+        "text": "Générez du SQL pour PostgreSQL, MySQL / MariaDB, SQLite ou SQL Server, avec les données en INSERT si vous le souhaitez. Ou exportez un diagramme ER Mermaid ou un fichier Excel."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Lire une réponse d’API inconnue",
+        "text": "Un développeur colle une longue réponse, replie les parties inutiles et copie le chemin du champ à utiliser dans son code."
+      },
+      {
+        "title": "Préparer les tables d’un import",
+        "text": "Un fichier de produits avec des variantes imbriquées devient des tables liées, et le script SQL les crée dans PostgreSQL."
+      },
+      {
+        "title": "Documenter une base",
+        "text": "Une analyste colle les CREATE TABLE d’une base existante et exporte un diagramme Mermaid pour la documentation du projet."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment afficher un JSON sous forme de graphe ?",
+        "a": "Ouvrez un fichier .json ou collez du JSON : l’onglet Graphe JSON le dessine. Cliquez sur une clé imbriquée pour la replier et utilisez la recherche pour trouver une clé ou une valeur."
+      },
+      {
+        "q": "Peut-on transformer un JSON en tables SQL ?",
+        "a": "Oui. L’onglet Schéma de base de données déduit les tables des données, et l’onglet SQL et export écrit les CREATE TABLE pour votre base. Cochez Inclure les données pour ajouter les INSERT."
+      },
+      {
+        "q": "Peut-on ouvrir un fichier Excel dans le visualiseur ?",
+        "a": "Oui, les fichiers Excel s’ouvrent directement. Vous pouvez aussi y envoyer une feuille convertie depuis Excel vers JSON avec Ouvrir dans le visualiseur."
+      },
+      {
+        "q": "Peut-on dessiner le diagramme d’une base existante ?",
+        "a": "Oui. Passez à À partir de SQL et collez des CREATE TABLE de PostgreSQL, MySQL, SQLite ou SQL Server. Les relations viennent des clés étrangères."
+      },
+      {
+        "q": "Est-ce gratuit ?",
+        "a": "Oui. Le visualiseur est gratuit et s’ouvre sans compte."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "عارض JSON",
+    "title": "عارض JSON: مخطط ومخطط قاعدة بيانات وSQL | XLSX",
+    "description": "عارض JSON مجاني: اعرض ملف JSON أو Excel كمخطط تفاعلي، واستنتج جداول قاعدة البيانات أو ارسمها من CREATE TABLE، ثم صدّر SQL أو Mermaid أو Excel.",
+    "heading": "عارض JSON يرسم قاعدة بياناتك أيضًا",
+    "intro": [
+      "يرسم عارض JSON بياناتك كمخطط يمكنك البحث فيه وطيّ أجزائه وتصديره كصورة PNG. افتح ملف JSON أو Excel، أو الصق JSON، أو حمّل البيانات النموذجية، أو أرسل إليه نتيجة أداة أخرى. الأداة مجانية ولا تحتاج إلى حساب، وتعمل في متصفحك مثل باقي أدوات XLSX.",
+      "تكتفي أغلب أدوات عرض JSON بالشجرة. هنا تتحول البيانات نفسها أيضًا إلى جداول قاعدة بيانات: تصبح الكائنات المتداخلة والمصفوفات جداول مرتبطة بمفاتيحها. ويمكنك رسم مخطط من أوامر CREATE TABLE الخاصة بك، ثم تصدير سكربت SQL أو مخطط علاقات Mermaid أو ملف Excel."
+    ],
+    "steps": [
+      {
+        "title": "حمّل بياناتك",
+        "text": "افتح ملف JSON أو Excel، أو الصق JSON، أو اختر «فتح في العارض» من صفحات Excel إلى JSON أو بنية JSON أو اختبار API."
+      },
+      {
+        "title": "استكشف المخطط",
+        "text": "ابحث في المفاتيح أو القيم، وانقر على مفتاح متداخل لطيّه، وعلى قيمة لنسخ مسارها."
+      },
+      {
+        "title": "انتقل إلى مخطط القاعدة",
+        "text": "اطّلع على الجداول المستنتجة من البيانات، وعدّل الأسماء والأنواع، ثم صدّر SQL أو Mermaid أو Excel."
+      }
+    ],
+    "features": [
+      {
+        "title": "مخطط JSON تفاعلي",
+        "text": "افتح كل العقد أو اطوها، واختر عدد العناصر المعروضة في كل مصفوفة، وأعد ترتيب المخطط. وصدّره كصورة PNG."
+      },
+      {
+        "title": "البحث ونسخ المسارات",
+        "text": "ابحث في المفاتيح أو القيم وانتقل بين النتائج بمفتاح Enter. وانقر على قيمة لنسخ مسارها."
+      },
+      {
+        "title": "مخطط من البيانات",
+        "text": "تُستنتج الجداول من JSON: تصبح الكائنات المتداخلة والمصفوفات جداول مرتبطة، بمفاتيح أساسية وأجنبية."
+      },
+      {
+        "title": "مخطط من SQL",
+        "text": "الصق أوامر CREATE TABLE من PostgreSQL أو MySQL أو SQLite أو SQL Server، أو افتح ملف ‎.sql، لرسم المخطط."
+      },
+      {
+        "title": "تعديل المخطط",
+        "text": "انقر نقرًا مزدوجًا على اسم جدول لإعادة تسميته، وغيّر نوع أي عمود، وحدّد جدولًا لإبراز علاقاته."
+      },
+      {
+        "title": "SQL وصيغ تصدير أخرى",
+        "text": "أنشئ SQL لـ PostgreSQL أو MySQL / MariaDB أو SQLite أو SQL Server، مع البيانات كأوامر INSERT إن أردت. أو صدّر مخطط علاقات Mermaid أو ملف Excel."
+      }
+    ],
+    "uses": [
+      {
+        "title": "قراءة رد API غير مألوف",
+        "text": "يلصق مطوّر ردًا طويلًا، ويطوي الأجزاء التي لا تهمه، وينسخ مسار الحقل الذي سيستعمله في الكود."
+      },
+      {
+        "title": "تخطيط جداول لبيانات مستوردة",
+        "text": "يتحول ملف منتجات فيه متغيرات متداخلة إلى جداول مرتبطة، وينشئها سكربت SQL في PostgreSQL."
+      },
+      {
+        "title": "توثيق قاعدة بيانات",
+        "text": "تلصق محللة أوامر CREATE TABLE لقاعدة موجودة، وتصدّر مخطط Mermaid لوثائق المشروع."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كيف أعرض JSON كمخطط؟",
+        "a": "افتح ملف ‎.json أو الصق JSON، فيرسمه تبويب «مخطط JSON». انقر على مفتاح متداخل لطيّه، واستعمل البحث للعثور على مفتاح أو قيمة."
+      },
+      {
+        "q": "هل يمكن تحويل JSON إلى جداول SQL؟",
+        "a": "نعم. يستنتج تبويب «مخطط قاعدة البيانات» الجداول من البيانات، ويكتب تبويب «SQL والتصدير» أوامر CREATE TABLE لقاعدتك. فعّل «تضمين البيانات» لإضافة أوامر INSERT."
+      },
+      {
+        "q": "هل يمكن فتح ملف Excel في العارض؟",
+        "a": "نعم، تُفتح ملفات Excel مباشرة. ويمكنك أيضًا إرسال ورقة محوّلة من «Excel إلى JSON» عبر «فتح في العارض»."
+      },
+      {
+        "q": "هل يمكن رسم مخطط لقاعدة بيانات موجودة؟",
+        "a": "نعم. انتقل إلى «من SQL» والصق أوامر CREATE TABLE من PostgreSQL أو MySQL أو SQLite أو SQL Server. تأتي العلاقات من المفاتيح الأجنبية."
+      },
+      {
+        "q": "هل الأداة مجانية؟",
+        "a": "نعم. العارض مجاني ويعمل دون حساب."
+      }
+    ]
+  }
+}

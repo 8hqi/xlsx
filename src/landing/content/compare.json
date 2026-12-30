@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "compare two excel files",
+    "title": "Compare two Excel files and export the changes | XLSX",
+    "description": "Compare two Excel files for free: see the rows added, removed or changed between two versions and download only the changes. Files stay in your browser.",
+    "heading": "Compare two Excel files row by row, by key",
+    "intro": [
+      "To compare two Excel files, open the old version as Before and the new one as After: Compare two files lists the rows that were added, removed or changed, with the old and new value of each changed cell. It is free, needs no account, and the files stay in your browser.",
+      "Many tools compare cell by cell, so one inserted row makes everything below it look different. Here, rows are paired by the columns that identify them, such as an order number. Sorting the file or moving a column doesn't count as a change. You then download only the differences as an Excel file."
+    ],
+    "steps": [
+      {
+        "title": "Open both versions",
+        "text": "Open the old file as Before and the new one as After, and pick the sheet and header row of each. Swap them if needed."
+      },
+      {
+        "title": "Choose the key",
+        "text": "Choose the columns that identify a row, such as a customer or order number. You are told if a key is repeated or empty."
+      },
+      {
+        "title": "Read and export the differences",
+        "text": "See the added, removed and changed rows, then download the changes as Excel or convert the added and changed rows to JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Rows paired by key",
+        "text": "Rows with the same values in the key columns are the same record in both files. The key can be one column or several."
+      },
+      {
+        "title": "Order and spaces don't count",
+        "text": "The order of rows and columns and the spaces around a value are ignored. The number 1 and the text “1” are equal, “007” and 7 are not."
+      },
+      {
+        "title": "Columns and case to ignore",
+        "text": "Ignore upper and lower case, and pick columns whose differences don't count, such as a last-modified date."
+      },
+      {
+        "title": "Old and new values side by side",
+        "text": "Each changed cell shows its old and new value. Show only the key and the columns that changed to read long tables faster."
+      },
+      {
+        "title": "An Excel file of the changes",
+        "text": "The download has one sheet each for added, removed and changed rows, with a before and an after column for each changed column. Rows with a repeated or empty key go to a sheet to check."
+      },
+      {
+        "title": "Files stay in your browser",
+        "text": "Nothing is uploaded. You can open .xlsx, .xls, .xlsm, .xlsb, .ods or .csv files, and try the tool first with sample files."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Price list updates",
+        "text": "A buyer compares last month’s supplier price list with the new one and sends only the changed prices to the team."
+      },
+      {
+        "title": "Checking an export before an import",
+        "text": "A data manager compares two exports of a customer base, then converts the added and changed rows to JSON to send them to an API."
+      },
+      {
+        "title": "Stock and payroll checks",
+        "text": "An accountant compares two versions of a stock or payroll file, ignores the date column, and keeps an Excel record of what changed."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How do I compare two Excel files for differences?",
+        "a": "Open the old version as Before and the new one as After, then choose the columns that identify a row. The tool lists the rows that were added, removed or changed. Download the changes as an Excel file."
+      },
+      {
+        "q": "Does the order of the rows matter?",
+        "a": "No. Rows are paired by their key, not by their position. Sorting a file or moving a column doesn't count as a change."
+      },
+      {
+        "q": "What if my file has no unique ID column?",
+        "a": "Choose several columns that together identify a row, such as a name and a date. If a key is still repeated, those rows are paired by identical content, then in order, and marked for you to check."
+      },
+      {
+        "q": "Can I compare a CSV file with an Excel file?",
+        "a": "Yes. Each side can be an Excel, ODS or CSV file. Columns are paired by their name, and a column that is only in one file is listed and not compared."
+      },
+      {
+        "q": "Are my files uploaded?",
+        "a": "No. The files are read and compared in your browser. No account is needed."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "comparer deux fichiers excel",
+    "title": "Comparer deux fichiers Excel et exporter l’écart | XLSX",
+    "description": "Comparer deux fichiers Excel gratuitement : lignes ajoutées, supprimées ou modifiées entre deux versions, et export des seuls changements. Sans envoi.",
+    "heading": "Comparer deux fichiers Excel ligne par ligne, par clé",
+    "intro": [
+      "Pour comparer deux fichiers Excel, ouvrez l’ancienne version comme Avant et la nouvelle comme Après : l’outil liste les lignes ajoutées, supprimées ou modifiées, avec l’ancienne et la nouvelle valeur de chaque cellule changée. C’est gratuit, sans compte, et les fichiers restent dans votre navigateur.",
+      "Beaucoup d’outils comparent cellule par cellule : une seule ligne insérée fait paraître différent tout ce qui suit. Ici, les lignes sont associées par les colonnes qui les identifient, comme un numéro de commande. Trier le fichier ou déplacer une colonne ne compte pas comme un changement. Vous téléchargez ensuite seulement les différences, en Excel."
+    ],
+    "steps": [
+      {
+        "title": "Ouvrez les deux versions",
+        "text": "Ouvrez l’ancien fichier comme Avant et le nouveau comme Après, et choisissez la feuille et la ligne des en-têtes de chacun. Inversez-les si besoin."
+      },
+      {
+        "title": "Choisissez la clé",
+        "text": "Indiquez les colonnes qui identifient une ligne, comme un numéro client ou de commande. Vous êtes prévenu si une clé est en double ou vide."
+      },
+      {
+        "title": "Lisez et exportez les écarts",
+        "text": "Voyez les lignes ajoutées, supprimées et modifiées, puis téléchargez les changements en Excel ou convertissez les lignes ajoutées et modifiées en JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Lignes associées par clé",
+        "text": "Les lignes qui ont les mêmes valeurs dans les colonnes clés sont le même enregistrement dans les deux fichiers. La clé peut tenir sur une ou plusieurs colonnes."
+      },
+      {
+        "title": "L’ordre et les espaces ne comptent pas",
+        "text": "L’ordre des lignes et des colonnes et les espaces autour d’une valeur sont ignorés. Le nombre 1 et le texte « 1 » sont égaux, « 007 » et 7 ne le sont pas."
+      },
+      {
+        "title": "Colonnes et casse à ignorer",
+        "text": "Ignorez les majuscules et minuscules, et choisissez les colonnes dont les différences ne comptent pas, comme une date de mise à jour."
+      },
+      {
+        "title": "Ancienne et nouvelle valeur",
+        "text": "Chaque cellule modifiée affiche son ancienne et sa nouvelle valeur. Affichez seulement la clé et les colonnes modifiées pour lire vite un long tableau."
+      },
+      {
+        "title": "Un fichier Excel des changements",
+        "text": "Le fichier téléchargé a une feuille pour les lignes ajoutées, une pour les supprimées et une pour les modifiées, avec une colonne avant et une colonne après par colonne changée."
+      },
+      {
+        "title": "Les fichiers restent chez vous",
+        "text": "Rien n’est envoyé. Vous pouvez ouvrir des fichiers .xlsx, .xls, .xlsm, .xlsb, .ods ou .csv, et essayer d’abord avec des fichiers d’exemple."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Mise à jour d’un tarif",
+        "text": "Un acheteur compare le tarif fournisseur du mois dernier avec le nouveau et transmet seulement les prix modifiés à son équipe."
+      },
+      {
+        "title": "Contrôle avant un import",
+        "text": "Un responsable des données compare deux exports de la base clients, puis convertit les lignes ajoutées et modifiées en JSON pour les envoyer à une API."
+      },
+      {
+        "title": "Stock et paie",
+        "text": "Un comptable compare deux versions d’un fichier de stock ou de paie, ignore la colonne de date et garde en Excel la trace de ce qui a changé."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment comparer deux fichiers Excel pour trouver les différences ?",
+        "a": "Ouvrez l’ancienne version comme Avant et la nouvelle comme Après, puis choisissez les colonnes qui identifient une ligne. L’outil liste les lignes ajoutées, supprimées ou modifiées. Téléchargez ensuite les changements en Excel."
+      },
+      {
+        "q": "L’ordre des lignes compte-t-il ?",
+        "a": "Non. Les lignes sont associées par leur clé, pas par leur position. Trier un fichier ou déplacer une colonne ne compte pas comme un changement."
+      },
+      {
+        "q": "Et si mon fichier n’a pas de colonne d’identifiant unique ?",
+        "a": "Choisissez plusieurs colonnes qui, ensemble, identifient une ligne, comme un nom et une date. Si une clé reste en double, ces lignes sont associées par contenu identique, puis dans l’ordre, et signalées pour que vous les vérifiiez."
+      },
+      {
+        "q": "Peut-on comparer un fichier CSV avec un fichier Excel ?",
+        "a": "Oui. Chaque côté peut être un fichier Excel, ODS ou CSV. Les colonnes sont associées par leur nom, et une colonne présente dans un seul fichier est signalée sans être comparée."
+      },
+      {
+        "q": "Mes fichiers sont-ils envoyés sur un serveur ?",
+        "a": "Non. Les fichiers sont lus et comparés dans votre navigateur. Aucun compte n’est nécessaire."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "مقارنة ملفين excel",
+    "title": "مقارنة ملفين Excel وتصدير التغييرات مجانًا | XLSX",
+    "description": "مقارنة ملفين Excel مجانًا: اعرف الصفوف التي أضيفت أو حُذفت أو تغيّرت بين نسختين من ملف، ونزّل التغييرات فقط. تبقى الملفات في متصفحك ولا تُرفع.",
+    "heading": "مقارنة ملفين Excel صفًا بصف حسب المفتاح",
+    "intro": [
+      "لمقارنة ملفين Excel، افتح النسخة القديمة في خانة قبل والجديدة في خانة بعد، فتعرض الأداة الصفوف التي أضيفت أو حُذفت أو تغيّرت، مع القيمة القديمة والجديدة لكل خلية متغيرة. الأداة مجانية ولا تحتاج إلى حساب، وتبقى الملفات في متصفحك ولا تُرفع إلى أي خادم.",
+      "كثير من الأدوات تقارن خلية بخلية، فيكفي إدراج صف واحد ليبدو كل ما بعده مختلفًا. هنا تُربط الصفوف بالأعمدة التي تحددها، مثل رقم الطلب أو رقم العميل. ولا يُحسب ترتيب الملف أو نقل عمود من مكانه تغييرًا. ثم تنزّل الاختلافات وحدها في ملف Excel."
+    ],
+    "steps": [
+      {
+        "title": "افتح النسختين",
+        "text": "افتح الملف القديم في خانة قبل والجديد في خانة بعد، واختر الورقة وصف العناوين لكل منهما. ويمكنك تبديلهما عند الحاجة."
+      },
+      {
+        "title": "اختر المفتاح",
+        "text": "حدد الأعمدة التي تميّز كل صف، مثل رقم العميل أو رقم الطلب. وتنبهك الأداة إذا كان المفتاح مكررًا أو فارغًا."
+      },
+      {
+        "title": "اقرأ الاختلافات وصدّرها",
+        "text": "راجع الصفوف المضافة والمحذوفة والمتغيرة، ثم نزّل التغييرات بصيغة Excel أو حوّل الصفوف المضافة والمتغيرة إلى JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "ربط الصفوف بالمفتاح",
+        "text": "الصفوف التي لها القيم نفسها في أعمدة المفتاح هي السجل نفسه في الملفين. ويمكن أن يتكون المفتاح من عمود واحد أو أكثر."
+      },
+      {
+        "title": "الترتيب والمسافات لا تُحسب",
+        "text": "لا يُحسب ترتيب الصفوف والأعمدة ولا المسافات حول القيمة. الرقم 1 والنص «1» متساويان، أما «007» و7 فلا."
+      },
+      {
+        "title": "أعمدة وحالة أحرف متجاهَلة",
+        "text": "تجاهل الفرق بين الأحرف الكبيرة والصغيرة، واختر الأعمدة التي لا يُحسب الاختلاف فيها تغييرًا، مثل تاريخ آخر تعديل."
+      },
+      {
+        "title": "القيمة القديمة والجديدة",
+        "text": "تعرض كل خلية متغيرة قيمتها القديمة والجديدة. ويمكنك عرض المفتاح والأعمدة المتغيرة فقط لقراءة الجداول الطويلة بسرعة."
+      },
+      {
+        "title": "ملف Excel بالتغييرات",
+        "text": "يضم الملف المنزَّل ورقة للصفوف المضافة وأخرى للمحذوفة وثالثة للمتغيرة، مع عمود قبل وعمود بعد لكل عمود تغيّر."
+      },
+      {
+        "title": "الملفات تبقى في متصفحك",
+        "text": "لا يُرفع أي ملف. يمكنك فتح ملفات .xlsx و.xls و.xlsm و.xlsb و.ods و.csv، وتجربة الأداة أولًا بملفات نموذجية."
+      }
+    ],
+    "uses": [
+      {
+        "title": "تحديث قائمة الأسعار",
+        "text": "مسؤول مشتريات يقارن قائمة أسعار المورد للشهر الماضي بالقائمة الجديدة، ويرسل إلى فريقه الأسعار المتغيرة فقط."
+      },
+      {
+        "title": "التحقق قبل الاستيراد",
+        "text": "مسؤول بيانات يقارن تصديرين لقاعدة العملاء، ثم يحوّل الصفوف المضافة والمتغيرة إلى JSON ليرسلها إلى API."
+      },
+      {
+        "title": "مراجعة المخزون والرواتب",
+        "text": "محاسب يقارن نسختين من ملف المخزون أو الرواتب، ويتجاهل عمود التاريخ، ويحتفظ بملف Excel يوثّق ما تغيّر."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كيف أقارن بين ملفين Excel لمعرفة الاختلافات؟",
+        "a": "افتح النسخة القديمة في خانة قبل والجديدة في خانة بعد، ثم اختر الأعمدة التي تميّز كل صف. تعرض الأداة الصفوف المضافة والمحذوفة والمتغيرة، ويمكنك تنزيل التغييرات في ملف Excel."
+      },
+      {
+        "q": "هل يهم ترتيب الصفوف؟",
+        "a": "لا. تُربط الصفوف بمفتاحها لا بموضعها. ولا يُحسب ترتيب الملف أو نقل عمود تغييرًا."
+      },
+      {
+        "q": "ماذا لو لم يكن في ملفي عمود معرّف فريد؟",
+        "a": "اختر عدة أعمدة تميّز الصف معًا، مثل الاسم والتاريخ. وإذا بقي المفتاح مكررًا، تُربط هذه الصفوف حسب تطابق المحتوى ثم حسب الترتيب، وتُعلَّم لتراجعها."
+      },
+      {
+        "q": "هل يمكن مقارنة ملف CSV بملف Excel؟",
+        "a": "نعم. يمكن أن يكون كل طرف ملف Excel أو ODS أو CSV. تُربط الأعمدة حسب أسمائها، والعمود الموجود في ملف واحد فقط يُذكر ولا يُقارن."
+      },
+      {
+        "q": "هل تُرفع ملفاتي إلى خادم؟",
+        "a": "لا. تُقرأ الملفات وتُقارن داخل متصفحك، ولا حاجة إلى حساب."
+      }
+    ]
+  }
+}

@@ -1,22 +1,28 @@
-import { cookies, headers } from "next/headers";
-import { BOOTSTRAP_CSS, LANG_COOKIE, languageDir, resolveLanguage } from "@/i18n/settings";
+import { headers } from "next/headers";
+import { BOOTSTRAP_CSS, languageDir } from "@/i18n/settings";
+import { pageLanguage } from "@/landing/pageLanguage";
+import { siteOrigin } from "@/lib/origin";
 import Providers from "./providers";
 import "./globals.css";
 
-export const metadata = {
-	title: "Excel → JSON",
-	description: "Convert Excel files to JSON, reshape the JSON, test it against an API and visualize it.",
-	appleWebApp: { capable: true, title: "XLSX" },
-};
+// the pages without their own (sign in, account, admin) keep these; the home page and the tools set theirs
+export async function generateMetadata() {
+	return {
+		metadataBase: new URL(siteOrigin(await headers())),
+		title: "XLSX: Excel, JSON, API and MCP tools",
+		description: "Free tools to convert Excel to JSON, reshape JSON, test APIs, compare and combine spreadsheets, and connect them to MCP servers.",
+		applicationName: "XLSX",
+		appleWebApp: { capable: true, title: "XLSX" },
+		openGraph: { siteName: "XLSX", type: "website" },
+	};
+}
 
 // color of the bar of the phone around the page
 export const viewport = { themeColor: "#b7c4ff" };
 
 export default async function RootLayout({ children }) {
-	const lang = resolveLanguage(
-		(await cookies()).get(LANG_COOKIE)?.value,
-		(await headers()).get("accept-language") ?? ""
-	);
+	// /fr/... and /ar/... name it (src/middleware.js); elsewhere the visitor's choice or their browser's languages
+	const { lang } = await pageLanguage();
 	const dir = languageDir(lang);
 
 	return (

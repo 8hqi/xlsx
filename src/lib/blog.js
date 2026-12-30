@@ -22,14 +22,26 @@ export async function adminOnly() {
 	return isAdmin(user) ? { user } : { refused: NextResponse.json({ code: "forbidden" }, { status: 403 }) };
 }
 
-const SUMMARY = { slug: true, lang: true, title: true, excerpt: true, coverUrl: true, publishedAt: true };
+const SUMMARY = { slug: true, lang: true, title: true, excerpt: true, coverUrl: true, publishedAt: true, translationKey: true };
 
 /** The published articles, newest first, without their text. */
 export const publishedPosts = () => prisma.post.findMany({
 	where: { status: "published" },
 	orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
 	take: 500,
-	select: SUMMARY,
+	select: { ...SUMMARY, updatedAt: true },
+});
+
+/** The published versions of an article in other languages: [{ lang, slug }] (one per language). */
+export const translationsOf = cache(async (post) => {
+	if (!post?.translationKey) return [];
+	const rows = await prisma.post.findMany({
+		where: { translationKey: post.translationKey, status: "published", NOT: { slug: post.slug } },
+		orderBy: { publishedAt: "asc" },
+		select: { lang: true, slug: true },
+	});
+	const seen = new Set([post.lang]);
+	return rows.filter((row) => !seen.has(row.lang) && seen.add(row.lang));
 });
 
 /** One article. A draft is only given to an admin, to be read before it is published. Once per request. */

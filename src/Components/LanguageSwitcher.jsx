@@ -42,9 +42,17 @@ const LanguageSwitcher = () => {
     if (focusButton) buttonRef.current?.focus()
   }
 
+  // a page with a version per language (/fr/compare, an article and its translations) names them in its head
+  // (hreflang): it moves to the one of the chosen language. A full load, because the client router may hold the
+  // page in the old language, and the parts drawn on the server (landing texts) need the new one.
   const choose = (index) => {
-    i18n.changeLanguage(LANGUAGES[index].code)
+    const code = LANGUAGES[index].code
+    i18n.changeLanguage(code)
     close()
+    const version = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`)?.getAttribute('href')
+    if (!version) return
+    const target = new URL(version, window.location.href).pathname
+    window.location.replace(target + (target === window.location.pathname ? window.location.search + window.location.hash : ''))
   }
 
   useEffect(() => {

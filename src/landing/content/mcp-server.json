@@ -1,0 +1,248 @@
+{
+  "en": {
+    "keyword": "excel mcp server for claude",
+    "title": "Excel MCP server for Claude, nothing to install | XLSX",
+    "description": "An Excel MCP server for Claude and other assistants: read spreadsheets, make Excel and CSV files, compare lists. Free, with no account and no key.",
+    "heading": "An Excel MCP server for Claude and other assistants",
+    "intro": [
+      "XLSX is an Excel MCP server for Claude: add its address as a connector, and the assistant can read your spreadsheets, make files and compare lists during a conversation. MCP (Model Context Protocol) is the standard that lets an assistant use the tools of another service.",
+      "There is nothing to install on your computer: the server is already online, and you paste one address, with no account and no key. It works in Claude on the web and on your computer, in Claude Code, and in other assistants that support MCP over HTTP."
+    ],
+    "steps": [
+      {
+        "title": "Copy the address",
+        "text": "Copy the address of the server shown on this page."
+      },
+      {
+        "title": "Add it to your assistant",
+        "text": "In Claude, open the connectors page, choose Add, then Add custom connector, paste the address and keep No sign-in. In Claude Code, run the command shown on this page."
+      },
+      {
+        "title": "Ask your question",
+        "text": "In a conversation, open the + button, then Connectors, and turn on this one. The assistant chooses the right tool by itself."
+      }
+    ],
+    "features": [
+      {
+        "title": "Read a spreadsheet",
+        "text": "Finds the headers of an Excel or CSV file and returns its rows, with the type of each column."
+      },
+      {
+        "title": "Make a file",
+        "text": "Turns a list from the conversation into an Excel or CSV file."
+      },
+      {
+        "title": "Compare two lists",
+        "text": "Shows the rows added, removed and changed between two versions of a list, value by value."
+      },
+      {
+        "title": "Make up test data",
+        "text": "Creates realistic people, addresses, products or orders that do not exist, up to 1,000 rows."
+      },
+      {
+        "title": "Prepare a database",
+        "text": "Designs the tables for your data and writes the SQL script that creates and fills them. The script is not run."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Unpaid orders",
+        "text": "A shop owner gives Claude the order file and asks which customers have not paid."
+      },
+      {
+        "title": "A new price list",
+        "text": "A buyer asks what changed between last month’s price list and this one, and gets the added, removed and changed rows."
+      },
+      {
+        "title": "Data for a demo",
+        "text": "A developer asks for 50 fake customers with a name, a city and a sign-up date, then for the PostgreSQL script to store them."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does it need Excel or anything installed?",
+        "a": "No. The server is online, so you only add its address to your assistant. Excel files in .xlsx or .xlsm and CSV files are read by the server."
+      },
+      {
+        "q": "Can I use it with the free plan of Claude?",
+        "a": "Yes. The free plan of Claude allows one custom connector. On a Team or Enterprise plan, an owner adds it in the organization settings first."
+      },
+      {
+        "q": "Are my files kept?",
+        "a": "No. They are read in memory, the answer is sent, and nothing is saved on the site. The assistant reads the content of the file and sends it here, so its own rules on your data apply too."
+      },
+      {
+        "q": "How large can a file be?",
+        "a": "Excel and CSV files up to 3 MB, and up to 5,000 rows and 50,000 values at a time. For a larger file, use the tools of the site directly. The number of requests per minute is also limited."
+      },
+      {
+        "q": "Does it work with assistants other than Claude?",
+        "a": "Yes, with assistants that support MCP. Look for MCP servers in their settings and add the address with the type HTTP or Streamable HTTP. Many of them use a configuration file, shown on this page."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "serveur MCP Excel pour Claude",
+    "title": "Serveur MCP Excel pour Claude, sans installation | XLSX",
+    "description": "Un serveur MCP Excel pour Claude et d’autres assistants : lire des tableaux, créer des fichiers Excel ou CSV, comparer des listes. Gratuit, sans compte.",
+    "heading": "Un serveur MCP Excel pour Claude et les autres assistants",
+    "intro": [
+      "XLSX est un serveur MCP Excel pour Claude : ajoutez son adresse comme connecteur, et l’assistant pourra lire vos tableaux, créer des fichiers et comparer des listes pendant une conversation. MCP (Model Context Protocol) est le standard qui permet à un assistant d’utiliser les outils d’un autre service.",
+      "Rien à installer sur votre ordinateur : le serveur est déjà en ligne, et vous collez une adresse, sans compte et sans clé. Il fonctionne dans Claude sur le web et sur ordinateur, dans Claude Code, et dans les autres assistants compatibles MCP en HTTP."
+    ],
+    "steps": [
+      {
+        "title": "Copier l’adresse",
+        "text": "Copiez l’adresse du serveur affichée sur cette page."
+      },
+      {
+        "title": "L’ajouter à votre assistant",
+        "text": "Dans Claude, ouvrez la page des connecteurs, choisissez Ajouter, puis Ajouter un connecteur personnalisé, collez l’adresse et gardez l’option sans connexion. Dans Claude Code, lancez la commande affichée sur cette page."
+      },
+      {
+        "title": "Poser votre question",
+        "text": "Dans une conversation, ouvrez le bouton +, puis Connecteurs, et activez celui-ci. L’assistant choisit lui-même le bon outil."
+      }
+    ],
+    "features": [
+      {
+        "title": "Lire un tableau",
+        "text": "Trouve les en-têtes d’un fichier Excel ou CSV et renvoie ses lignes, avec le type de chaque colonne."
+      },
+      {
+        "title": "Créer un fichier",
+        "text": "Transforme une liste de la conversation en fichier Excel ou CSV."
+      },
+      {
+        "title": "Comparer deux listes",
+        "text": "Montre les lignes ajoutées, supprimées et modifiées entre deux versions d’une liste, valeur par valeur."
+      },
+      {
+        "title": "Inventer des données de test",
+        "text": "Crée des personnes, des adresses, des produits ou des commandes réalistes qui n’existent pas, jusqu’à 1 000 lignes."
+      },
+      {
+        "title": "Préparer une base de données",
+        "text": "Conçoit les tables pour vos données et écrit le script SQL qui les crée et les remplit. Le script n’est pas exécuté."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Les commandes impayées",
+        "text": "Une commerçante donne son fichier de commandes à Claude et demande quels clients n’ont pas payé."
+      },
+      {
+        "title": "Une nouvelle liste de prix",
+        "text": "Un acheteur demande ce qui a changé entre la liste de prix du mois dernier et celle-ci, et obtient les lignes ajoutées, supprimées et modifiées."
+      },
+      {
+        "title": "Des données pour une démo",
+        "text": "Un développeur demande 50 clients fictifs avec un nom, une ville et une date d’inscription, puis le script PostgreSQL pour les enregistrer."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Faut-il Excel ou une installation ?",
+        "a": "Non. Le serveur est en ligne : vous ajoutez seulement son adresse à votre assistant. Les fichiers Excel .xlsx ou .xlsm et les fichiers CSV sont lus par le serveur."
+      },
+      {
+        "q": "Est-ce possible avec l’offre gratuite de Claude ?",
+        "a": "Oui. L’offre gratuite de Claude permet un seul connecteur personnalisé. Avec une offre Team ou Enterprise, un propriétaire l’ajoute d’abord dans les paramètres de l’organisation."
+      },
+      {
+        "q": "Mes fichiers sont-ils conservés ?",
+        "a": "Non. Ils sont lus en mémoire, la réponse est envoyée, et rien n’est enregistré sur le site. L’assistant lit le contenu du fichier et l’envoie ici : ses propres règles sur vos données s’appliquent donc aussi."
+      },
+      {
+        "q": "Quelle taille de fichier est acceptée ?",
+        "a": "Des fichiers Excel et CSV jusqu’à 3 Mo, et jusqu’à 5 000 lignes et 50 000 valeurs à la fois. Pour un fichier plus grand, utilisez directement les outils du site. Le nombre de requêtes par minute est aussi limité."
+      },
+      {
+        "q": "Fonctionne-t-il avec d’autres assistants que Claude ?",
+        "a": "Oui, avec les assistants compatibles MCP. Cherchez les serveurs MCP dans leurs paramètres et ajoutez l’adresse avec le type HTTP ou Streamable HTTP. Beaucoup utilisent un fichier de configuration, affiché sur cette page."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "خادم MCP لـ Excel في Claude",
+    "title": "خادم MCP لـ Excel في Claude دون تثبيت | XLSX",
+    "description": "خادم MCP لـ Excel في Claude والمساعدات الأخرى: قراءة الجداول، وإنشاء ملفات Excel وCSV، ومقارنة القوائم. مجاني، بلا حساب وبلا مفتاح ودون أي تثبيت.",
+    "heading": "خادم MCP لـ Excel في Claude والمساعدات الأخرى",
+    "intro": [
+      "XLSX خادم MCP لـ Excel في Claude: أضف عنوانه كموصل، فيصبح المساعد قادرًا على قراءة جداولك وإنشاء الملفات ومقارنة القوائم أثناء المحادثة. ‏MCP أو Model Context Protocol هو المعيار الذي يتيح للمساعد الذكي استعمال أدوات خدمة أخرى وقراءة بياناتها عند الطلب.",
+      "لا شيء تثبّته على حاسوبك: الخادم متاح على الإنترنت، وتلصق عنوانًا واحدًا، بلا حساب وبلا مفتاح. ويعمل في Claude على الويب وعلى الحاسوب، وفي Claude Code، وفي المساعدات الأخرى التي تدعم MCP عبر HTTP."
+    ],
+    "steps": [
+      {
+        "title": "انسخ العنوان",
+        "text": "انسخ عنوان الخادم الظاهر في هذه الصفحة."
+      },
+      {
+        "title": "أضفه إلى مساعدك",
+        "text": "في Claude، افتح صفحة الموصلات واختر Add ثم Add custom connector، وألصق العنوان وأبقِ الخيار No sign-in. وفي Claude Code، شغّل الأمر الظاهر في هذه الصفحة."
+      },
+      {
+        "title": "اطرح سؤالك",
+        "text": "في المحادثة، افتح الزر + ثم Connectors وفعّل هذا الموصل. يختار المساعد الأداة المناسبة بنفسه."
+      }
+    ],
+    "features": [
+      {
+        "title": "قراءة جدول",
+        "text": "يجد عناوين الأعمدة في ملف Excel أو CSV ويعيد صفوفه مع نوع كل عمود."
+      },
+      {
+        "title": "إنشاء ملف",
+        "text": "يحوّل قائمة من المحادثة إلى ملف Excel أو CSV."
+      },
+      {
+        "title": "مقارنة قائمتين",
+        "text": "يعرض الصفوف المضافة والمحذوفة والمعدّلة بين نسختين من قائمة، قيمة بقيمة."
+      },
+      {
+        "title": "توليد بيانات للتجربة",
+        "text": "ينشئ أشخاصًا وعناوين ومنتجات وطلبات تبدو حقيقية لكنها غير موجودة، حتى 1000 صف."
+      },
+      {
+        "title": "تجهيز قاعدة بيانات",
+        "text": "يصمّم الجداول المناسبة لبياناتك ويكتب سكربت SQL الذي ينشئها ويملؤها. لا يُشغَّل السكربت."
+      }
+    ],
+    "uses": [
+      {
+        "title": "الطلبات غير المدفوعة",
+        "text": "يعطي صاحب متجر ملف الطلبات إلى Claude ويسأله عن العملاء الذين لم يدفعوا."
+      },
+      {
+        "title": "قائمة أسعار جديدة",
+        "text": "يسأل مسؤول مشتريات عمّا تغيّر بين قائمة أسعار الشهر الماضي وهذه القائمة، فيحصل على الصفوف المضافة والمحذوفة والمعدّلة."
+      },
+      {
+        "title": "بيانات لعرض تجريبي",
+        "text": "يطلب مطوّر 50 عميلًا وهميًا مع الاسم والمدينة وتاريخ التسجيل، ثم سكربت PostgreSQL لحفظهم."
+      }
+    ],
+    "questions": [
+      {
+        "q": "هل أحتاج إلى Excel أو إلى تثبيت أي شيء؟",
+        "a": "لا. الخادم متاح على الإنترنت، فتكفي إضافة عنوانه إلى مساعدك. ويقرأ الخادم ملفات Excel بصيغة ‎.xlsx أو ‎.xlsm وملفات CSV."
+      },
+      {
+        "q": "هل يعمل مع خطة Claude المجانية؟",
+        "a": "نعم. تسمح خطة Claude المجانية بموصل مخصص واحد. وفي خطة Team أو Enterprise، يضيفه أولًا أحد المالكين في إعدادات المؤسسة."
+      },
+      {
+        "q": "هل تُحفظ ملفاتي؟",
+        "a": "لا. تُقرأ الملفات في الذاكرة ثم يُرسل الجواب، ولا يُحفظ شيء في الموقع. ويقرأ المساعد محتوى الملف ويرسله إلى هنا، لذلك تنطبق أيضًا قواعده الخاصة على بياناتك."
+      },
+      {
+        "q": "ما أقصى حجم للملف؟",
+        "a": "ملفات Excel وCSV حتى 3 ميغابايت، وحتى 5000 صف و50000 قيمة في المرة الواحدة. للملف الأكبر استعمل أدوات الموقع مباشرة. وعدد الطلبات في الدقيقة محدود أيضًا."
+      },
+      {
+        "q": "هل يعمل مع مساعدات أخرى غير Claude؟",
+        "a": "نعم، مع المساعدات التي تدعم MCP. ابحث عن خوادم MCP في إعداداتها وأضف العنوان بالنوع HTTP أو Streamable HTTP. وتستعمل تطبيقات كثيرة ملف إعدادات تجده في هذه الصفحة."
+      }
+    ]
+  }
+}

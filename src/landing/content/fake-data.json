@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "fake data generator",
+    "title": "Fake data generator for Excel, CSV and JSON | XLSX",
+    "description": "Free fake data generator. Describe your fields and download up to 50,000 made-up records in Excel, CSV or JSON, with Moroccan, French or US names.",
+    "heading": "A fake data generator built around your structure",
+    "intro": [
+      "This fake data generator makes as many made-up records as you need, up to 50,000, and downloads them in Excel, CSV or JSON. Describe the fields, or start from Customers, Products, Orders or Employees. Everything is made in your browser, for free and without an account.",
+      "Many generators cap the free tier at a few hundred or a thousand rows, and offer few local names. Here names and places can come from Morocco, in French or Arabic, from France or from the United States. You can also start from one of your own files: its columns or keys become the fields."
+    ],
+    "steps": [
+      {
+        "title": "Choose a starting point",
+        "text": "Start from an empty structure, a ready-made one such as Customers, or an Excel, CSV or JSON file whose columns become the fields."
+      },
+      {
+        "title": "Set the fields",
+        "text": "Give each field a key name and a type, such as Full name, Email, City, Date or Number in sequence, and adjust its options."
+      },
+      {
+        "title": "Download the data",
+        "text": "Set the number of records and the region for names and places, check the preview, then download Excel, CSV or JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Over 30 field types",
+        "text": "People, places, business, numbers and dates, identifiers, text and choices: from first name and phone to UUID, color and paragraph."
+      },
+      {
+        "title": "Options per field",
+        "text": "Set a min and max, a date range, a prefix, the first number of a sequence, a list of values to pick from, or a share of empty values."
+      },
+      {
+        "title": "Codes from a pattern",
+        "text": "Write a pattern such as REF-####, where # is a digit and ? is a letter, to get references in the format you use."
+      },
+      {
+        "title": "Nested keys and lists",
+        "text": "Write address.city to put a key inside an object, or items[].price to make a list, and choose how many elements each list gets."
+      },
+      {
+        "title": "Local names and places",
+        "text": "Names and places from Morocco in French or in Arabic, from France or from the United States."
+      },
+      {
+        "title": "Reuse a structure",
+        "text": "With an account, save the structure to make the same kind of data again later, or share it with a link."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Testing an import",
+        "text": "A developer downloads 50,000 orders with their items as JSON to test how an import endpoint handles a large file."
+      },
+      {
+        "title": "A demo without real customers",
+        "text": "A sales team fills a CRM demo with made-up Moroccan customers, so no real person's data is shown."
+      },
+      {
+        "title": "Training on Excel",
+        "text": "A trainer makes an employees sheet with job, department, hire date and salary for a lesson on pivot tables."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How many records can I generate?",
+        "a": "From 1 to 50,000 records at a time. If the result has more rows than an Excel sheet can hold, download CSV or JSON instead."
+      },
+      {
+        "q": "Can I make fake data with the same columns as my file?",
+        "a": "Yes. Choose One of my files and open an Excel, CSV or JSON file. Its columns or keys become the fields, and you check the type of each one."
+      },
+      {
+        "q": "How are lists written in Excel and CSV?",
+        "a": "In Excel and CSV, a record takes one row per element of its lists. In JSON, the lists stay inside each record."
+      },
+      {
+        "q": "Are the people real?",
+        "a": "No, the people are made up. A generated phone number may still belong to someone, so do not call or send messages to these numbers."
+      },
+      {
+        "q": "Is the fake data generator free?",
+        "a": "Yes. It is free and opens without an account. An account only lets you save and share your structures."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "générateur de données fictives",
+    "title": "Générateur de données fictives Excel, CSV et JSON | XLSX",
+    "description": "Générateur de données fictives gratuit : décrivez vos champs et téléchargez jusqu’à 50 000 enregistrements en Excel, CSV ou JSON, avec noms marocains.",
+    "heading": "Un générateur de données fictives qui suit votre structure",
+    "intro": [
+      "Ce générateur de données fictives crée autant d’enregistrements inventés que nécessaire, jusqu’à 50 000, et les télécharge en Excel, CSV ou JSON. Décrivez les champs, ou partez de Clients, Produits, Commandes ou Employés. Tout est créé dans votre navigateur, gratuitement et sans compte.",
+      "Beaucoup de générateurs limitent la version gratuite à quelques centaines ou un millier de lignes, avec peu de noms locaux. Ici, noms et lieux peuvent venir du Maroc, en français ou en arabe, de France ou des États-Unis. Vous pouvez aussi partir d’un de vos fichiers : ses colonnes ou ses clés deviennent les champs."
+    ],
+    "steps": [
+      {
+        "title": "Choisissez un point de départ",
+        "text": "Partez d’une structure vide, d’une structure prête comme Clients, ou d’un fichier Excel, CSV ou JSON dont les colonnes deviennent les champs."
+      },
+      {
+        "title": "Réglez les champs",
+        "text": "Donnez à chaque champ un nom de clé et un type, comme Nom complet, E-mail, Ville, Date ou Numéro qui se suit, puis ajustez ses options."
+      },
+      {
+        "title": "Téléchargez les données",
+        "text": "Fixez le nombre d’enregistrements et l’origine des noms et lieux, vérifiez l’aperçu, puis téléchargez en Excel, CSV ou JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "Plus de 30 types de champs",
+        "text": "Personnes, lieux, entreprise, nombres et dates, identifiants, textes et choix : du prénom au téléphone, jusqu’à l’UUID, la couleur et le paragraphe."
+      },
+      {
+        "title": "Des options par champ",
+        "text": "Fixez un minimum et un maximum, une plage de dates, un préfixe, le premier numéro d’une séquence, une liste de valeurs ou une part de valeurs vides."
+      },
+      {
+        "title": "Codes selon un modèle",
+        "text": "Écrivez un modèle comme REF-####, où # est un chiffre et ? une lettre, pour obtenir des références au format que vous utilisez."
+      },
+      {
+        "title": "Clés imbriquées et listes",
+        "text": "Écrivez adresse.ville pour placer une clé dans un objet, ou items[].prix pour créer une liste, et choisissez le nombre d’éléments par liste."
+      },
+      {
+        "title": "Noms et lieux locaux",
+        "text": "Des noms et des lieux du Maroc, en français ou en arabe, de France ou des États-Unis."
+      },
+      {
+        "title": "Réutiliser une structure",
+        "text": "Avec un compte, enregistrez la structure pour recréer le même type de données plus tard, ou partagez-la par un lien."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Tester un import",
+        "text": "Un développeur télécharge 50 000 commandes avec leurs articles en JSON pour voir comment un endpoint d’import gère un gros fichier."
+      },
+      {
+        "title": "Une démo sans vrais clients",
+        "text": "Une équipe commerciale remplit la démo d’un CRM avec des clients marocains inventés, sans montrer les données d’une vraie personne."
+      },
+      {
+        "title": "Une formation Excel",
+        "text": "Un formateur crée une feuille d’employés avec poste, service, date d’embauche et salaire pour un cours sur les tableaux croisés dynamiques."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Combien d’enregistrements peut-on générer ?",
+        "a": "De 1 à 50 000 enregistrements à la fois. Si le résultat dépasse le nombre de lignes d’une feuille Excel, téléchargez-le en CSV ou en JSON."
+      },
+      {
+        "q": "Peut-on générer des données avec les colonnes de mon fichier ?",
+        "a": "Oui. Choisissez Un de mes fichiers et ouvrez un fichier Excel, CSV ou JSON. Ses colonnes ou ses clés deviennent les champs, et vous vérifiez le type de chacun."
+      },
+      {
+        "q": "Comment les listes sont-elles écrites en Excel et CSV ?",
+        "a": "En Excel et en CSV, un enregistrement prend une ligne par élément de ses listes. En JSON, les listes restent dans chaque enregistrement."
+      },
+      {
+        "q": "Les personnes sont-elles réelles ?",
+        "a": "Non, les personnes sont inventées. Un numéro de téléphone généré peut quand même appartenir à quelqu’un : n’appelez pas et n’envoyez pas de messages."
+      },
+      {
+        "q": "Le générateur est-il gratuit ?",
+        "a": "Oui. Il est gratuit et s’ouvre sans compte. Un compte sert seulement à enregistrer et partager vos structures."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "مولد بيانات وهمية",
+    "title": "مولد بيانات وهمية بصيغة Excel وCSV وJSON | XLSX",
+    "description": "مولد بيانات وهمية مجاني: صف الحقول ونزّل حتى 50,000 سجل مختلق بصيغة Excel أو CSV أو JSON، بأسماء وأماكن من المغرب أو فرنسا أو الولايات المتحدة.",
+    "heading": "مولد بيانات وهمية يتبع البنية التي تحددها",
+    "intro": [
+      "هذا مولد بيانات وهمية ينشئ ما تحتاجه من السجلات المختلقة، حتى 50,000 سجل في كل مرة، وينزّلها بصيغة Excel أو CSV أو JSON. صف الحقول واحدًا واحدًا، أو ابدأ من بنية جاهزة: الزبائن أو المنتجات أو الطلبات أو الموظفون. كل شيء يُنشأ في متصفحك، مجانًا ودون حساب.",
+      "تحصر أدوات كثيرة النسخة المجانية في بضع مئات أو ألف صف، ولا تقدم إلا القليل من الأسماء المحلية. هنا يمكن أن تأتي الأسماء والأماكن من المغرب بالعربية أو بالفرنسية، أو من فرنسا أو الولايات المتحدة. ويمكنك أيضًا البدء من أحد ملفاتك، فتصبح أعمدته أو مفاتيحه هي الحقول."
+    ],
+    "steps": [
+      {
+        "title": "اختر نقطة البداية",
+        "text": "ابدأ من بنية فارغة، أو من بنية جاهزة مثل الزبائن، أو من ملف Excel أو CSV أو JSON تصبح أعمدته حقولًا."
+      },
+      {
+        "title": "اضبط الحقول",
+        "text": "أعطِ كل حقل اسم مفتاح ونوعًا، مثل الاسم الكامل أو البريد الإلكتروني أو المدينة أو التاريخ أو رقم تسلسلي، ثم عدّل خياراته."
+      },
+      {
+        "title": "نزّل البيانات",
+        "text": "حدّد عدد السجلات ومصدر الأسماء والأماكن، وراجع المعاينة، ثم نزّل الملف بصيغة Excel أو CSV أو JSON."
+      }
+    ],
+    "features": [
+      {
+        "title": "أكثر من 30 نوعًا من الحقول",
+        "text": "أشخاص وأماكن وأعمال وأرقام وتواريخ ومعرّفات ونصوص واختيارات: من الاسم الأول والهاتف إلى UUID واللون والفقرة."
+      },
+      {
+        "title": "خيارات لكل حقل",
+        "text": "حدّد حدًا أدنى وأقصى، أو مدة بين تاريخين، أو بادئة، أو أول رقم في التسلسل، أو قائمة قيم، أو نسبة من القيم الفارغة."
+      },
+      {
+        "title": "رموز حسب نمط",
+        "text": "اكتب نمطًا مثل REF-####، حيث # رقم و? حرف، لتحصل على مراجع بالصيغة التي تستعملها."
+      },
+      {
+        "title": "مفاتيح متداخلة وقوائم",
+        "text": "اكتب address.city لوضع مفتاح داخل كائن، أو items[].price لإنشاء قائمة، واختر عدد العناصر في كل قائمة."
+      },
+      {
+        "title": "أسماء وأماكن محلية",
+        "text": "أسماء وأماكن من المغرب بالعربية أو بالفرنسية، أو من فرنسا أو الولايات المتحدة."
+      },
+      {
+        "title": "إعادة استعمال البنية",
+        "text": "بحساب، احفظ البنية لإنشاء النوع نفسه من البيانات لاحقًا، أو شاركها عبر رابط."
+      }
+    ],
+    "uses": [
+      {
+        "title": "اختبار عملية استيراد",
+        "text": "ينزّل مطوّر 50,000 طلب مع منتجاتها بصيغة JSON ليختبر كيف يتعامل endpoint الاستيراد مع ملف كبير."
+      },
+      {
+        "title": "عرض تجريبي دون زبائن حقيقيين",
+        "text": "يملأ فريق المبيعات نسخة تجريبية من CRM بزبائن مغاربة مختلقين، فلا تظهر بيانات أي شخص حقيقي."
+      },
+      {
+        "title": "تدريب على Excel",
+        "text": "ينشئ مدرّب جدولًا للموظفين فيه الوظيفة والقسم وتاريخ التوظيف والراتب، لدرس عن الجداول المحورية."
+      }
+    ],
+    "questions": [
+      {
+        "q": "كم سجلًا يمكنني إنشاؤه؟",
+        "a": "من 1 إلى 50,000 سجل في كل مرة. وإذا تجاوزت النتيجة عدد الصفوف الذي تتسع له ورقة Excel، نزّلها بصيغة CSV أو JSON."
+      },
+      {
+        "q": "هل يمكن إنشاء بيانات بأعمدة ملفي نفسها؟",
+        "a": "نعم. اختر «أحد ملفاتي» وافتح ملف Excel أو CSV أو JSON. تصبح أعمدته أو مفاتيحه حقولًا، وتراجع نوع كل حقل."
+      },
+      {
+        "q": "كيف تُكتب القوائم في Excel وCSV؟",
+        "a": "في Excel وCSV يأخذ السجل صفًا لكل عنصر من عناصر قوائمه. أما في JSON فتبقى القوائم داخل كل سجل."
+      },
+      {
+        "q": "هل الأشخاص حقيقيون؟",
+        "a": "لا، الأشخاص مختلقون. لكن رقم الهاتف المُنشأ قد يكون لشخص حقيقي، فلا تتصل بهذه الأرقام ولا ترسل إليها رسائل."
+      },
+      {
+        "q": "هل مولد البيانات الوهمية مجاني؟",
+        "a": "نعم. الأداة مجانية وتعمل دون حساب. يفيد الحساب فقط في حفظ بنياتك ومشاركتها."
+      }
+    ]
+  }
+}

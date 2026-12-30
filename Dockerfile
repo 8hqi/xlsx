@@ -26,6 +26,8 @@ COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/node_modules/prisma/package.json /tmp/prisma-package.json
 RUN npm install -g prisma@$(node -p "require('/tmp/prisma-package.json').version") && npm cache clean --force
 COPY --from=build /app/prisma ./prisma
+# prisma/seed.js needs bcryptjs, which the standalone build bundles instead of copying
+COPY --from=build /app/node_modules/bcryptjs ./node_modules/bcryptjs
 EXPOSE 3000
 ENV PORT=3000 HOSTNAME=0.0.0.0
 CMD ["sh", "-c", "prisma migrate deploy && node server.js"]

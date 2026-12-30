@@ -1,0 +1,236 @@
+{
+  "en": {
+    "keyword": "export mcp data to excel",
+    "title": "Export MCP data to Excel, CSV or SQLite | XLSX",
+    "description": "Export MCP data to Excel: connect to an MCP server, run one of its tools and write the rows to Excel, CSV, JSON or SQLite. Free, in your browser.",
+    "heading": "Export MCP data to Excel, CSV, JSON or a database",
+    "intro": [
+      "To export MCP data to Excel, enter the address of an MCP server, run one of its tools, and write the rows it returns to a file. MCP (Model Context Protocol) is a standard way for a service to offer tools that a program or an assistant can call, such as listing issues, contacts or invoices.",
+      "Most MCP servers are made for an assistant to read in a chat, not for keeping a table. This page fills that gap. It reads every page of the reply, lets you name, order and type the columns, and writes them to an Excel, CSV or JSON file, a SQLite database, or a SQL script. You see what will change before anything is written."
+    ],
+    "steps": [
+      {
+        "title": "Connect to the server",
+        "text": "Enter the address of the server, usually an https address ending in /mcp, or choose a known service. Sign in if it asks you to, or enter its key."
+      },
+      {
+        "title": "Run a tool",
+        "text": "Choose a tool, fill in its values and run it. Read all the pages if the list comes in several parts."
+      },
+      {
+        "title": "Choose the destination and write",
+        "text": "Pick a file, a SQLite database or a SQL script, check the columns, then write the data."
+      }
+    ],
+    "features": [
+      {
+        "title": "Files and databases",
+        "text": "Write to Excel (.xlsx), CSV, JSON or JSON Lines, to a SQLite database, or to a SQL script for PostgreSQL, MySQL, SQL Server, Oracle and others. With an account, you can also write to a PostgreSQL database that is reachable online."
+      },
+      {
+        "title": "The columns you want",
+        "text": "Name, order and type the columns yourself, or copy the columns of an existing Excel, CSV, JSON, SQL or SQLite file and choose where each value comes from."
+      },
+      {
+        "title": "Add, update or replace",
+        "text": "Add all the rows, add only the new ones by key, or replace the rows of the file. A preview shows the new, changed and removed rows first, and you can put the previous file back."
+      },
+      {
+        "title": "Columns from another source",
+        "text": "Complete your rows with the data of another tool, another MCP server or a file, matched on a value they have in common, such as a customer number or an email."
+      },
+      {
+        "title": "Recipes and automatic updates",
+        "text": "With an account, save your choices as a recipe and update the data in one click. A recipe that uses a read-only tool can also be scheduled: XLSX reads the data on the days you choose and sends you the file by e-mail."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Issues for a weekly review",
+        "text": "A team lead reads the issues of Linear or Jira through their MCP servers and keeps them in an Excel file, adding only the new ones each week."
+      },
+      {
+        "title": "Payments next to customers",
+        "text": "An accountant lists Stripe invoices, adds the columns of a customer file matched by email, and writes the result to a SQLite database."
+      },
+      {
+        "title": "Contacts in a SQL table",
+        "text": "A developer reads HubSpot contacts and creates a SQL script to load them into a PostgreSQL or MySQL table."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which MCP servers can I connect to?",
+        "a": "Online servers with an https address. A list of known services, such as Notion, Linear, HubSpot, Stripe or GitHub, gives you their own addresses. Older addresses ending in /sse are not supported."
+      },
+      {
+        "q": "Does XLSX see my password?",
+        "a": "No. You sign in on the site of the service, in a new window, and XLSX forgets the access when you leave the page. If the service gives you a key, you can enter it instead."
+      },
+      {
+        "q": "Can it update an Excel file I already have?",
+        "a": "Yes. In Chrome and Edge on a computer, XLSX writes in the file itself. Other browsers download an updated copy. If the file is open in Excel, close it first."
+      },
+      {
+        "q": "Do I need an account?",
+        "a": "No, not to extract and write data. An account is needed to save recipes, schedule automatic updates, and write to an online PostgreSQL database."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "exporter des données MCP vers Excel",
+    "title": "Exporter des données MCP vers Excel ou SQLite | XLSX",
+    "description": "Exporter des données MCP vers Excel : lancez l’outil d’un serveur MCP et écrivez ses lignes dans un fichier Excel, CSV, JSON ou SQLite. Gratuit.",
+    "heading": "Exporter des données MCP vers Excel, CSV, JSON ou une base",
+    "intro": [
+      "Pour exporter des données MCP vers Excel, saisissez l’adresse d’un serveur MCP, lancez un de ses outils, puis écrivez les lignes reçues dans un fichier. MCP (Model Context Protocol) est une façon standard pour un service de proposer des outils qu’un programme ou un assistant peut appeler : lister des tickets, des contacts, des factures.",
+      "La plupart des serveurs MCP sont pensés pour un assistant qui lit la réponse dans une conversation, pas pour tenir un tableau. Ici, toutes les pages de la réponse sont lues, vous choisissez le nom, l’ordre et le type des colonnes, et les données vont dans un fichier Excel, CSV ou JSON, une base SQLite ou un script SQL. Vous voyez ce qui va changer avant toute écriture."
+    ],
+    "steps": [
+      {
+        "title": "Se connecter au serveur",
+        "text": "Saisissez l’adresse du serveur, en général une adresse https qui finit par /mcp, ou choisissez un service connu. Connectez-vous s’il le demande, ou saisissez sa clé."
+      },
+      {
+        "title": "Lancer un outil",
+        "text": "Choisissez un outil, remplissez ses valeurs et lancez-le. Si la liste arrive en plusieurs parties, lisez toutes les pages."
+      },
+      {
+        "title": "Choisir la destination et écrire",
+        "text": "Choisissez un fichier, une base SQLite ou un script SQL, vérifiez les colonnes, puis écrivez les données."
+      }
+    ],
+    "features": [
+      {
+        "title": "Fichiers et bases de données",
+        "text": "Écrivez en Excel (.xlsx), CSV, JSON ou JSON Lines, dans une base SQLite, ou dans un script SQL pour PostgreSQL, MySQL, SQL Server, Oracle et d’autres. Avec un compte, vous pouvez aussi écrire dans une base PostgreSQL accessible en ligne."
+      },
+      {
+        "title": "Les colonnes voulues",
+        "text": "Nommez, ordonnez et typez les colonnes vous-même, ou reprenez celles d’un fichier Excel, CSV, JSON, SQL ou SQLite existant et indiquez d’où vient chaque valeur."
+      },
+      {
+        "title": "Ajouter, mettre à jour ou remplacer",
+        "text": "Ajoutez toutes les lignes, seulement les nouvelles par clé, ou remplacez les lignes du fichier. Un aperçu montre d’abord les lignes nouvelles, modifiées et supprimées, et vous pouvez remettre le fichier d’avant."
+      },
+      {
+        "title": "Les colonnes d’une autre source",
+        "text": "Complétez vos lignes avec les données d’un autre outil, d’un autre serveur MCP ou d’un fichier, rapprochées par une valeur commune, comme un numéro client ou un e-mail."
+      },
+      {
+        "title": "Recettes et mises à jour automatiques",
+        "text": "Avec un compte, enregistrez vos choix comme une recette et mettez les données à jour en un clic. Une recette qui n’utilise qu’un outil en lecture seule peut être programmée : XLSX relit les données les jours choisis et vous envoie le fichier par e-mail."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Les tickets de la semaine",
+        "text": "Un chef d’équipe lit les tickets de Linear ou de Jira par leurs serveurs MCP et les garde dans un fichier Excel, en n’ajoutant que les nouveaux chaque semaine."
+      },
+      {
+        "title": "Les paiements à côté des clients",
+        "text": "Une comptable liste les factures de Stripe, ajoute les colonnes d’un fichier clients rapprochées par e-mail, et écrit le tout dans une base SQLite."
+      },
+      {
+        "title": "Des contacts dans une table SQL",
+        "text": "Un développeur lit les contacts de HubSpot et crée un script SQL pour les charger dans une table PostgreSQL ou MySQL."
+      }
+    ],
+    "questions": [
+      {
+        "q": "À quels serveurs MCP puis-je me connecter ?",
+        "a": "Aux serveurs en ligne, avec une adresse https. Une liste de services connus, comme Notion, Linear, HubSpot, Stripe ou GitHub, donne leurs propres adresses. Les anciennes adresses qui finissent par /sse ne sont pas prises en charge."
+      },
+      {
+        "q": "XLSX voit-il mon mot de passe ?",
+        "a": "Non. Vous vous connectez sur le site du service, dans une nouvelle fenêtre, et XLSX oublie l’accès quand vous quittez la page. Si le service vous donne une clé, vous pouvez la saisir à la place."
+      },
+      {
+        "q": "Peut-on mettre à jour un fichier Excel existant ?",
+        "a": "Oui. Dans Chrome et Edge sur ordinateur, XLSX écrit dans le fichier lui-même. Les autres navigateurs téléchargent une copie à jour. Si le fichier est ouvert dans Excel, fermez-le d’abord."
+      },
+      {
+        "q": "Faut-il un compte ?",
+        "a": "Non, pas pour extraire et écrire des données. Un compte sert à enregistrer des recettes, à programmer des mises à jour automatiques et à écrire dans une base PostgreSQL en ligne."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "تصدير بيانات MCP إلى Excel",
+    "title": "تصدير بيانات MCP إلى Excel أو CSV أو SQLite | XLSX",
+    "description": "تصدير بيانات MCP إلى Excel مجانًا: اتصل بخادم MCP وشغّل إحدى أدواته، ثم اكتب صفوفها في ملف Excel أو CSV أو JSON أو في قاعدة SQLite من متصفحك.",
+    "heading": "تصدير بيانات MCP إلى Excel أو CSV أو JSON أو قاعدة بيانات",
+    "intro": [
+      "لتصدير بيانات MCP إلى Excel، أدخل عنوان خادم MCP وشغّل إحدى أدواته، ثم اكتب الصفوف التي يعيدها في ملف. ‏MCP أو Model Context Protocol طريقة موحّدة تعرض بها الخدمة أدوات يستطيع برنامج أو مساعد ذكي تشغيلها، مثل سرد التذاكر أو جهات الاتصال أو الفواتير.",
+      "صُممت أغلب خوادم MCP ليقرأ المساعد ردّها داخل المحادثة، لا لحفظ البيانات في جدول. هنا تُقرأ كل صفحات الرد، وتحدد أنت أسماء الأعمدة وترتيبها وأنواعها، ثم تُكتب البيانات في ملف Excel أو CSV أو JSON، أو في قاعدة SQLite، أو في سكربت SQL. وترى ما الذي سيتغيّر قبل أي كتابة."
+    ],
+    "steps": [
+      {
+        "title": "الاتصال بالخادم",
+        "text": "أدخل عنوان الخادم، وهو عادةً عنوان https ينتهي بـ ‎/mcp، أو اختر خدمة معروفة. سجّل الدخول إذا طلب ذلك، أو أدخل مفتاحه."
+      },
+      {
+        "title": "تشغيل أداة",
+        "text": "اختر أداة وأدخل قيمها ثم شغّلها. إذا جاءت القائمة على عدة أجزاء فاقرأ كل الصفحات."
+      },
+      {
+        "title": "اختيار الوجهة والكتابة",
+        "text": "اختر ملفًا أو قاعدة SQLite أو سكربت SQL، وراجع الأعمدة، ثم اكتب البيانات."
+      }
+    ],
+    "features": [
+      {
+        "title": "ملفات وقواعد بيانات",
+        "text": "اكتب بصيغة Excel ‏(.xlsx) أو CSV أو JSON أو JSON Lines، أو في قاعدة SQLite، أو في سكربت SQL لـ PostgreSQL وMySQL وSQL Server وOracle وغيرها. ومع حساب يمكنك أيضًا الكتابة في قاعدة PostgreSQL متاحة عبر الإنترنت."
+      },
+      {
+        "title": "الأعمدة التي تريدها",
+        "text": "سمِّ الأعمدة ورتّبها وحدد أنواعها بنفسك، أو انقل أعمدة ملف Excel أو CSV أو JSON أو SQL أو SQLite موجود، ثم حدّد مصدر كل قيمة."
+      },
+      {
+        "title": "إضافة أو تحديث أو استبدال",
+        "text": "أضف كل الصفوف، أو الجديدة فقط حسب المفتاح، أو استبدل صفوف الملف. تعرض المعاينة أولًا الصفوف الجديدة والمعدّلة والمحذوفة، ويمكنك استرجاع الملف السابق."
+      },
+      {
+        "title": "أعمدة من مصدر آخر",
+        "text": "أكمل صفوفك ببيانات أداة أخرى أو خادم MCP آخر أو ملف، تُطابَق بقيمة مشتركة مثل رقم العميل أو البريد الإلكتروني."
+      },
+      {
+        "title": "الوصفات والتحديثات التلقائية",
+        "text": "مع حساب، احفظ اختياراتك في وصفة وحدّث البيانات بنقرة واحدة. ويمكن برمجة الوصفة التي تستعمل أداة للقراءة فقط: يقرأ XLSX البيانات في الأيام التي تختارها ويرسل إليك الملف بالبريد الإلكتروني."
+      }
+    ],
+    "uses": [
+      {
+        "title": "تذاكر المراجعة الأسبوعية",
+        "text": "يقرأ مسؤول فريق تذاكر Linear أو Jira عبر خوادم MCP الخاصة بها، ويحفظها في ملف Excel مضيفًا الجديدة فقط كل أسبوع."
+      },
+      {
+        "title": "المدفوعات بجانب العملاء",
+        "text": "يسرد محاسب فواتير Stripe، ويضيف أعمدة ملف العملاء بمطابقة البريد الإلكتروني، ثم يكتب النتيجة في قاعدة SQLite."
+      },
+      {
+        "title": "جهات اتصال في جدول SQL",
+        "text": "يقرأ مطوّر جهات الاتصال في HubSpot، وينشئ سكربت SQL لتحميلها في جدول PostgreSQL أو MySQL."
+      }
+    ],
+    "questions": [
+      {
+        "q": "بأي خوادم MCP يمكنني الاتصال؟",
+        "a": "بالخوادم المتصلة بالإنترنت ذات عنوان https. وتعطيك قائمة الخدمات المعروفة، مثل Notion وLinear وHubSpot وStripe وGitHub، عناوينها الرسمية. العناوين القديمة المنتهية بـ ‎/sse غير مدعومة."
+      },
+      {
+        "q": "هل يرى XLSX كلمة مروري؟",
+        "a": "لا. تسجّل الدخول على موقع الخدمة في نافذة جديدة، وينسى XLSX الإذن عند مغادرتك الصفحة. وإذا أعطتك الخدمة مفتاحًا فيمكنك إدخاله بدلًا من ذلك."
+      },
+      {
+        "q": "هل يمكن تحديث ملف Excel موجود لديّ؟",
+        "a": "نعم. في Chrome وEdge على الحاسوب، يكتب XLSX في الملف نفسه. أما المتصفحات الأخرى فتنزّل نسخة محدّثة. إذا كان الملف مفتوحًا في Excel فأغلقه أولًا."
+      },
+      {
+        "q": "هل أحتاج إلى حساب؟",
+        "a": "لا، ليس لاستخراج البيانات وكتابتها. يلزم الحساب لحفظ الوصفات، وبرمجة التحديثات التلقائية، والكتابة في قاعدة PostgreSQL على الإنترنت."
+      }
+    ]
+  }
+}

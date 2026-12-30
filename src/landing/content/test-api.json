@@ -1,0 +1,260 @@
+{
+  "en": {
+    "keyword": "online api tester",
+    "title": "Online API tester: send requests for free | XLSX",
+    "description": "Free online API tester. Send GET, POST, PUT, PATCH or DELETE requests with headers and auth, read the response, and send one request per Excel row.",
+    "heading": "A free online API tester that works with your spreadsheet data",
+    "intro": [
+      "Test API is an online API tester: enter a URL, choose a method and press Send to read the status, time, headers and body of the response. It is free and opens without an account. You can add headers, a JSON body, and a bearer token or a user name and password.",
+      "Most online testers stop at one request at a time. Here, the data you convert in Excel to JSON lands in the body, and a JSON array can go out as one request per item. When an API blocks calls from a browser because of CORS, signed-in users can send the same request from the XLSX server."
+    ],
+    "steps": [
+      {
+        "title": "Enter the request",
+        "text": "Choose the method and paste the URL of the API. Add headers, a JSON body or authentication in the tabs below."
+      },
+      {
+        "title": "Press Send",
+        "text": "Click Send or press Ctrl+Enter from anywhere on the page. Choose whether the request leaves from this browser or from the XLSX server."
+      },
+      {
+        "title": "Read the response",
+        "text": "Check the status, the time, the headers and the body. Open the body in the visualizer, or copy the request as cURL."
+      }
+    ],
+    "features": [
+      {
+        "title": "GET, POST, PUT, PATCH and DELETE",
+        "text": "The JSON body is checked before it is sent. If it isn't valid, you see the line and column to fix."
+      },
+      {
+        "title": "Headers and authentication",
+        "text": "Switch each header on or off. A bearer token or a user name and password becomes the Authorization header, kept in this tab only."
+      },
+      {
+        "title": "One request per item",
+        "text": "Turn a JSON array into one request per item, with 1 to 8 sent at the same time. Placeholders in the URL are filled from each item."
+      },
+      {
+        "title": "A report of every request",
+        "text": "Follow the progress, stop at any time, retry the requests that failed and download the report as a CSV file."
+      },
+      {
+        "title": "From the browser or the server",
+        "text": "From this browser, the request reaches localhost, but the API must allow CORS. From the XLSX server, it works with APIs that block browsers, on public addresses only."
+      },
+      {
+        "title": "Recent and saved requests",
+        "text": "Recent requests are listed next to the response. Sign in to save a request with its method, URL, headers and, if you want, its body."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Developers checking an endpoint",
+        "text": "Call a local or staging API, check the status code and the headers, then copy the request as cURL for a ticket."
+      },
+      {
+        "title": "Teams loading data from Excel",
+        "text": "Convert a customer sheet to JSON, send each row to the API as its own POST request, and retry the ones that failed."
+      },
+      {
+        "title": "Support and QA staff",
+        "text": "Reproduce an error a user reported, read the exact body the API returns, and open it in the visualizer to see its structure."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is this online API tester free?",
+        "a": "Yes. Test API is free and opens without an account. An account only lets you save requests and send them from the XLSX server."
+      },
+      {
+        "q": "Why does my request get no response?",
+        "a": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site, which is called CORS. Signed-in users can send the same request from the XLSX server, which avoids it."
+      },
+      {
+        "q": "Can I test an API that runs on localhost?",
+        "a": "Yes, send it from this browser. The XLSX server only calls public addresses, so it can't reach localhost or a private network."
+      },
+      {
+        "q": "How do I send every row of an Excel file to an API?",
+        "a": "Convert the file in Excel to JSON and send the result to Test API, where it becomes the body. Switch on one request per item: each row then becomes the body of its own request. At the end, retry the failures or download the report."
+      },
+      {
+        "q": "Are my tokens and passwords stored?",
+        "a": "No. They are kept in the open tab only and cleared when you leave the page. Saved requests keep the method, URL and headers, never the tokens or passwords of the Auth tab."
+      }
+    ]
+  },
+  "fr": {
+    "keyword": "tester une api en ligne",
+    "title": "Tester une API en ligne gratuitement | XLSX",
+    "description": "Tester une API en ligne gratuitement : requêtes GET, POST, PUT, PATCH ou DELETE avec en-têtes et authentification, et une requête par ligne Excel.",
+    "heading": "Tester une API en ligne avec les données de vos tableaux",
+    "intro": [
+      "Pour tester une API en ligne, saisissez l’URL, choisissez la méthode et cliquez sur Envoyer : le statut, le temps, les en-têtes et le corps de la réponse s’affichent. L’outil est gratuit et s’ouvre sans compte. Vous pouvez ajouter des en-têtes, un corps JSON et un jeton Bearer ou un nom d’utilisateur et un mot de passe.",
+      "La plupart des testeurs en ligne envoient une requête à la fois. Ici, les données converties dans Excel vers JSON arrivent dans le corps, et un tableau JSON peut partir en une requête par élément. Quand une API bloque les appels depuis un navigateur (CORS), les utilisateurs connectés peuvent envoyer la même requête depuis le serveur XLSX."
+    ],
+    "steps": [
+      {
+        "title": "Préparez la requête",
+        "text": "Choisissez la méthode et collez l’URL de l’API. Ajoutez des en-têtes, un corps JSON ou une authentification dans les onglets."
+      },
+      {
+        "title": "Envoyez-la",
+        "text": "Cliquez sur Envoyer ou appuyez sur Ctrl+Entrée. Choisissez si la requête part de ce navigateur ou du serveur XLSX."
+      },
+      {
+        "title": "Lisez la réponse",
+        "text": "Vérifiez le statut, le temps, les en-têtes et le corps. Ouvrez le corps dans le visualiseur ou copiez la requête en cURL."
+      }
+    ],
+    "features": [
+      {
+        "title": "GET, POST, PUT, PATCH et DELETE",
+        "text": "Le corps JSON est vérifié avant l’envoi. S’il n’est pas valide, la ligne et la colonne à corriger sont indiquées."
+      },
+      {
+        "title": "En-têtes et authentification",
+        "text": "Activez ou désactivez chaque en-tête. Un jeton Bearer ou un nom d’utilisateur et un mot de passe devient l’en-tête Authorization, conservé dans cet onglet seulement."
+      },
+      {
+        "title": "Une requête par élément",
+        "text": "Chaque élément d’un tableau JSON devient le corps de sa propre requête, de 1 à 8 en même temps. Les variables de l’URL sont remplies avec les valeurs de chaque élément."
+      },
+      {
+        "title": "Un rapport des envois",
+        "text": "Suivez la progression, arrêtez quand vous voulez, relancez les requêtes en échec et téléchargez le rapport en CSV."
+      },
+      {
+        "title": "Depuis le navigateur ou le serveur",
+        "text": "Depuis ce navigateur, la requête atteint localhost, mais l’API doit autoriser ce site (CORS). Depuis le serveur XLSX, elle passe avec les API qui bloquent les navigateurs, vers des adresses publiques seulement."
+      },
+      {
+        "title": "Requêtes récentes et enregistrées",
+        "text": "Les requêtes récentes restent listées à côté de la réponse. Connectez-vous pour enregistrer une requête, avec son corps si vous le souhaitez."
+      }
+    ],
+    "uses": [
+      {
+        "title": "Un développeur vérifie un endpoint",
+        "text": "Il appelle une API locale ou de recette, contrôle le code de statut et les en-têtes, puis copie la requête en cURL pour un ticket."
+      },
+      {
+        "title": "Une équipe importe un fichier Excel",
+        "text": "Elle convertit la liste des clients en JSON, envoie chaque ligne en POST comme requête séparée et relance celles qui ont échoué."
+      },
+      {
+        "title": "Le support reproduit un bug",
+        "text": "Il rejoue l’appel signalé par un client, lit le corps exact renvoyé par l’API et l’ouvre dans le visualiseur."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Cet outil pour tester une API est-il gratuit ?",
+        "a": "Oui. Il est gratuit et s’ouvre sans compte. Un compte sert seulement à enregistrer vos requêtes et à les envoyer depuis le serveur XLSX."
+      },
+      {
+        "q": "Pourquoi ma requête ne reçoit-elle aucune réponse ?",
+        "a": "Le serveur est peut-être arrêté ou l’URL erronée. Souvent, l’API n’accepte pas les appels d’un navigateur depuis un autre site : c’est le CORS. Une fois connecté, vous pouvez envoyer la même requête depuis le serveur XLSX, ce qui évite ce problème."
+      },
+      {
+        "q": "Peut-on tester une API en localhost ?",
+        "a": "Oui, en l’envoyant depuis ce navigateur. Le serveur XLSX n’appelle que des adresses publiques : il n’atteint ni localhost ni un réseau privé."
+      },
+      {
+        "q": "Comment envoyer chaque ligne d’un fichier Excel à une API ?",
+        "a": "Convertissez le fichier dans Excel vers JSON, puis envoyez le résultat vers Tester une API, où il devient le corps. Activez l’envoi d’une requête par élément : chaque ligne part dans sa propre requête. À la fin, relancez les échecs ou téléchargez le rapport."
+      },
+      {
+        "q": "Mes jetons et mots de passe sont-ils conservés ?",
+        "a": "Non. Ils restent dans l’onglet ouvert et sont effacés quand vous quittez la page. Une requête enregistrée garde la méthode, l’URL et les en-têtes, jamais les jetons ni les mots de passe de l’onglet Authentification."
+      }
+    ]
+  },
+  "ar": {
+    "keyword": "اختبار API اونلاين",
+    "title": "اختبار API اونلاين مجانًا | XLSX",
+    "description": "اختبار API اونلاين مجانًا: أرسل طلبات GET وPOST وPUT وPATCH وDELETE مع الترويسات والمصادقة، واقرأ الاستجابة، وأرسل طلبًا لكل صف من ملف Excel.",
+    "heading": "اختبار API اونلاين باستخدام بيانات جداولك",
+    "intro": [
+      "لاختبار API اونلاين، أدخل الرابط واختر الطريقة واضغط إرسال، فتظهر أمامك حالة الاستجابة ومدتها وترويساتها ومحتواها. الأداة مجانية وتُفتح دون حساب ودون تثبيت أي برنامج. يمكنك إضافة ترويسات ومحتوى JSON، ثم اختيار نوع المصادقة: رمز Bearer أو اسم مستخدم وكلمة مرور، فيُضاف كترويسة Authorization.",
+      "معظم أدوات الاختبار على الإنترنت ترسل طلبًا واحدًا في كل مرة. هنا تصل البيانات التي حوّلتها في Excel إلى JSON إلى محتوى الطلب، ويمكن إرسال مصفوفة JSON بطلب مستقل لكل عنصر. وإذا كانت الواجهة تحظر الطلبات القادمة من المتصفح بسبب CORS، يستطيع المستخدم المسجَّل إرسال الطلب نفسه من خادم XLSX."
+    ],
+    "steps": [
+      {
+        "title": "جهّز الطلب",
+        "text": "اختر الطريقة والصق رابط الواجهة. أضف الترويسات أو محتوى JSON أو المصادقة من التبويبات."
+      },
+      {
+        "title": "أرسله",
+        "text": "اضغط إرسال أو Ctrl+Enter من أي مكان في الصفحة. اختر هل يُرسل الطلب من هذا المتصفح أم من خادم XLSX."
+      },
+      {
+        "title": "اقرأ الاستجابة",
+        "text": "راجع الحالة والمدة والترويسات والمحتوى. افتح المحتوى في العارض، أو انسخ الطلب كأمر cURL."
+      }
+    ],
+    "features": [
+      {
+        "title": "GET وPOST وPUT وPATCH وDELETE",
+        "text": "يُفحص محتوى JSON قبل الإرسال. وإذا لم يكن صالحًا، يظهر لك رقم السطر والعمود الذي يجب تصحيحه."
+      },
+      {
+        "title": "الترويسات والمصادقة",
+        "text": "فعّل كل ترويسة أو عطّلها. يصبح رمز Bearer أو اسم المستخدم وكلمة المرور ترويسة Authorization، وتُحفظ في هذا التبويب فقط."
+      },
+      {
+        "title": "طلب لكل عنصر",
+        "text": "يصبح كل عنصر في مصفوفة JSON محتوى طلب مستقل، من 1 إلى 8 طلبات في الوقت نفسه. وتُملأ المتغيرات في الرابط بقيم كل عنصر."
+      },
+      {
+        "title": "تقرير بكل الطلبات",
+        "text": "تابع التقدم، وأوقف الإرسال متى شئت، وأعد إرسال الطلبات الفاشلة، ونزّل التقرير بصيغة CSV."
+      },
+      {
+        "title": "من المتصفح أو من الخادم",
+        "text": "من هذا المتصفح يصل الطلب إلى localhost، لكن يجب أن تسمح الواجهة لهذا الموقع (CORS). ومن خادم XLSX يعمل مع الواجهات التي تحظر المتصفحات، نحو العناوين العامة فقط."
+      },
+      {
+        "title": "الطلبات الأخيرة والمحفوظة",
+        "text": "تظهر الطلبات الأخيرة بجانب الاستجابة. سجّل الدخول لحفظ طلب بطريقته ورابطه وترويساته، ومحتواه إن أردت."
+      }
+    ],
+    "uses": [
+      {
+        "title": "مطوّر يتحقق من endpoint",
+        "text": "يستدعي واجهة محلية أو تجريبية، ويتحقق من رمز الحالة والترويسات، ثم ينسخ الطلب كأمر cURL ليرفقه بتذكرة."
+      },
+      {
+        "title": "فريق ينقل بيانات من Excel",
+        "text": "يحوّل قائمة العملاء إلى JSON، ويرسل كل صف في طلب POST مستقل، ثم يعيد إرسال الطلبات التي فشلت."
+      },
+      {
+        "title": "فريق الدعم والاختبار",
+        "text": "يعيد تنفيذ خطأ أبلغ عنه مستخدم، ويقرأ المحتوى الذي تعيده الواجهة كما هو، ثم يفتحه في العارض ليرى بنيته."
+      }
+    ],
+    "questions": [
+      {
+        "q": "هل أداة اختبار API هذه مجانية؟",
+        "a": "نعم. الأداة مجانية وتُفتح دون حساب. الحساب يفيد فقط في حفظ الطلبات وإرسالها من خادم XLSX."
+      },
+      {
+        "q": "لماذا لا يصلني أي رد على طلبي؟",
+        "a": "قد يكون الخادم متوقفًا أو الرابط خاطئًا. وغالبًا لا تقبل الواجهة الطلبات القادمة من متصفح على موقع آخر، وهذا ما يسمى CORS. بعد تسجيل الدخول يمكنك إرسال الطلب نفسه من خادم XLSX لتجاوز ذلك."
+      },
+      {
+        "q": "هل يمكن اختبار API يعمل على localhost؟",
+        "a": "نعم، أرسله من هذا المتصفح. خادم XLSX لا يتصل إلا بالعناوين العامة، فلا يصل إلى localhost ولا إلى شبكة خاصة."
+      },
+      {
+        "q": "كيف أرسل كل صفوف ملف Excel إلى API؟",
+        "a": "حوّل الملف في أداة Excel إلى JSON، ثم أرسل النتيجة إلى اختبار API لتصبح محتوى الطلب. فعّل خيار طلب لكل عنصر، فيُرسل كل صف في طلب مستقل. وفي النهاية أعد إرسال الطلبات الفاشلة أو نزّل التقرير."
+      },
+      {
+        "q": "هل تُحفظ الرموز وكلمات المرور؟",
+        "a": "لا. تبقى في التبويب المفتوح فقط وتُمحى عند مغادرة الصفحة. والطلب المحفوظ يضم الطريقة والرابط والترويسات، ولا يضم أبدًا الرموز وكلمات المرور في تبويب المصادقة."
+      }
+    ]
+  }
+}

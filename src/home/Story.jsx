@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import Mascot from '../Components/Mascot'
 import { COLUMNS, ROWS } from './sample'
+import { useLocalePath } from '@/landing/useLocalePath'
 
 const STEPS = [
   { id: 'convert', href: '/excel-to-json' },
@@ -19,6 +20,7 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 // the sheet of the hero becomes objects, then a nested object, requests and a graph.
 const Story = () => {
   const { t, i18n } = useTranslation()
+  const to = useLocalePath()
   const storyRef = useRef(null)
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
@@ -123,7 +125,7 @@ const Story = () => {
         <h1 id="home-title" className="hero__title">{t('home.headline')}</h1>
         <p className="hero__lead">{t('home.subtitle')}</p>
         <div className="hero__actions">
-          <Link className="home-btn" href="/excel-to-json">{t('home.cta')}</Link>
+          <Link className="home-btn" href={to('/excel-to-json')}>{t('home.cta')}</Link>
           <a className="home-btn home-btn--ghost" href="#demo">{t('home.tryCta')}</a>
         </div>
         <p className="hero__privacy">{t('home.privacy')}</p>
@@ -148,7 +150,7 @@ const Story = () => {
             <li key={id} id={id} className={`step${active === i + 1 ? ' is-active' : ''}`} data-panel>
               <h3 className="step__title"><span className="step__number">{i + 1}</span>{copy[id].title}</h3>
               <p className="step__text">{copy[id].text}</p>
-              <Link className="home-link" href={href}>{copy[id].link}</Link>
+              <Link className="home-link" href={to(href)}>{copy[id].link}</Link>
             </li>
           ))}
         </ol>
