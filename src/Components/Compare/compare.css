@@ -1,0 +1,260 @@
+/* Compare two files, on the field of field.css and field-app.css */
+
+.cv--field .cmp-head {
+	margin-block: 1rem 1.75rem;
+}
+
+.cv--field.cmp .cmp-title {
+	font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.cv--field .cmp-head .field-text {
+	max-width: 42rem;
+	margin-top: 1rem;
+}
+
+.cmp-files {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	gap: 1rem;
+	align-items: center;
+	margin-bottom: 1.75rem;
+}
+
+.cmp-files > .ts {
+	align-self: stretch;
+}
+
+/* ------------------------------------------------------------- options */
+
+.cv.cv--field .cmp-setup {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 1.25rem 2rem;
+	margin-bottom: 1.75rem;
+	padding: 1.25rem;
+}
+
+.cmp-field,
+.cmp-ignore fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.cmp-field > legend {
+	float: none;
+	width: auto;
+	margin: 0 0 0.25rem;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.cmp-hint,
+.cmp-unchanged {
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.cmp-columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	max-height: 12rem;
+	padding: 0.25rem;
+	overflow-y: auto;
+}
+
+.cmp-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+	min-height: 2rem;
+	margin: 0;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+.cmp-option span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.cmp-columns .cmp-option {
+	padding: 0.25rem 0.75rem;
+	border: 2px solid #dbe2ff;
+	border-radius: 0.625rem;
+}
+
+.cmp-columns .cmp-option:has(:checked) {
+	background: #eef1ff;
+	border-color: var(--cobalt);
+}
+
+.cmp-ignore summary {
+	font-weight: 600;
+	color: var(--cobalt-deep);
+	cursor: pointer;
+}
+
+.cmp-ignore fieldset {
+	margin-top: 0.75rem;
+}
+
+.cmp-count {
+	display: inline-block;
+	min-width: 1.5rem;
+	padding: 0 0.375rem;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	background: #eef1ff;
+	border-radius: 0.375rem;
+}
+
+.cmp-ok {
+	font-size: 0.875rem;
+	color: #0b5c40;
+}
+
+.cmp-warning {
+	display: grid;
+	gap: 0.25rem;
+	padding: 0.625rem 0.875rem;
+	font-size: 0.875rem;
+	color: #4a3000;
+	background: #fdf0d5;
+	border-radius: 0.625rem;
+}
+
+/* ------------------------------------------------------------- result */
+
+.cmp .cv-views {
+	flex-wrap: wrap;
+}
+
+.cmp-actions,
+.cmp-pager {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	padding: 0.875rem 1.25rem;
+}
+
+.cmp-actions {
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.cv .cmp-actions .cv-btn {
+	max-width: 100%;
+	white-space: normal;
+}
+
+.cmp-pager {
+	justify-content: center;
+	font-size: 0.875rem;
+}
+
+.cmp-compact {
+	padding: 0.5rem 1.25rem;
+}
+
+.cv .cmp-none {
+	padding: 1.5rem 1.25rem;
+	color: var(--ink-soft);
+}
+
+.cmp-scroll {
+	max-height: min(70vh, 40rem);
+	overflow: auto;
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.cv .cmp-scroll:focus-visible {
+	outline-offset: -3px;
+}
+
+.cmp-table {
+	min-width: 100%;
+	font-size: 0.8125rem;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.cmp-table th,
+.cmp-table td {
+	min-width: 5rem;
+	max-width: 18rem;
+	padding: 0.4375rem 0.75rem;
+	overflow-wrap: break-word;
+	text-align: start;
+	vertical-align: top;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.cmp-table th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	font-weight: 600;
+	background: var(--head);
+}
+
+.cmp-table th.is-key {
+	color: var(--cobalt-deep);
+	background: var(--key-bg);
+}
+
+.cmp-table td.is-changed {
+	background: #f6f7ff;
+}
+
+/* the old value is struck through, the new one underlined and bold: not told by color only */
+.cmp-table del {
+	color: var(--danger);
+	text-decoration: line-through;
+}
+
+.cmp-table ins {
+	font-weight: 700;
+	color: #0b5c40;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.cmp-empty {
+	color: var(--muted);
+}
+
+.cmp-table del .cmp-empty,
+.cmp-table ins .cmp-empty {
+	color: inherit;
+}
+
+.cmp-flag {
+	display: inline-block;
+	padding: 0 0.5rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: #4a3000;
+	background: #fdf0d5;
+	border-radius: 0.375rem;
+}
+
+@media (max-width: 60rem) {
+	.cmp-files,
+	.cv.cv--field .cmp-setup {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cmp-swap {
+		justify-self: center;
+	}
+}

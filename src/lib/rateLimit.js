@@ -32,6 +32,10 @@ export const LIMITS = {
 	loginAccount: { limit: 20, windowMs: 15 * 60_000 },
 	register: { limit: 5, windowMs: 60 * 60_000 },
 	contact: { limit: 5, windowMs: 60 * 60_000 },
+	// e-mails about new messages, for the whole site
+	contactEmail: { limit: 30, windowMs: 60 * 60_000 },
 	proxy: { limit: 120, windowMs: 60_000 },
 	password: { limit: 8, windowMs: 15 * 60_000 },
+	// public links of shared structures: colleagues may share one office address
+	shared: { limit: 60, windowMs: 60_000 },
 };

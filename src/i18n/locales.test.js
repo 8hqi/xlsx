@@ -3,6 +3,10 @@ import path from "path";
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
 import ar from "./locales/ar.json";
+import { CASES, DATE_ORDERS, MASKS, STEP_TYPES } from "../utils/clean";
+import { CHECK_TYPES } from "../utils/checks";
+import { TEMPLATES } from "../utils/templates";
+import { FIELD_TYPES, PRESET_IDS, REGION_IDS, TYPE_GROUPS } from "../utils/fakeData";
 
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 const PLURAL_FORMS = {
@@ -75,7 +79,7 @@ describe("translations", () => {
 			(code) => used.add(`schema.parseErrors.${code}`)
 		);
 		// converter
-		["emptyKey", "keyTaken", "sameLevel", "selectColumn", "notFound", "concatTwo", "concatFields"].forEach((code) => used.add(`converter.errors.${code}`));
+		["emptyKey", "keyTaken", "sameLevel", "selectColumn", "notFound", "concatTwo", "concatFields", "nestedList", "identifyInList", "notSpreadsheet", "unreadable"].forEach((code) => used.add(`converter.errors.${code}`));
 		["space", "comma", "dash", "slash", "underscore", "none"].forEach((name) => used.add(`converter.concat.separators.${name}`));
 		["auto", "text", "number", "integer", "boolean", "date"].forEach((type) => used.add(`converter.types.${type}`));
 		["sheet", "json"].forEach((kind) => used.add(`mappings.help.${kind}`));
@@ -83,7 +87,7 @@ describe("translations", () => {
 		["load", "name", "save", "delete", "tooLarge", "tooMany"].forEach((code) => used.add(`savedRequests.errors.${code}`));
 		["failed", "invalidUsername", "invalidEmail", "emailTaken", "wrongPassword", "weakPassword", "tooManyAttempts"].forEach((code) => used.add(`account.errors.${code}`));
 		["question", "bug", "idea", "account", "other"].forEach((topic) => used.add(`contact.topics.${topic}`));
-		["required", "invalidEmail", "messageLength"].forEach((code) => used.add(`contact.errors.${code}`));
+		["required", "invalidEmail", "messageLength", "tooMany", "failed", "fileCount", "fileType", "fileRead", "videoSize", "imageSize", "totalSize", "storage"].forEach((code) => used.add(`contact.errors.${code}`));
 		["googleFailed", "googleLink", "googleEmailTaken"].forEach((code) => used.add(`login.errors.${code}`));
 		["text", "noneText", "save", "add", "changed", "added"].forEach((key) => used.add(`account.password.${key}`));
 		["weak", "fair", "good", "strong"].forEach((level) => used.add(`login.strength.${level}`));
@@ -122,6 +126,43 @@ describe("translations", () => {
 				used.add(`apiTester.failure.${code}.title`);
 				used.add(`apiTester.failure.${code}.text`);
 			}
+		);
+
+		// cleaning steps and checks
+		STEP_TYPES.forEach((type) => used.add(`clean.types.${type}.title`).add(`clean.types.${type}.hint`));
+		CASES.forEach((c) => used.add(`clean.case.${c}`));
+		DATE_ORDERS.forEach((o) => used.add(`clean.date.${o}`));
+		MASKS.forEach((m) => used.add(`clean.mask.${m}`));
+		["date", "phone", "replace", "split", "mask"].forEach((type) => used.add(`clean.failed.${type}`));
+		CHECK_TYPES.forEach((type) => used.add(`checks.types.${type}.title`).add(`checks.types.${type}.hint`).add(`checks.problem.${type}`));
+		["number", "date", "length"].forEach((type) =>
+			["Min", "Max", "Range"].forEach((bounds) => used.add(`checks.problem.${type}${bounds}`))
+		);
+		// match a format
+		["notObjects", "noKeys"].forEach((code) => used.add(`match.errors.${code}`));
+		["close", "shared", "tie", "type", "values"].forEach((reason) => used.add(`match.reasons.${reason}`));
+		["nestedList", "valueList", "emptyList", "emptyObject", "mixed", "emptyKey", "outside"].forEach((r) => used.add(`match.unsupported.${r}`));
+		TEMPLATES.forEach(({ id }) => used.add(`templates.${id}.name`).add(`templates.${id}.text`));
+		["gone", "busy", "invalid", "load"].forEach((code) => used.add(`share.errors.${code}`));
+		// blog
+		["draft", "published"].forEach((status) => used.add(`blog.status.${status}`));
+		["title", "bold", "italic", "list", "numbers", "quote", "code", "link", "image"].forEach((tool) => used.add(`blog.editor.tools.${tool}`));
+		["fields", "changed", "signedOut", "forbidden", "notFound", "failed", "tooLarge", "notImage", "upload"].forEach((code) => used.add(`blog.editor.errors.${code}`));
+		["required", "tooLong", "invalid", "taken"].forEach((code) => used.add(`blog.editor.fieldErrors.${code}`));
+		used.add("mappings.help.fake");
+		// fake data
+		FIELD_TYPES.forEach((type) => used.add(`fakeData.types.${type}`));
+		Object.keys(TYPE_GROUPS).forEach((group) => used.add(`fakeData.groups.${group}`));
+		PRESET_IDS.forEach((preset) => used.add(`fakeData.presets.${preset}`));
+		REGION_IDS.forEach((region) => used.add(`fakeData.regions.${region}`));
+		["min", "max", "from", "to", "prefix", "start", "pattern", "values", "value", "empty"].forEach((option) => used.add(`fakeData.options.${option}`));
+		["key", "duplicate", "conflict", "empty", "number", "range", "date", "start", "pattern", "values"].forEach((code) => used.add(`fakeData.errors.${code}`));
+		["excelRows", "failed"].forEach((code) => used.add(`fakeData.result.${code}`));
+		// API to Excel
+		["none", "page", "offset", "cursor", "link"].forEach((type) => used.add(`apiToExcel.paging.types.${type}`).add(`apiToExcel.paging.help.${type}`));
+		["param", "start", "path", "maxPages"].forEach((code) => used.add(`apiToExcel.errors.${code}`));
+		["denied", "notFound", "tooMany", "server", "status", "redirect", "truncated", "notJson", "noList", "otherOrigin", "badNextUrl", "badCursor"].forEach(
+			(code) => used.add(`apiToExcel.failure.${code}.title`).add(`apiToExcel.failure.${code}.text`)
 		);
 
 		expect(used.size).toBeGreaterThan(100);

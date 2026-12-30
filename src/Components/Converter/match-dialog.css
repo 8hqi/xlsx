@@ -1,0 +1,225 @@
+/* "Match a format" dialog. Builds on the dialog and controls of converter.css. */
+
+.md-dialog {
+	width: min(58rem, calc(100vw - 2rem));
+}
+
+.md-dialog .cv-dialog__body {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* focused by script when the step changes, not reachable with Tab */
+.cv .md-title:focus {
+	outline: none;
+}
+
+.cv .md-dialog .md-json {
+	height: 13rem;
+	padding: 0.75rem;
+	font: 0.8125rem/1.5 var(--font-code);
+	resize: vertical;
+}
+
+/* ------------------------------------------------------------ templates */
+
+.md-templates,
+.md-wrapper {
+	display: grid;
+	gap: 0.5rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.md-templates > legend,
+.md-wrapper > legend {
+	margin-bottom: 0.5rem;
+	overflow-wrap: anywhere;
+}
+
+.md-templates__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: 0.5rem;
+}
+
+.cv .md-template {
+	display: grid;
+	align-content: start;
+	gap: 0.125rem;
+	padding: 0.625rem 0.75rem;
+	font: inherit;
+	text-align: start;
+	color: var(--ink);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.cv .md-template:hover {
+	background: var(--key-bg);
+	border-color: var(--cobalt);
+}
+
+.md-template__name {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+/* -------------------------------------------------------------- matches */
+
+.md-path {
+	font: 600 0.8125rem/1.5 var(--font-code);
+	color: var(--cobalt-deep);
+	overflow-wrap: anywhere;
+}
+
+.md-path__parent,
+.md-path__dot {
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.md-unsupported {
+	display: grid;
+	gap: 0.375rem;
+	margin: 0;
+}
+
+.md-unsupported ul {
+	display: grid;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.md-unsupported li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.625rem;
+	color: var(--muted);
+}
+
+.cv .md-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	font-size: 0.875rem;
+}
+
+.md-summary__check,
+.md-note--check {
+	color: #8a4b00;
+}
+
+.md-table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	font-size: 0.875rem;
+}
+
+.md-table th,
+.md-table td {
+	padding: 0.5rem 0.625rem;
+	font-weight: 400;
+	text-align: start;
+	vertical-align: top;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.md-table thead th {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--muted);
+	background: var(--head);
+}
+
+.md-table tbody th {
+	padding-top: 0.75rem;
+}
+
+.md-table .is-check {
+	background: #fff8eb;
+}
+
+.cv .md-select {
+	width: 100%;
+	text-overflow: ellipsis;
+}
+
+.md-note {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.8125rem;
+}
+
+.md-note--none {
+	color: var(--muted);
+}
+
+.md-sample {
+	overflow: hidden;
+	color: var(--muted);
+}
+
+.md-sample > * {
+	display: block;
+	padding-top: 0.25rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv .md-more {
+	justify-self: start;
+}
+
+.md-after:empty {
+	display: none;
+}
+
+.cv .md-back {
+	margin-inline-end: auto;
+}
+
+/* one block per key: key, column, value */
+@media (max-width: 560px) {
+	.md-table,
+	.md-table tbody {
+		display: block;
+	}
+
+	.md-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.md-table tr {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0.625rem 0.5rem;
+		border-bottom: 1px solid var(--cell-line);
+	}
+
+	.md-table tbody th,
+	.md-table td {
+		min-width: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.md-sample:empty {
+		display: none;
+	}
+
+	.md-dialog .cv-dialog__foot {
+		flex-wrap: wrap;
+	}
+}

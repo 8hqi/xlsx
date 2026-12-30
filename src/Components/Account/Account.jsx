@@ -120,6 +120,13 @@ const AccountObject = ({ user, counts, onSaved }) => {
 
 // ------------------------------------------------------------------ saved work
 
+// kinds of saved structures: the page that opens them, and its name
+const KINDS = [
+  ['sheet', '/excel-to-json', 'nav.excelToJson'],
+  ['json', '/json-structure', 'nav.jsonStructure'],
+  ['fake', '/fake-data', 'nav.fakeData'],
+]
+
 const SavedList = ({ title, items, empty, emptyLink, render, onDelete }) => {
   const { t } = useTranslation()
   const [confirm, setConfirm] = useState(null)
@@ -154,14 +161,11 @@ const SavedWork = ({ onCountsChange }) => {
 
   const load = useCallback(async () => {
     try {
-      const [sheet, json, req] = await Promise.all([
-        call('/api/mappings?kind=sheet'), call('/api/mappings?kind=json'), call('/api/requests'),
+      const [req, ...kinds] = await Promise.all([
+        call('/api/requests'), ...KINDS.map(([kind]) => call(`/api/mappings?kind=${kind}`)),
       ])
-      if (!sheet.ok || !json.ok || !req.ok) throw new Error()
-      setStructures([
-        ...sheet.data.mappings.map((m) => ({ ...m, kind: 'sheet' })),
-        ...json.data.mappings.map((m) => ({ ...m, kind: 'json' })),
-      ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)))
+      if (!req.ok || kinds.some((r) => !r.ok)) throw new Error()
+      setStructures(kinds.flatMap((r, i) => r.data.mappings.map((m) => ({ ...m, kind: i }))).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)))
       setRequests(req.data.requests)
     } catch {
       setError(t('account.saved.loadError'))
@@ -195,9 +199,7 @@ const SavedWork = ({ onCountsChange }) => {
           <>
             <span className="ac-item__name">{item.name}</span>
             <span className="ac-item__meta">
-              <Link href={item.kind === 'sheet' ? '/excel-to-json' : '/json-structure'} className="ac-tag">
-                {item.kind === 'sheet' ? t('nav.excelToJson') : t('nav.jsonStructure')}
-              </Link>
+              <Link href={KINDS[item.kind][1]} className="ac-tag">{t(KINDS[item.kind][2])}</Link>
               {t('mappings.updated', { date: date(item.updatedAt) })}
             </span>
           </>
@@ -386,6 +388,16 @@ const Account = () => {
       </header>
 
       <div className="ac-body">
+        {user.role === 'admin' && (
+          <Section id="blog" title={t('blog.admin.title')} text={t('blog.admin.text')}>
+            <Link className="cv-btn cv-btn--primary" href="/admin/blog">{t('blog.manage')}</Link>
+          </Section>
+        )}
+        {user.role === 'admin' && (
+          <Section id="messages" title={t('contact.admin.title')} text={t('contact.admin.text')}>
+            <Link className="cv-btn cv-btn--primary" href="/admin/messages">{t('contact.admin.read')}</Link>
+          </Section>
+        )}
         <Section id="saved" title={t('account.saved.title')} text={t('account.saved.note')}>
           <SavedWork onCountsChange={setCount} />
         </Section>

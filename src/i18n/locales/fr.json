@@ -24,7 +24,14 @@
 		"logout": "Déconnexion",
 		"signIn": "Connexion",
 		"signUp": "Inscription",
-		"account": "Votre compte"
+		"account": "Votre compte",
+		"more": "Plus d’outils",
+		"combine": "Combiner des fichiers",
+		"compare": "Comparer deux fichiers",
+		"apiToExcel": "API vers Excel",
+		"menu": "Menu",
+		"fakeData": "Données fictives",
+		"blog": "Blog"
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -79,6 +86,13 @@
 		"closing": {
 			"title": "Ouvrez un tableur et commencez à convertir.",
 			"text": "Aucun compte nécessaire. Créez-en un pour enregistrer vos structures et vos requêtes. Vos fichiers sont lus dans le navigateur, jamais envoyés sur un serveur."
+		},
+		"footer": {
+			"label": "Tous les outils",
+			"files": "Vos fichiers",
+			"data": "JSON et API",
+			"site": "XLSX",
+			"about": "Des outils gratuits pour convertir, nettoyer, combiner et comparer vos tableurs. Ils marchent aussi sur téléphone."
 		}
 	},
 	"login": {
@@ -291,7 +305,9 @@
 			"selectColumn": "Sélectionnez au moins une colonne.",
 			"notFound": "Cette clé n’existe plus.",
 			"concatTwo": "Sélectionnez au moins deux clés à concaténer.",
-			"concatFields": "Seules les clés simples peuvent être concaténées, pas les groupes ni les clés déjà concaténées."
+			"concatFields": "Seules les clés simples peuvent être concaténées, pas les groupes ni les clés déjà concaténées.",
+			"nestedList": "Une liste ne peut pas contenir une autre liste.",
+			"identifyInList": "Une clé dans une liste ne peut pas indiquer quelles lignes vont ensemble."
 		},
 		"file": {
 			"replace": "Ouvrir un autre fichier",
@@ -313,7 +329,8 @@
 			"shown": "{{shown}} lignes affichées sur {{total}}",
 			"selectColumn": "Sélectionner la colonne {{name}}",
 			"headerRow": "En-têtes en",
-			"rowNumber": "ligne {{row}}"
+			"rowNumber": "ligne {{row}}",
+			"editCell": "Modifier {{column}}, ligne {{row}}"
 		},
 		"keys": {
 			"title": "Clés JSON",
@@ -416,6 +433,20 @@
 			"integer": "entier",
 			"boolean": "vrai/faux",
 			"date": "date"
+		},
+		"tools": {
+			"label": "Préparer les données",
+			"clean": "Nettoyer",
+			"checks": "Vérifier",
+			"problemRows_one": "{{count}} ligne à corriger",
+			"problemRows_other": "{{count}} lignes à corriger",
+			"editHint": "Double-cliquez sur une cellule pour la corriger.",
+			"notOfType": "Illisible comme : {{type}}",
+			"notHidden_one": "La colonne {{names}} doit être masquée mais n’est pas dans ce fichier. Vérifiez que ses données ne sont pas sous un autre nom avant de partager le résultat.",
+			"notHidden_other": "Ces colonnes doivent être masquées mais ne sont pas dans ce fichier : {{names}}. Vérifiez que leurs données ne sont pas sous d’autres noms avant de partager le résultat.",
+			"stepsFromLink": "Elle vient d’une autre personne et modifie vos données : {{names}}. Vérifiez les étapes ci-dessous.",
+			"partsShown_one": "La colonne {{names}} vient d’une colonne masquée et montre encore ses données. Masquez-la aussi.",
+			"partsShown_other": "Les colonnes {{names}} viennent d’une colonne masquée et montrent encore ses données. Masquez-les aussi."
 		}
 	},
 	"apiTester": {
@@ -642,7 +673,8 @@
 		"title": "Structures enregistrées",
 		"help": {
 			"sheet": "Enregistrez les clés construites pour les appliquer au fichier du mois prochain. Les colonnes sont retrouvées par leur en-tête.",
-			"json": "Enregistrez les clés construites pour les appliquer à d’autres JSON ayant les mêmes clés."
+			"json": "Enregistrez les clés construites pour les appliquer à d’autres JSON ayant les mêmes clés.",
+			"fake": "Enregistrez cette structure pour recréer le même type de données plus tard."
 		},
 		"name": "Nom de la structure",
 		"save": "Enregistrer",
@@ -778,7 +810,31 @@
 			"invalidEmail": "Saisissez une adresse e-mail valide.",
 			"messageLength": "Écrivez au moins 10 caractères.",
 			"tooMany": "Trop de messages envoyés. Réessayez dans une heure.",
-			"failed": "Le message n’a pas pu être envoyé. Vérifiez votre connexion et réessayez."
+			"failed": "Le message n’a pas pu être envoyé. Vérifiez votre connexion et réessayez.",
+			"fileCount": "Joignez 5 fichiers au plus.",
+			"fileType": "Seules les images PNG, JPEG, WebP et GIF et les vidéos MP4, MOV et WebM peuvent être jointes.",
+			"fileRead": "Ce fichier n’a pas pu être lu. Choisissez-le à nouveau.",
+			"videoSize": "Une vidéo peut faire 20 Mo au plus. Envoyez-en une plus courte.",
+			"imageSize": "Une image peut faire 5 Mo au plus.",
+			"totalSize": "Les fichiers peuvent faire 25 Mo en tout. Retirez-en un.",
+			"storage": "Nous ne pouvons pas recevoir de fichiers pour le moment. Retirez-les et envoyez votre message sans eux."
+		},
+		"files": {
+			"add": "Ajouter des images ou une vidéo",
+			"limits": "5 fichiers au plus : images 5 Mo, vidéos 20 Mo, 25 Mo en tout.",
+			"reading": "Préparation…",
+			"remove": "Retirer {{name}}"
+		},
+		"megabytes": "{{size}} Mo",
+		"sendingPart": "Envoi… {{percent}} %",
+		"admin": {
+			"title": "Messages de contact",
+			"text": "Ce que les visiteurs ont écrit, avec leurs images et vidéos.",
+			"read": "Lire les messages",
+			"none": "Aucun message.",
+			"older": "Messages plus anciens",
+			"newest": "Messages les plus récents",
+			"deleteError": "Le message n’a pas pu être supprimé. Réessayez."
 		}
 	},
 	"dbLoad": {
@@ -914,6 +970,893 @@
 			"noKey": "Pas de colonne clé dans {{tables}} : leurs lignes sont simplement insérées. Cochez les colonnes clés pour mettre à jour ou ignorer les lignes existantes.",
 			"issues_one": "{{count}} valeur ne peut pas être convertie dans le type de sa colonne et devient NULL. Vérifiez les types à l’étape 2.",
 			"issues_other": "{{count}} valeurs ne peuvent pas être converties dans le type de leur colonne et deviennent NULL. Vérifiez les types à l’étape 2."
+		}
+	},
+	"tableSource": {
+		"sheet": "Feuille",
+		"drop": "ou déposez-le ici"
+	},
+	"apiToExcel": {
+		"title": "API vers Excel",
+		"text": "Lisez une liste depuis une API, page après page, et téléchargez-la dans une feuille de calcul.",
+		"url": "URL de la liste",
+		"hint": "Seules des requêtes GET sont envoyées. La première page montre comment l’API découpe sa liste.",
+		"readFirst": "Lire la première page",
+		"fetchAll": "Tout récupérer",
+		"stop": "Arrêter",
+		"resume": "Continuer à partir de la page {{page}}",
+		"options": "Authentification et en-têtes",
+		"headers": "En-têtes",
+		"optionsNote": "Envoyés avec chaque page. Conservés dans cet onglet seulement et effacés quand vous quittez la page.",
+		"pages_one": "{{count}} page",
+		"pages_other": "{{count}} pages",
+		"empty": {
+			"title": "Commencez par l’URL d’une liste",
+			"text": "Collez l’adresse qui renvoie vos clients, commandes ou produits. Vous vérifiez la première page, puis récupérez les autres.",
+			"example": "Ou essayez un exemple public :"
+		},
+		"progress": {
+			"first": "Lecture de la première page de {{host}}…",
+			"total": "sur {{total}} annoncées",
+			"waiting": "L’API a demandé de ralentir ou n’a pas répondu. Nouvel essai dans {{seconds}} s.",
+			"label": "Lignes lues"
+		},
+		"paging": {
+			"title": "Pages de la liste",
+			"found_one": "{{count}} élément trouvé sur la première page.",
+			"found_other": "{{count}} éléments trouvés sur la première page.",
+			"total": "L’API en annonce {{total}} au total.",
+			"list": "Liste à lire",
+			"type": "Comment obtenir la page suivante",
+			"types": {
+				"none": "Il n’y a qu’une page",
+				"page": "Numéro de page",
+				"offset": "Décalage (éléments à sauter)",
+				"cursor": "Jeton de la réponse",
+				"link": "Lien vers la page suivante"
+			},
+			"param": "Paramètre de l’URL",
+			"start": "Première valeur",
+			"cursorPath": "Emplacement du jeton dans la réponse",
+			"linkPath": "Emplacement du lien dans la réponse (vide : en-tête Link)",
+			"maxPages": "Nombre maximal de pages",
+			"guess": "L’API annonce d’autres éléments sans dire comment les demander. Vérifiez le paramètre dans sa documentation.",
+			"help": {
+				"none": "Une seule requête est envoyée. Si l’API a d’autres pages, choisissez comment les obtenir.",
+				"page": "Le numéro augmente de 1 jusqu’à une page vide.",
+				"offset": "Le nombre augmente du nombre d’éléments reçus jusqu’à une page vide.",
+				"cursor": "Le jeton de chaque réponse est envoyé dans la requête suivante, jusqu’à ce qu’il n’y en ait plus.",
+				"link": "Le lien de chaque réponse est suivi, seulement s’il reste sur le même site."
+			}
+		},
+		"errors": {
+			"param": "Saisissez le nom du paramètre.",
+			"start": "Saisissez un nombre entier, 0 ou plus.",
+			"path": "Saisissez l’emplacement du jeton, par exemple meta.next_cursor.",
+			"maxPages": "Saisissez un nombre de 1 à {{max}}."
+		},
+		"result": {
+			"title": "Résultat",
+			"excel": "Télécharger en Excel",
+			"csv": "Télécharger en CSV",
+			"json": "Ouvrir dans Excel vers JSON",
+			"preview": "Premières lignes",
+			"empty": "L’API a envoyé une liste vide.",
+			"excelFailed": "Le fichier Excel n’a pas pu être créé. Essayez le fichier CSV.",
+			"firstRows": "{{shown}} premières lignes sur {{total}}. Les fichiers les contiennent toutes.",
+			"firstColumns": "{{shown}} premières colonnes sur {{total}}. Les fichiers les contiennent toutes."
+		},
+		"warnings": {
+			"maxPages_one": "Arrêt après {{count}} page, la limite choisie. Il reste peut-être des lignes.",
+			"maxPages_other": "Arrêt après {{count}} pages, la limite choisie. Il reste peut-être des lignes.",
+			"maxItems": "Arrêt à {{max}} lignes, le maximum que cette page peut lire. Il en reste probablement.",
+			"dropped_one": "{{count}} ligne de la dernière page a été laissée de côté.",
+			"dropped_other": "{{count}} lignes de la dernière page ont été laissées de côté.",
+			"repeated": "L’API a renvoyé une page déjà envoyée, la lecture s’est donc arrêtée. S’il manque des lignes, la façon d’obtenir la page suivante est sans doute incorrecte.",
+			"aborted": "Vous avez arrêté avant la fin. Les lignes déjà lues sont ci-dessous.",
+			"total": "L’API a annoncé {{total}} éléments mais en a envoyé {{rows}}. Vérifiez qu’il ne manque rien.",
+			"repeatedIds_one": "{{count}} ligne a un id déjà présent. La liste a peut-être changé pendant la lecture.",
+			"repeatedIds_other": "{{count}} lignes ont un id déjà présent. La liste a peut-être changé pendant la lecture.",
+			"rounded_one": "{{count}} nombre est trop long pour être lu exactement : ses derniers chiffres peuvent être faux.",
+			"rounded_other": "{{count}} nombres sont trop longs pour être lus exactement : leurs derniers chiffres peuvent être faux.",
+			"cut_one": "{{count}} texte dépasse la taille d’une cellule Excel (32 767 caractères). Il est coupé dans le fichier Excel et complet dans le CSV.",
+			"cut_other": "{{count}} textes dépassent la taille d’une cellule Excel (32 767 caractères). Ils sont coupés dans le fichier Excel et complets dans le CSV.",
+			"columns_one": "{{count}} colonne ne tient pas dans une feuille Excel. Elle est seulement dans le CSV.",
+			"columns_other": "{{count}} colonnes ne tiennent pas dans une feuille Excel. Elles sont seulement dans le CSV."
+		},
+		"failure": {
+			"kept": "Les pages avant la page {{page}} sont conservées ci-dessous.",
+			"retryAfter": "L’API demande d’attendre {{minutes}} min avant de réessayer.",
+			"denied": {
+				"title": "{{host}} a refusé l’accès ({{status}})",
+				"text": "Vérifiez le jeton, le nom d’utilisateur ou les en-têtes dans Authentification et en-têtes."
+			},
+			"notFound": {
+				"title": "{{host}} n’a rien à cette adresse ({{status}})",
+				"text": "Vérifiez le chemin de l’URL."
+			},
+			"tooMany": {
+				"title": "{{host}} reçoit trop de requêtes ({{status}})",
+				"text": "Plusieurs essais ont été refusés. Patientez un peu, puis réessayez."
+			},
+			"server": {
+				"title": "{{host}} a rencontré un problème ({{status}})",
+				"text": "L’erreur vient de l’API. Réessayez plus tard."
+			},
+			"status": {
+				"title": "{{host}} a refusé la requête ({{status}})",
+				"text": "Vérifiez les paramètres de l’URL et la façon d’obtenir la page suivante."
+			},
+			"redirect": {
+				"title": "{{host}} redirige vers une autre adresse ({{status}})",
+				"text": "Les redirections ne sont pas suivies, pour protéger vos identifiants. Saisissez l’adresse finale."
+			},
+			"truncated": {
+				"title": "Cette page est trop grande",
+				"text": "Le serveur XLSX lit 5 Mo par page au maximum. Demandez moins d’éléments par page à l’API, ou envoyez depuis ce navigateur."
+			},
+			"notJson": {
+				"title": "La réponse n’est pas du JSON",
+				"text": "L’URL mène peut-être à une page web au lieu de l’API."
+			},
+			"noList": {
+				"title": "Aucune liste dans la réponse",
+				"text": "La réponse ne contient pas de liste d’objets. Vérifiez que l’URL renvoie plusieurs éléments, pas un seul."
+			},
+			"otherOrigin": {
+				"title": "La page suivante est sur un autre site",
+				"text": "La lecture s’est arrêtée pour que vos identifiants ne soient envoyés qu’à {{host}}. Essayez une autre façon d’obtenir la page suivante."
+			},
+			"badNextUrl": {
+				"title": "Le lien vers la page suivante est inutilisable",
+				"text": "Ce n’est pas une adresse http ou https. Vérifiez l’emplacement du lien dans la réponse."
+			},
+			"badCursor": {
+				"title": "Le jeton est inutilisable",
+				"text": "L’emplacement saisi contient un objet ou une liste. Saisissez l’emplacement du jeton lui-même."
+			}
+		}
+	},
+	"combine": {
+		"title": "Combiner des tableaux",
+		"text": "Mettez plusieurs fichiers bout à bout, ou ajoutez des colonnes d’une deuxième feuille. Les fichiers sont lus dans votre navigateur et ne sont jamais envoyés.",
+		"more_one": "et {{count}} autre",
+		"more_other": "et {{count}} autres",
+		"modes": {
+			"legend": "Que voulez-vous faire ?",
+			"stack": "Empiler des fichiers",
+			"stackHint": "Douze fichiers mensuels, ou plusieurs feuilles, deviennent un seul tableau.",
+			"match": "Rapprocher deux feuilles",
+			"matchHint": "Ajoutez les colonnes d’une deuxième feuille grâce à une colonne commune, comme RECHERCHEV sans la formule."
+		},
+		"stack": {
+			"files": "Fichiers à empiler",
+			"choose": "Choisir des fichiers",
+			"addFiles": "Ajouter des fichiers",
+			"drop": "ou déposez-les ici",
+			"clear": "Tout retirer",
+			"alreadyAdded": "{{name}} est déjà dans la liste. Il n’a pas été ajouté une deuxième fois.",
+			"emptySheet": "aucune ligne",
+			"headerRowOf": "Ligne des en-têtes de {{name}}",
+			"up": "Monter {{name}}",
+			"down": "Descendre {{name}}",
+			"remove": "Retirer {{name}}",
+			"moved": "{{name}} est maintenant en position {{position}} sur {{total}}.",
+			"otherSheets_one": "{{count}} autre feuille est disponible. Cochez-la pour l’ajouter.",
+			"otherSheets_other": "{{count}} autres feuilles sont disponibles. Cochez celles à ajouter.",
+			"tickAll": "Cocher toutes les feuilles",
+			"addSource": "Ajouter une colonne qui indique d’où vient chaque ligne",
+			"sourceColumn": "Nom de la colonne",
+			"sourceDefault": "Source",
+			"nothingTicked": "Cochez au moins une feuille pour voir le résultat.",
+			"oneOnly": "Une seule feuille est cochée. Ajoutez-en une autre pour les empiler.",
+			"uneven_one": "{{count}} colonne n’est pas dans toutes les feuilles. Vérifiez que son en-tête n’a pas été renommé :",
+			"uneven_other": "{{count}} colonnes ne sont pas dans toutes les feuilles. Vérifiez qu’un en-tête n’a pas été renommé :",
+			"rowsAdded_one": "{{count}} ligne ajoutée",
+			"rowsAdded_other": "{{count}} lignes ajoutées",
+			"missing": "Absentes de cette feuille, laissées vides :",
+			"only": "Seulement dans cette feuille :",
+			"respelled": "Écrites autrement, traitées comme la même colonne :",
+			"rule": "Les colonnes sont associées par leur nom. Les majuscules, les accents et les espaces autour du nom ne comptent pas."
+		},
+		"match": {
+			"left": "Feuille principale",
+			"right": "Feuille contenant les colonnes à ajouter",
+			"keys": "Colonne commune",
+			"keysHint": "La colonne qui désigne la même chose dans les deux feuilles, par exemple un numéro de client.",
+			"leftKey": "Dans la feuille principale",
+			"rightKey": "Dans la deuxième feuille",
+			"chooseColumn": "Choisir une colonne",
+			"noKeys": "Choisissez la colonne commune dans les deux feuilles pour voir le résultat.",
+			"columns": "Colonnes à ajouter",
+			"all": "Tout cocher",
+			"none": "Tout décocher",
+			"noColumns": "Aucune colonne n’est cochée : rien n’est ajouté à la feuille principale.",
+			"options": "Options",
+			"keepAll": "Garder les lignes sans correspondance",
+			"ignoreCase": "Ignorer les majuscules",
+			"rule": "Le nombre 1 et le texte « 1 » correspondent, et les espaces autour d’une valeur sont ignorés. « 007 » et « 7 » sont différents. Les cellules vides ne correspondent jamais.",
+			"matched_one": "{{count}} ligne a une correspondance.",
+			"matched_other": "{{count}} lignes ont une correspondance.",
+			"unmatched_one": "{{count}} ligne n’a pas de correspondance dans la deuxième feuille. Valeur introuvable :",
+			"unmatched_other": "{{count}} lignes n’ont pas de correspondance dans la deuxième feuille. Valeurs introuvables, par exemple :",
+			"blankKeys_one": "{{count}} ligne a une colonne commune vide et ne peut pas être rapprochée.",
+			"blankKeys_other": "{{count}} lignes ont une colonne commune vide et ne peuvent pas être rapprochées.",
+			"dropped_one": "{{count}} ligne sans correspondance est absente du résultat.",
+			"dropped_other": "{{count}} lignes sans correspondance sont absentes du résultat.",
+			"duplicateKeys_one": "{{count}} valeur est présente plusieurs fois dans la deuxième feuille. Sa première ligne a été utilisée :",
+			"duplicateKeys_other": "{{count}} valeurs sont présentes plusieurs fois dans la deuxième feuille. La première ligne de chacune a été utilisée :",
+			"unusedRight_one": "{{count}} ligne de la deuxième feuille ne correspond à rien dans la feuille principale.",
+			"unusedRight_other": "{{count}} lignes de la deuxième feuille ne correspondent à rien dans la feuille principale.",
+			"renamed": "Renommées, car la feuille principale a déjà une colonne de ce nom :"
+		},
+		"result": {
+			"title": "Résultat",
+			"excel": "Télécharger en Excel",
+			"csv": "Télécharger en CSV",
+			"json": "Ouvrir dans Excel vers JSON",
+			"preview": "Aperçu du résultat",
+			"empty": "Le résultat ne contient aucune ligne.",
+			"firstRows": "{{shown}} premières lignes affichées sur {{total}}.",
+			"firstColumns": "{{shown}} premières colonnes affichées sur {{total}}.",
+			"tooBig": "Ce tableau est trop grand pour une feuille Excel (1 048 576 lignes et 16 384 colonnes au maximum). Téléchargez-le en CSV.",
+			"excelFailed": "Le fichier Excel n’a pas pu être créé. Le tableau est peut-être trop grand, ou une cellule contient trop de texte. Téléchargez-le en CSV."
+		}
+	},
+	"compare": {
+		"title": "Comparer deux fichiers",
+		"text": "Voyez les lignes ajoutées, supprimées ou modifiées entre deux versions d’un fichier, et exportez seulement les changements. Les fichiers restent dans votre navigateur.",
+		"sample": "Essayer avec des fichiers d’exemple",
+		"before": "Avant",
+		"after": "Après",
+		"swap": "Inverser",
+		"missingFile": "Ouvrez le second fichier pour comparer.",
+		"noSharedColumn": "Ces deux fichiers n’ont aucun nom de colonne en commun. Vérifiez la feuille et la ligne d’en-tête de chaque fichier.",
+		"key": {
+			"legend": "Colonnes qui identifient une ligne",
+			"hint": "Les lignes qui ont les mêmes valeurs ici sont le même enregistrement dans les deux fichiers.",
+			"required": "Choisissez au moins une colonne.",
+			"notFound": "Aucune colonne n’identifie les lignes à elle seule. Choisissez une ou plusieurs colonnes.",
+			"unique": "Aucun doublon ni clé vide dans les deux fichiers.",
+			"duplicatesBefore_one": "Avant : {{count}} ligne a une clé en double.",
+			"duplicatesBefore_other": "Avant : {{count}} lignes ont une clé en double.",
+			"duplicatesAfter_one": "Après : {{count}} ligne a une clé en double.",
+			"duplicatesAfter_other": "Après : {{count}} lignes ont une clé en double.",
+			"duplicatesRule": "Les lignes de même clé sont associées par contenu identique, puis dans l’ordre. Vérifiez-les, ou ajoutez une colonne à la clé.",
+			"blankBefore_one": "Avant : {{count}} ligne a une clé vide.",
+			"blankBefore_other": "Avant : {{count}} lignes ont une clé vide.",
+			"blankAfter_one": "Après : {{count}} ligne a une clé vide.",
+			"blankAfter_other": "Après : {{count}} lignes ont une clé vide.",
+			"blankRule": "Une ligne à clé vide est inchangée si l’autre fichier contient la même ligne. Sinon, elle est ajoutée ou supprimée."
+		},
+		"options": {
+			"title": "Comment comparer",
+			"ignoreCase": "Ignorer les majuscules et minuscules",
+			"ignoreColumns": "Colonnes à ignorer",
+			"ignoreColumnsHint": "Une différence dans ces colonnes ne compte pas comme un changement.",
+			"rules": "L’ordre des lignes et des colonnes et les espaces autour d’une valeur ne comptent pas. Le nombre 1 et le texte « 1 » sont égaux, « 007 » et 7 ne le sont pas."
+		},
+		"result": {
+			"title": "Différences",
+			"added": "Ajoutées",
+			"removed": "Supprimées",
+			"changed": "Modifiées",
+			"unchanged_one": "{{count}} ligne inchangée.",
+			"unchanged_other": "{{count}} lignes inchangées.",
+			"identical": "Aucune différence : les deux fichiers contiennent les mêmes données.",
+			"sameRows": "Aucune différence dans les colonnes comparées.",
+			"columnsAdded_one": "Colonne présente seulement dans le fichier « Après », non comparée : {{names}}",
+			"columnsAdded_other": "{{count}} colonnes présentes seulement dans le fichier « Après », non comparées : {{names}}",
+			"columnsRemoved_one": "Colonne présente seulement dans le fichier « Avant », non comparée : {{names}}",
+			"columnsRemoved_other": "{{count}} colonnes présentes seulement dans le fichier « Avant », non comparées : {{names}}"
+		},
+		"actions": {
+			"download": "Télécharger les changements (Excel)",
+			"openJson": "Convertir les lignes ajoutées et modifiées en JSON",
+			"openJsonHint_one": "{{count}} ligne, avec ses nouvelles valeurs",
+			"openJsonHint_other": "{{count}} lignes, avec leurs nouvelles valeurs"
+		},
+		"table": {
+			"label": "Lignes différentes",
+			"check": "À vérifier",
+			"duplicateKey": "Clé en double",
+			"blankKey": "Clé vide",
+			"empty": "vide",
+			"old": "Ancienne valeur :",
+			"new": "Nouvelle valeur :",
+			"compact": "Afficher seulement la clé et les colonnes modifiées",
+			"noneAdded": "Aucune ligne ajoutée.",
+			"noneRemoved": "Aucune ligne supprimée.",
+			"noneChanged": "Aucune ligne modifiée.",
+			"previous": "Précédent",
+			"next": "Suivant",
+			"range": "Lignes {{from}} à {{to}} sur {{total}}"
+		},
+		"excel": {
+			"changedColumns": "Colonnes modifiées",
+			"before": "{{name}} (avant)",
+			"after": "{{name}} (après)",
+			"file": "Fichier",
+			"reason": "Raison"
+		}
+	},
+	"lists": {
+		"toggle": "Une entrée par ligne",
+		"toggleLabel": "Une entrée par ligne : {{key}}",
+		"toggleHelp": "Plusieurs lignes forment un seul objet, et chaque ligne ajoute une entrée à cette liste.",
+		"group": "Regrouper en liste",
+		"identify": "Même objet si la valeur est égale",
+		"identifyLabel": "Même objet si la valeur est égale : {{key}}",
+		"sameKeys": "Les lignes qui ont la même valeur pour {{keys}} deviennent un seul objet.",
+		"sameAll": "Les lignes dont toutes les clés hors de la liste sont égales deviennent un seul objet. Utilisez le symbole de clé pour choisir celles qui comptent.",
+		"sameNone": "Aucune clé hors de la liste n’indique quelles lignes vont ensemble : chaque ligne reste un objet à part. Sortez de la liste une clé comme un numéro de commande.",
+		"result": "{{objects}} à partir de {{rows}}.",
+		"objects_one": "{{count}} objet",
+		"objects_other": "{{count}} objets",
+		"blank_one": "{{count}} ligne n’a aucune valeur à comparer. Elle n’est pas fusionnée.",
+		"blank_other": "{{count}} lignes n’ont aucune valeur à comparer. Elles ne sont pas fusionnées.",
+		"conflict_one": "{{count}} objet a plusieurs valeurs ici. Seule la première est gardée.",
+		"conflict_other": "{{count}} objets ont plusieurs valeurs ici. Seule la première est gardée."
+	},
+	"match": {
+		"open": "Suivre un format",
+		"title": "Suivre un format",
+		"text": "Collez un exemple du JSON attendu. Les colonnes de votre feuille sont associées à ses clés, dans votre navigateur. Vous vérifiez le résultat avant de l’appliquer.",
+		"example": "Exemple du JSON attendu",
+		"templates": "Ou partir d’un modèle",
+		"next": "Associer les colonnes",
+		"back": "Revenir à l’exemple",
+		"apply": "Appliquer cette structure",
+		"checkTitle": "Vérifier les colonnes associées",
+		"key": "Clé JSON",
+		"column": "Colonne",
+		"sample": "Première valeur",
+		"columnFor": "Colonne pour {{key}}",
+		"none": "Aucune colonne",
+		"usedBy": "{{column}} (utilisée par {{key}})",
+		"notFilled": "Non remplie",
+		"emptyColumn": "colonne vide",
+		"misfit": "À vérifier : la plupart des valeurs ne correspondent pas au type « {{type}} ».",
+		"single": "Votre exemple est un seul enregistrement. Le résultat est une liste d’enregistrements de cette forme.",
+		"wrapper": {
+			"title": "Que contient la liste « {{key}} » ?",
+			"on": "Tous les enregistrements",
+			"off": "Une liste propre à chaque enregistrement"
+		},
+		"reasons": {
+			"close": "À vérifier : les noms sont seulement proches.",
+			"shared": "À vérifier : plusieurs clés portent ce nom.",
+			"tie": "À vérifier : une autre colonne convient aussi.",
+			"type": "À vérifier : les valeurs ne ressemblent pas à ce que cette clé attend.",
+			"values": "À vérifier : trouvée d’après ses valeurs, pas son nom."
+		},
+		"errors": {
+			"json": "Ce JSON n’est pas valide. Vérifiez les guillemets, les virgules et les crochets.",
+			"jsonAt": "Ce JSON n’est pas valide : vérifiez la ligne {{line}}, colonne {{column}}.",
+			"notObjects": "L’exemple doit être un objet ou une liste d’objets.",
+			"noKeys": "L’exemple ne contient aucune clé à remplir."
+		},
+		"unsupported": {
+			"title_one": "{{count}} clé de l’exemple est laissée de côté :",
+			"title_other": "{{count}} clés de l’exemple sont laissées de côté :",
+			"more_one": "et {{count}} autre",
+			"more_other": "et {{count}} autres",
+			"nestedList": "une liste dans une autre liste",
+			"valueList": "une liste de valeurs simples",
+			"emptyList": "une liste vide : ses clés sont inconnues",
+			"emptyObject": "un objet vide : ses clés sont inconnues",
+			"mixed": "des valeurs de natures différentes dans l’exemple",
+			"emptyKey": "une clé sans nom",
+			"outside": "en dehors de la liste des enregistrements"
+		},
+		"summary": {
+			"filled_one": "{{count}} clé remplie sur {{total}}",
+			"filled_other": "{{count}} clés remplies sur {{total}}",
+			"doubtful_one": "{{count}} à vérifier",
+			"doubtful_other": "{{count}} à vérifier",
+			"missing_one": "{{count}} non remplie",
+			"missing_other": "{{count}} non remplies"
+		},
+		"more_one": "Afficher {{count}} clé de plus",
+		"more_other": "Afficher plus de clés ({{count}} restantes)",
+		"unused_one": "{{count}} colonne n’est pas utilisée. Elle reste dans la structure, désactivée.",
+		"unused_other": "{{count}} colonnes ne sont pas utilisées. Elles restent dans la structure, désactivées.",
+		"checks_one": "Ce modèle ajoute aussi {{count}} contrôle sur vos données.",
+		"checks_other": "Ce modèle ajoute aussi {{count}} contrôles sur vos données."
+	},
+	"templates": {
+		"contacts": {
+			"name": "Contacts",
+			"text": "Des personnes, leur société et leur adresse, pour un CRM"
+		},
+		"shopifyProducts": {
+			"name": "Produits Shopify",
+			"text": "Les noms de colonnes du fichier produits de Shopify"
+		},
+		"invoices": {
+			"name": "Factures avec lignes",
+			"text": "Une facture, son client et ses lignes"
+		},
+		"orders": {
+			"name": "Commandes avec articles",
+			"text": "Une commande, son client et ses produits"
+		},
+		"employees": {
+			"name": "Employés",
+			"text": "Poste, service, date d’embauche et salaire"
+		}
+	},
+	"clean": {
+		"title": "Nettoyer les données",
+		"intro": "Les étapes s’exécutent dans cet ordre, sur cette page seulement : votre fichier n’est pas modifié. Elles sont enregistrées avec la structure et peuvent servir pour le prochain fichier.",
+		"add": "Ajouter une étape",
+		"full": "Pas plus de {{max}} étapes.",
+		"remove": "Supprimer",
+		"column": "Colonne",
+		"columns": "Colonnes",
+		"compare": "Comparer les lignes sur",
+		"every": "Toutes les colonnes",
+		"wholeRow": "La ligne entière",
+		"choose": "Choisir une colonne",
+		"chooseFirst": "Choisissez une colonne pour commencer.",
+		"notInFile": "{{name}} (absente de ce fichier)",
+		"missing_one": "Cette colonne n’est pas dans le fichier : {{names}}.",
+		"missing_other": "Ces colonnes ne sont pas dans le fichier : {{names}}.",
+		"missingMask": "Rien n’y a été masqué. Si la colonne porte un autre nom dans ce fichier, ses valeurs sont toujours visibles.",
+		"missingDedupe": "Aucune ligne n’a été supprimée.",
+		"loose": "Ignorer les majuscules et les espaces autour des valeurs",
+		"types": {
+			"trim": {
+				"title": "Enlever les espaces en trop",
+				"hint": "Espaces autour du texte, espaces doubles et caractères invisibles. Les retours à la ligne sont gardés."
+			},
+			"case": {
+				"title": "Changer la casse",
+				"hint": "Majuscules, minuscules ou une majuscule à chaque mot."
+			},
+			"replace": {
+				"title": "Rechercher et remplacer",
+				"hint": "Remplace un texte par un autre dans les cellules."
+			},
+			"fillDown": {
+				"title": "Remplir les cellules vides",
+				"hint": "Une cellule vide prend la valeur du dessus, pour les feuilles où une valeur répétée n’est écrite qu’une fois."
+			},
+			"date": {
+				"title": "Convertir les dates",
+				"hint": "Les dates deviennent 2024-03-01. Avec une année à deux chiffres, 00 à 29 donne 2000 à 2029 et 30 à 99 donne 1930 à 1999. Les dates affichées comme un nombre Excel sont aussi converties."
+			},
+			"phone": {
+				"title": "Convertir les téléphones",
+				"hint": "Les numéros passent au format international, comme +212612345678. Le pays sert quand un numéro n’a pas d’indicatif."
+			},
+			"split": {
+				"title": "Découper une colonne",
+				"hint": "Répartit le texte dans de nouvelles colonnes, ajoutées à la fin. La dernière prend le reste. La colonne d’origine est gardée."
+			},
+			"dedupe": {
+				"title": "Supprimer les doublons",
+				"hint": "Garde la première des lignes identiques. Le nombre 1 et le texte « 1 » sont différents, et les lignes sans rien à comparer sont gardées."
+			},
+			"mask": {
+				"title": "Masquer des données personnelles",
+				"hint": "Masque les valeurs avant de partager le résultat. Ce n’est pas une anonymisation certifiée : d’autres colonnes et votre fichier peuvent encore identifier des personnes."
+			}
+		},
+		"case": {
+			"label": "Écrire en",
+			"upper": "MAJUSCULES",
+			"lower": "minuscules",
+			"title": "Une Majuscule À Chaque Mot"
+		},
+		"replace": {
+			"find": "Rechercher",
+			"by": "Remplacer par",
+			"nothing": "rien",
+			"matchCase": "Respecter les majuscules",
+			"wholeCell": "Cellule entière seulement",
+			"empty": "Saisissez le texte à rechercher."
+		},
+		"date": {
+			"label": "Les dates sont écrites",
+			"dmy": "jour / mois / année",
+			"mdy": "mois / jour / année",
+			"ymd": "année / mois / jour"
+		},
+		"phone": {
+			"label": "Pays"
+		},
+		"mask": {
+			"label": "Laisser visible",
+			"name": "Les initiales : A. B.",
+			"email": "La première lettre et le domaine : a***@atlas.ma",
+			"phone": "Les 2 derniers chiffres : ***78",
+			"full": "Rien : ***"
+		},
+		"split": {
+			"label": "Séparateur",
+			"space": "Espace",
+			"comma": "Virgule ,",
+			"semicolon": "Point-virgule ;",
+			"dash": "Tiret -",
+			"slash": "Barre oblique /",
+			"line": "Retour à la ligne",
+			"other": "Autre",
+			"custom": "Texte entre les parties",
+			"empty": "Saisissez le texte qui sépare les parties.",
+			"into": "Nouvelles colonnes",
+			"part": "Nom de la nouvelle colonne {{number}}",
+			"more": "Ajouter une colonne",
+			"less": "Enlever la dernière"
+		},
+		"result": {
+			"none": "Rien à changer.",
+			"changed_one": "{{count}} cellule modifiée",
+			"changed_other": "{{count}} cellules modifiées",
+			"split_one": "{{count}} cellule découpée",
+			"split_other": "{{count}} cellules découpées",
+			"removed_one": "{{count}} ligne supprimée",
+			"removed_other": "{{count}} lignes supprimées"
+		},
+		"failed": {
+			"date_one": "{{count}} valeur n’est pas une date dans cet ordre, laissée telle quelle",
+			"date_other": "{{count}} valeurs ne sont pas des dates dans cet ordre, laissées telles quelles",
+			"phone_one": "{{count}} valeur n’est pas un numéro clair, laissée telle quelle",
+			"phone_other": "{{count}} valeurs ne sont pas des numéros clairs, laissées telles quelles",
+			"replace_one": "{{count}} cellule serait trop longue, laissée telle quelle",
+			"replace_other": "{{count}} cellules seraient trop longues, laissées telles quelles",
+			"split_one": "{{count}} cellule sans le séparateur, copiée dans la première nouvelle colonne",
+			"split_other": "{{count}} cellules sans le séparateur, copiées dans la première nouvelle colonne",
+			"mask_one": "{{count}} valeur a un autre format, masquée entièrement",
+			"mask_other": "{{count}} valeurs ont un autre format, masquées entièrement"
+		}
+	},
+	"checks": {
+		"title": "Vérifier les données",
+		"intro": "Les contrôles portent sur les données nettoyées. Une cellule vide n’est un problème que pour « Doit être rempli ».",
+		"add": "Ajouter un contrôle",
+		"full": "Pas plus de {{max}} contrôles.",
+		"suggested": "Suggestions pour cette feuille :",
+		"badRows_one": "{{count}} ligne avec un problème sur {{total}}",
+		"badRows_other": "{{count}} lignes avec un problème sur {{total}}",
+		"allFine": "Aucun problème trouvé",
+		"count_one": "{{count}} cellule avec un problème",
+		"count_other": "{{count}} cellules avec un problème",
+		"fine": "Aucun problème",
+		"only": "Afficher seulement les lignes avec un problème",
+		"download": "Télécharger avec les problèmes",
+		"downloadHint": "Un fichier Excel avec toutes les lignes, une première colonne qui liste les problèmes et un commentaire sur les {{max}} premières cellules avec un problème.",
+		"types": {
+			"required": {
+				"title": "Doit être rempli",
+				"hint": "Aucune cellule vide."
+			},
+			"unique": {
+				"title": "Aucune valeur répétée",
+				"hint": "Toutes les copies sont listées, la première aussi. Le nombre 1 et le texte « 1 » sont différents."
+			},
+			"email": {
+				"title": "Adresse e-mail",
+				"hint": "Écrite comme nom@domaine.com. Nous ne vérifions pas que l’adresse existe."
+			},
+			"phone": {
+				"title": "Numéro de téléphone",
+				"hint": "8 à 15 chiffres, avec ou sans indicatif de pays."
+			},
+			"number": {
+				"title": "Nombre",
+				"hint": "Un nombre, avec un minimum et un maximum si vous voulez."
+			},
+			"date": {
+				"title": "Date",
+				"hint": "Un jour réel écrit 2024-03-01. Utilisez l’étape « Convertir les dates » pour les autres formats."
+			},
+			"oneOf": {
+				"title": "Valeur d’une liste",
+				"hint": "Seules les valeurs que vous listez sont acceptées."
+			},
+			"length": {
+				"title": "Longueur du texte",
+				"hint": "Le nombre de caractères."
+			}
+		},
+		"min": "Minimum",
+		"max": "Maximum",
+		"from": "Du",
+		"to": "Au",
+		"minLength": "Au moins (caractères)",
+		"maxLength": "Au plus (caractères)",
+		"reversed": "La première limite est au-dessus de la seconde : aucune valeur ne peut être acceptée.",
+		"values": "Valeurs acceptées, une par ligne",
+		"noValues": "Saisissez les valeurs acceptées.",
+		"noLength": "Saisissez au moins une limite.",
+		"tooManyValues": "Pas plus de {{max}} valeurs de {{length}} caractères chacune. La liste n’a pas été enregistrée.",
+		"problem": {
+			"required": "Cellule vide.",
+			"unique": "Valeur répétée.",
+			"email": "Pas une adresse e-mail.",
+			"phone": "Pas un numéro de téléphone.",
+			"number": "Pas un nombre.",
+			"numberMin": "Pas un nombre de {{min}} ou plus.",
+			"numberMax": "Pas un nombre de {{max}} ou moins.",
+			"numberRange": "Pas un nombre de {{min}} à {{max}}.",
+			"date": "Pas une date.",
+			"dateMin": "Pas une date à partir du {{min}}.",
+			"dateMax": "Pas une date jusqu’au {{max}}.",
+			"dateRange": "Pas une date du {{min}} au {{max}}.",
+			"oneOf": "Absent de la liste des valeurs acceptées.",
+			"length": "Mauvaise longueur.",
+			"lengthMin": "Moins de {{min}} caractères.",
+			"lengthMax": "Plus de {{max}} caractères.",
+			"lengthRange": "Longueur hors de {{min}} à {{max}} caractères."
+		},
+		"problemsColumn": "Problèmes",
+		"fileSuffix": "problemes"
+	},
+	"share": {
+		"shareNamed": "Partager {{name}}",
+		"shared": "Partagée",
+		"note": "Toute personne qui a le lien peut voir le nom, les noms de colonnes, les clés et les règles de cette structure, y compris les mots saisis dans ses règles. Aucune donnée de vos fichiers n’est partagée. Le lien donne toujours la dernière version enregistrée.",
+		"create": "Créer le lien",
+		"link": "Lien à partager",
+		"copy": "Copier",
+		"copied": "Lien copié.",
+		"stop": "Arrêter le partage",
+		"stopQuestion": "Le lien ne fonctionnera plus pour personne.",
+		"stopped": "Le partage est arrêté. L’ancien lien ne fonctionne plus.",
+		"loading": "Ouverture de la structure partagée…",
+		"ready": "La structure {{name}} est prête. Ouvrez votre fichier pour l’appliquer. Votre fichier reste dans votre navigateur.",
+		"readyOpenFile": "La structure {{name}} est prête.",
+		"applyNow": "Appliquer à ce fichier",
+		"stopApplying": "Ne pas l’appliquer aux prochains fichiers",
+		"retry": "Réessayer",
+		"errors": {
+			"gone": "Ce lien ne fonctionne plus. Demandez-en un nouveau à la personne qui vous l’a envoyé.",
+			"busy": "Trop de liens ont été ouverts à la fois. Attendez une minute et réessayez.",
+			"invalid": "La structure de ce lien ne peut pas être utilisée sur cette page.",
+			"load": "La structure partagée n’a pas pu être chargée. Vérifiez votre connexion.",
+			"create": "Le lien n’a pas pu être créé. Réessayez.",
+			"stop": "La structure est toujours partagée : la demande a échoué. Réessayez.",
+			"copy": "Le lien n’a pas pu être copié. Il est sélectionné : copiez-le avec le clavier."
+		},
+		"replaceNote": "Elle est partagée : les personnes qui ont le lien recevront cette nouvelle version."
+	},
+	"excelFile": {
+		"cut_one": "Le fichier est téléchargé, mais {{count}} texte dépassait la taille d’une cellule Excel (32 767 caractères) et y est coupé.",
+		"cut_other": "Le fichier est téléchargé, mais {{count}} textes dépassaient la taille d’une cellule Excel (32 767 caractères) et y sont coupés.",
+		"failed": "Le fichier Excel n’a pas pu être créé : il y a trop de données pour une feuille ou pour ce navigateur."
+	},
+	"pwa": {
+		"install": "Installer l’application",
+		"ios": "Touchez le bouton Partager du navigateur, puis « Sur l’écran d’accueil ».",
+		"offline": {
+			"title": "Vous êtes hors connexion",
+			"text": "Cette page a besoin d’une connexion. Les outils qui travaillent sur vos fichiers restent disponibles."
+		}
+	},
+	"fakeData": {
+		"title": "Créer des données fictives",
+		"text": "Décrivez la structure voulue, puis téléchargez autant d’enregistrements inventés que nécessaire, en Excel, CSV ou JSON. Tout est créé dans votre navigateur.",
+		"open": {
+			"label": "Partir de",
+			"blank": "Structure vide",
+			"blankDone": "Structure vide : ajoutez vos champs.",
+			"file": "Un de mes fichiers…",
+			"fileHint": "Excel, CSV ou JSON : ses colonnes ou ses clés deviennent les champs",
+			"preset": "{{name}} : structure prête.",
+			"undo": "Reprendre la structure précédente",
+			"done_one": "{{name}} : {{count}} champ trouvé. Vérifiez son type ci-dessous.",
+			"done_other": "{{name}} : {{count}} champs trouvés. Vérifiez leurs types ci-dessous.",
+			"left_one": "{{count}} colonne a été laissée de côté : il y en a trop.",
+			"left_other": "{{count}} colonnes ont été laissées de côté : il y en a trop.",
+			"wrongFile": "{{name}} ne convient pas. Choisissez un fichier Excel, CSV ou JSON.",
+			"unreadable": "Impossible de lire {{name}}. Vérifiez qu’il n’est pas endommagé.",
+			"noFields": "Aucune colonne ni clé trouvée dans {{name}}.",
+			"use": "Utiliser cette structure",
+			"save": "Enregistrer ou rouvrir",
+			"blankText": "Champ par champ",
+			"fileText": "Excel, CSV ou JSON"
+		},
+		"presets": {
+			"customers": "Clients",
+			"products": "Produits",
+			"orders": "Commandes",
+			"employees": "Employés"
+		},
+		"fields": {
+			"title": "Structure",
+			"count_one": "{{count}} champ",
+			"count_other": "{{count}} champs",
+			"help": "Pour placer une clé dans une autre, ou dans une liste :",
+			"key": "Nom de la clé",
+			"type": "Type de {{name}}",
+			"unnamed": "champ sans nom",
+			"add": "Ajouter un champ",
+			"up": "Monter {{name}}",
+			"down": "Descendre {{name}}",
+			"remove": "Supprimer {{name}}",
+			"quick": "Ajouter en un clic",
+			"example": "Exemple :"
+		},
+		"groups": {
+			"person": "Personnes",
+			"place": "Lieux",
+			"business": "Entreprise",
+			"numbers": "Nombres et dates",
+			"codes": "Identifiants",
+			"text": "Textes et choix"
+		},
+		"types": {
+			"firstName": "Prénom",
+			"lastName": "Nom",
+			"fullName": "Nom complet",
+			"email": "E-mail",
+			"username": "Nom d’utilisateur",
+			"phone": "Téléphone",
+			"jobTitle": "Poste",
+			"department": "Service",
+			"street": "Rue et numéro",
+			"city": "Ville",
+			"zip": "Code postal",
+			"country": "Pays",
+			"countryCode": "Code du pays",
+			"company": "Entreprise",
+			"product": "Produit",
+			"currency": "Devise",
+			"url": "Adresse web",
+			"image": "Adresse d’image",
+			"integer": "Nombre entier",
+			"decimal": "Nombre décimal",
+			"boolean": "Vrai / faux",
+			"date": "Date",
+			"datetime": "Date et heure",
+			"id": "Numéro qui se suit",
+			"uuid": "Identifiant unique (UUID)",
+			"pattern": "Code (modèle)",
+			"oneOf": "Une de ces valeurs",
+			"constant": "Toujours la même valeur",
+			"word": "Mot",
+			"sentence": "Phrase",
+			"paragraph": "Paragraphe",
+			"color": "Couleur"
+		},
+		"options": {
+			"min": "Min",
+			"max": "Max",
+			"from": "Du",
+			"to": "Au",
+			"prefix": "Devant",
+			"start": "Premier numéro",
+			"pattern": "# = chiffre, ? = lettre",
+			"values": "Valeurs, séparées par des virgules",
+			"value": "Valeur",
+			"empty": "% vides",
+			"addEmpty": "En laisser vides"
+		},
+		"errors": {
+			"key": "Saisissez un nom, sans partie vide entre les points.",
+			"duplicate": "Un autre champ porte déjà ce nom.",
+			"conflict": "Ce nom sert déjà autrement : une clé ne peut pas être à la fois une valeur et un groupe ou une liste.",
+			"empty": "La part de valeurs vides va de 0 à 100.",
+			"number": "Min et max doivent être des nombres, jusqu’à 1 000 milliards.",
+			"range": "Min doit être avant max, avec une valeur possible entre les deux.",
+			"date": "Choisissez les deux dates.",
+			"start": "Le premier numéro doit être un nombre entier, comme 1 ou 001.",
+			"pattern": "Saisissez un modèle, comme REF-####.",
+			"values": "Saisissez au moins une valeur."
+		},
+		"settings": {
+			"rows": "Enregistrements",
+			"rowsError": "Saisissez un nombre entier de 1 à {{max}}.",
+			"region": "Noms et lieux",
+			"lists": "Éléments par liste",
+			"listError": "Saisissez deux nombres entiers de 0 à {{max}}, le plus petit d’abord.",
+			"again": "Autres valeurs"
+		},
+		"regions": {
+			"ma": "Maroc (français)",
+			"ar": "Maroc (arabe)",
+			"fr": "France",
+			"us": "États-Unis"
+		},
+		"result": {
+			"title": "Données",
+			"download": "Télécharger {{format}}",
+			"making": "Création du fichier…",
+			"stop": "Arrêter",
+			"view": "Aperçu",
+			"shown": "{{shown}} premiers sur {{total}}",
+			"listRows": "En Excel et CSV, un enregistrement prend une ligne par élément de ses listes.",
+			"noFields": "Nommez le champ, ou ajoutez-en un tout prêt. Ses données s’affichent ici.",
+			"wrong_one": "{{count}} champ à corriger avant de télécharger.",
+			"wrong_other": "{{count}} champs à corriger avant de télécharger.",
+			"settings": "Corrigez les réglages ci-dessus pour voir les données.",
+			"excelRows": "C’est plus de lignes qu’une feuille Excel ne peut en contenir. Demandez moins d’enregistrements, ou téléchargez en CSV ou JSON.",
+			"failed": "Le fichier n’a pas pu être créé. Demandez moins d’enregistrements et réessayez.",
+			"note": "Les personnes sont inventées, mais un numéro de téléphone peut appartenir à quelqu’un : n’appelez pas et n’envoyez pas de messages."
+		}
+	},
+	"blog": {
+		"title": "Blog",
+		"text": "Guides et nouveautés sur Excel, JSON et les API.",
+		"manage": "Gérer le blog",
+		"language": "Langue des articles",
+		"all": "Tous",
+		"none": "Pas encore d’article. Revenez bientôt.",
+		"more": "Afficher plus",
+		"back": "Tous les articles",
+		"edit": "Modifier",
+		"draftNote": "Brouillon : seuls les administrateurs voient cette page.",
+		"try": "Transformez votre tableur en JSON, gratuitement et sans compte.",
+		"status": {
+			"draft": "Brouillon",
+			"published": "Publié"
+		},
+		"admin": {
+			"title": "Articles du blog",
+			"text": "Vous pouvez écrire et publier les articles du site.",
+			"new": "Nouvel article",
+			"none": "Pas encore d’article. Écrivez le premier.",
+			"updated": "modifié le {{date}}",
+			"view": "Voir",
+			"back": "Tous les articles",
+			"deleteSure": "Supprimer définitivement",
+			"deleteError": "{{title}} n’a pas pu être supprimé. Réessayez."
+		},
+		"editor": {
+			"edit": "Modifier l’article",
+			"publish": "Publier",
+			"update": "Mettre à jour",
+			"unpublish": "Repasser en brouillon",
+			"save": "Enregistrer le brouillon",
+			"unsaved": "Modifications non enregistrées",
+			"published": "L’article est en ligne.",
+			"savedDraft": "Brouillon enregistré.",
+			"restored": "Vos modifications non enregistrées ont été reprises.",
+			"discard": "Les abandonner",
+			"title": "Titre",
+			"lang": "Langue",
+			"slug": "Adresse (créée à partir du titre si vide)",
+			"slugWarning": "les liens vers l’ancienne adresse ne marcheront plus",
+			"excerpt": "Résumé, affiché dans la liste et par les moteurs de recherche",
+			"cover": "Image de couverture",
+			"coverAdd": "Choisir une image",
+			"coverChange": "Changer l’image",
+			"coverRemove": "La retirer",
+			"content": "Texte de l’article",
+			"placeholder": "Écrivez ici…",
+			"preview": "Aperçu",
+			"uploading": "Envoi de l’image…",
+			"sample": "texte",
+			"tools": {
+				"label": "Mise en forme",
+				"title": "Titre",
+				"bold": "Gras",
+				"italic": "Italique",
+				"list": "Liste",
+				"numbers": "Liste numérotée",
+				"quote": "Citation",
+				"code": "Code",
+				"link": "Lien",
+				"image": "Image"
+			},
+			"errors": {
+				"fields": "Corrigez les champs en rouge.",
+				"changed": "Quelqu’un d’autre a modifié cet article depuis que vous l’avez ouvert. Copiez votre texte, puis rechargez la page.",
+				"signedOut": "Votre session est terminée. Connectez-vous dans un autre onglet, puis enregistrez à nouveau.",
+				"forbidden": "Votre compte ne peut plus écrire sur le blog.",
+				"notFound": "Cet article a été supprimé.",
+				"failed": "L’article n’a pas été enregistré. Vérifiez votre connexion et réessayez.",
+				"tooLarge": "Cette image est trop lourde : 3 Mo au plus.",
+				"notImage": "Choisissez une image PNG, JPEG, WebP ou GIF.",
+				"upload": "L’image n’a pas été envoyée. Réessayez."
+			},
+			"fieldErrors": {
+				"required": "Remplissez ce champ.",
+				"tooLong": "Ce texte est trop long.",
+				"invalid": "Cette valeur ne peut pas être utilisée.",
+				"taken": "Un autre article a déjà cette adresse."
+			}
 		}
 	}
 }

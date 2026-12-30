@@ -3,12 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { badRequest, getCurrentUser, unauthorized } from "@/lib/auth";
 import { jsonSize, text } from "@/lib/validate";
 
-const KINDS = ["sheet", "json"];
+const KINDS = ["sheet", "json", "fake"];
 const MAX_BYTES = 512 * 1024;
 const MAX_PER_USER = 200;
-const SELECT = { id: true, name: true, data: true, updatedAt: true };
+// shareToken: the list is only ever sent to the owner, who needs it to show the link again
+const SELECT = { id: true, name: true, data: true, updatedAt: true, shareToken: true };
 
-// GET ?kind=sheet|json -> the user's saved mappings of that kind, newest first
+// GET ?kind=sheet|json|fake -> the user's saved mappings of that kind, newest first
 export async function GET(request) {
 	const user = await getCurrentUser();
 	if (!user) return unauthorized();

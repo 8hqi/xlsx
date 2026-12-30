@@ -91,4 +91,5 @@ test("output formats", () => {
 	expect(wrapOutput(list, { root: "object", rootKey: "" })).toBe(list);
 	expect(toJsonLines(list)).toBe('{"a":1,"b":{"c":"x"}}\n{"a":2}\n');
 	expect(toCsv(list).split("\n")).toEqual(["a,b.c", "1,x", "2,"]);
+	expect(toCsv([{ id: 1234567890123, ref: "007" }])).toBe("id,ref\n1234567890123,007");
 });

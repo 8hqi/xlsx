@@ -1,0 +1,90 @@
+{
+  "name": {
+    "message": "XLSX: tables to Excel and JSON"
+  },
+  "description": {
+    "message": "Takes the tables of the page you are reading: open them in XLSX, copy them as JSON or save them as CSV."
+  },
+  "title": {
+    "message": "Tables on this page"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "reading": {
+    "message": "Reading the page…"
+  },
+  "size": {
+    "message": "Rows: $ROWS$, columns: $COLUMNS$",
+    "placeholders": {
+      "rows": {
+        "content": "$1"
+      },
+      "columns": {
+        "content": "$2"
+      }
+    }
+  },
+  "cut": {
+    "message": "(too large: only the start)"
+  },
+  "open": {
+    "message": "Open in XLSX"
+  },
+  "copyJson": {
+    "message": "Copy JSON"
+  },
+  "csv": {
+    "message": "CSV"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Not copied"
+  },
+  "none": {
+    "message": "There is no table on this page."
+  },
+  "notAllowed": {
+    "message": "Chrome does not let extensions read this page."
+  },
+  "setUp": {
+    "message": "To open tables in XLSX, first give its address in the settings."
+  },
+  "failed": {
+    "message": "$SITE$ did not answer. Check the address in the settings.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsTitle": {
+    "message": "XLSX extension"
+  },
+  "siteLabel": {
+    "message": "Address of your XLSX site"
+  },
+  "siteHelp": {
+    "message": "Tables are opened in the converter of this site. Chrome will ask you to allow it."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved. Open a page with a table and click the extension."
+  },
+  "siteInvalid": {
+    "message": "This is not a valid address."
+  },
+  "siteRefused": {
+    "message": "Without this permission, tables cannot be opened in XLSX. Copying and saving still work."
+  },
+  "privacyTitle": {
+    "message": "Your data"
+  },
+  "privacy": {
+    "message": "A page is only read when you click the extension. Its tables stay in your browser: nothing is sent to a server."
+  }
+}

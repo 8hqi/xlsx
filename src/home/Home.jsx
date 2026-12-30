@@ -3,8 +3,8 @@
 import React from 'react'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
-import LanguageSwitcher from '../Components/LanguageSwitcher'
 import { BrandMark } from '../Components/Mascot'
+import Navbar from '../Components/Navbar'
 import Story from './Story'
 import HomeDemo from './HomeDemo'
 import Climber from './Climber'
@@ -12,6 +12,20 @@ import './home.css'
 
 const READS = ['.xlsx', '.xlsm', '.xlsb', '.xls', '.xlam', '.csv', '.ods', '.json', '.sql']
 const WRITES = ['JSON', 'JSON Lines', 'CSV', 'Excel', 'PostgreSQL', 'MySQL', 'SQLite', 'SQL Server', 'Mermaid', 'PNG']
+
+// the links of the footer
+const FILE_TOOLS = [
+  ['/excel-to-json', 'nav.excelToJson'],
+  ['/combine', 'nav.combine'],
+  ['/compare', 'nav.compare'],
+  ['/api-to-excel', 'nav.apiToExcel'],
+]
+const DATA_TOOLS = [
+  ['/fake-data', 'nav.fakeData'],
+  ['/json-structure', 'nav.jsonStructure'],
+  ['/test-api', 'nav.testApi'],
+  ['/visualizer', 'nav.visualizer'],
+]
 
 const Brand = () => {
   const { t } = useTranslation()
@@ -23,36 +37,11 @@ const Brand = () => {
   )
 }
 
-const logOut = async (e) => {
-  e.preventDefault()
-  await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {})
-  window.location.href = '/'
-}
-
-const Home = ({ signedIn = false }) => {
+const Home = ({ signedIn = false, username }) => {
   const { t } = useTranslation()
-
   return (
     <div className="home">
-      <header className="home-header">
-        <Brand />
-        <nav className="home-header__nav" aria-label={t('nav.home')}>
-          <Link href="/excel-to-json">{t('nav.excelToJson')}</Link>
-          <Link href="/visualizer">{t('nav.visualizer')}</Link>
-          <Link href="/support">{t('nav.contactUs')}</Link>
-        </nav>
-        <div className="home-header__account">
-          <LanguageSwitcher />
-          {signedIn ? (
-            <a className="home-link" href="/login" onClick={logOut}>{t('nav.logout')}</a>
-          ) : (
-            <>
-              <Link className="home-link" href="/login?sign-in">{t('nav.signIn')}</Link>
-              <Link className="home-btn home-btn--small" href="/login?sign-up">{t('nav.signUp')}</Link>
-            </>
-          )}
-        </div>
-      </header>
+      <div className="home-header"><Navbar username={username} onField /></div>
 
       <main>
         <Story />
@@ -72,22 +61,38 @@ const Home = ({ signedIn = false }) => {
             <dd>{WRITES.map((f) => <span key={f} dir="ltr">{f}</span>)}</dd>
           </div>
         </dl>
-
-        <section className="closing" aria-labelledby="closing-title">
-          <div>
-            <h2 id="closing-title" className="closing__title">{t('home.closing.title')}</h2>
-            <p className="closing__text">{t('home.closing.text')}</p>
-          </div>
-          <div className="closing__actions">
-            <Link className="home-btn home-btn--light" href="/excel-to-json">{t('home.cta')}</Link>
-            {!signedIn && <Link className="home-link home-link--light" href="/login?sign-up">{t('nav.signUp')}</Link>}
-          </div>
-        </section>
       </main>
 
-      <footer className="home-footer">
-        <Brand />
-        <Link className="home-link" href="/support">{t('nav.contactUs')}</Link>
+      {/* the sloth walks along its top edge (Climber.jsx) */}
+      <footer className="closing">
+        <div>
+          <h2 className="closing__title">{t('home.closing.title')}</h2>
+          <p className="closing__text">{t('home.closing.text')}</p>
+        </div>
+        <div className="closing__actions">
+          <Link className="home-btn home-btn--light" href="/excel-to-json">{t('home.cta')}</Link>
+          {!signedIn && <Link className="home-link home-link--light" href="/login?sign-up">{t('nav.signUp')}</Link>}
+        </div>
+
+        <nav className="closing__links" aria-label={t('home.footer.label')}>
+          {[
+            [t('home.footer.files'), FILE_TOOLS],
+            [t('home.footer.data'), DATA_TOOLS],
+            [t('home.footer.site'), [signedIn ? ['/account', 'nav.account'] : ['/login', 'nav.signIn'], ['/blog', 'nav.blog'], ['/support', 'nav.contactUs']]],
+          ].map(([title, links]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {links.map(([href, key]) => <li key={href}><Link href={href}>{t(key)}</Link></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="closing__end">
+          <Brand />
+          <p>{t('home.footer.about')}</p>
+        </div>
       </footer>
 
       <Climber />

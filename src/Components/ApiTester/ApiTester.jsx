@@ -21,11 +21,11 @@ import {
   newRowId,
   normalizeUrl,
   parseJsonBody,
-  readBody,
   requestErrors,
   statusTone,
   toCurl,
 } from '../../utils/http'
+import { performRequest } from '../../utils/sendRequest'
 import BatchView from './BatchView'
 import RequestsMenu from './RequestsMenu'
 import Mascot from '../Mascot'
@@ -77,43 +77,6 @@ const useCopy = () => {
     }
   }
   return [copied, copy]
-}
-
-/**
- * Sends one request from the browser or through the XLSX server.
- * @returns {Promise<object>} { status, statusText, headers, body: { json } | { text }, size, ms }
- * @throws {{ code }} when there is no response (network, aborted, timeout, privateAddress, unauthorized...)
- */
-async function performRequest({ method, url, headers, body, via, signal }) {
-  const started = performance.now()
-  try {
-    if (via === 'server') {
-      const r = await fetch('/api/proxy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method, url, headers, body }),
-        signal,
-      })
-      const data = await r.json().catch(() => ({ error: 'unreachable' }))
-      if (r.status === 401) throw Object.assign(new Error('unauthorized'), { code: 'unauthorized' })
-      if (data.error) throw Object.assign(new Error(data.error), { code: data.error })
-      const contentType = data.headers.find(([k]) => k.toLowerCase() === 'content-type')?.[1] ?? ''
-      return { ...data, body: readBody(data.body, contentType) }
-    }
-    const r = await fetch(url, { method, headers, body, signal })
-    const raw = await r.text()
-    return {
-      status: r.status,
-      statusText: r.statusText,
-      headers: [...r.headers.entries()],
-      body: readBody(raw, r.headers.get('content-type') ?? ''),
-      size: new TextEncoder().encode(raw).length,
-      ms: performance.now() - started,
-    }
-  } catch (e) {
-    if (e.code) throw e
-    throw Object.assign(e, { code: e.name === 'AbortError' ? 'aborted' : 'network' })
-  }
 }
 
 // the keys of the request as a 3D object, top to bottom

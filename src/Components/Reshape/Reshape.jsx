@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 
 import { useTranslation } from 'react-i18next'
 import KeysPanel from '../Converter/KeysPanel'
 import MappingsMenu from '../Converter/MappingsMenu'
+import { SharedBanner, useSharedStructure } from '../Converter/SharedStructure'
 import Actions from '../Converter/Actions'
 import JsonGraph from '../Flow/JsonGraph'
 import { Tables } from '../Converter/Preview'
@@ -45,6 +46,19 @@ const SAMPLE = [
 ]
 
 const dotted = (path) => path.join('.')
+
+/** Saved structure on the items: the new keys, and the report of what did not match. */
+const applyStructure = (data, items, inferred) => {
+  const { nodes, added } = applyJsonMapping(data, inferred)
+  const counts = presence(items, nodes)
+  const missing = []
+  const visit = (list, prefix) => list.forEach((n) => {
+    if (n.kind === 'group') visit(n.children, [...prefix, n.key])
+    else if (n.kind === 'field' && counts.get(n.id) === 0) missing.push(dotted([...prefix, n.key]))
+  })
+  visit(nodes, [])
+  return { nodes, added, missing }
+}
 
 // ------------------------------------------------------------------ empty state
 
@@ -213,8 +227,13 @@ const Reshape = () => {
   const [dragging, setDragging] = useState(false)
   const dragDepth = useRef(0)
   const fileInput = useRef(null)
+  const [applied, setApplied] = useState(null)
+  const shared = useSharedStructure('json')
+  const { markApplied } = shared
+  const sharedData = shared.data
+  const sharedName = shared.name
 
-  const load = useCallback((text, fileName) => {
+  const load = useCallback((text, fileName, { sample = false } = {}) => {
     const parsed = parseJsonBody(text)
     if (!parsed.ok || parsed.value === undefined) {
       setError(parsed.line
@@ -225,12 +244,23 @@ const Reshape = () => {
     const input = normalizeInput(parsed.value)
     if (input.error) { setError(t(`reshape.errors.${input.error}`)); return }
     const shape = inferShape(input.items)
-    setWork({ fileName, items: input.items, single: input.single, shape, initial: shape, missing: 'omit' })
-    setHistory([])
+    const next = { fileName, items: input.items, single: input.single, shape, initial: shape, missing: 'omit' }
+    if (sharedData && !sample) {
+      // opened from a link: the structure goes on every file; undo gives the plain keys back
+      const { nodes, added, missing } = applyStructure(sharedData, input.items, shape)
+      setWork({ ...next, ...sharedData.options, shape: nodes })
+      setHistory([shape])
+      setApplied({ name: sharedName, missing, added, shared: true })
+      markApplied()
+    } else {
+      setWork(next)
+      setHistory([])
+      setApplied(null)
+    }
     setSelected(new Set())
     setError('')
     setNotice('')
-  }, [setWork, t])
+  }, [setWork, t, sharedData, sharedName, markApplied])
 
   const openFile = useCallback((file) => {
     if (!/\.json$/i.test(file.name)) {
@@ -249,21 +279,13 @@ const Reshape = () => {
     () => (work ? typeIssues((field) => work.items.map((item) => getPath(item, field.source)).filter((v) => v !== undefined), work.shape) : new Map()),
     [work?.items, work?.shape] // eslint-disable-line react-hooks/exhaustive-deps
   )
-  const [applied, setApplied] = useState(null)
-
-  const applySaved = (data, name) => {
-    const { nodes, added } = applyJsonMapping(data, inferShape(work.items))
+  const applySaved = (data, name, fromLink = false) => {
+    const { nodes, added, missing } = applyStructure(data, work.items, inferShape(work.items))
     commit(nodes)
     setWork((w) => ({ ...w, missing: data.options?.missing ?? w.missing, output: data.options?.output ?? w.output }))
     setSelected(new Set())
-    const counts = presence(work.items, nodes)
-    const absent = []
-    const visit = (list, prefix) => list.forEach((n) => {
-      if (n.kind === 'group') visit(n.children, [...prefix, n.key])
-      else if (n.kind === 'field' && counts.get(n.id) === 0) absent.push([...prefix, n.key].join('.'))
-    })
-    visit(nodes, [])
-    setApplied({ name, missing: absent, added })
+    setApplied({ name, missing, added, shared: fromLink })
+    if (fromLink) markApplied()
   }
   const hasFields = shape ? includedCount(shape) > 0 : false
 
@@ -395,8 +417,12 @@ const Reshape = () => {
     <main className={`field cv cv--field rs${work ? '' : ' rs--empty'}${dragging ? ' is-dragging' : ''}`} {...dropHandlers}>
       {dragging && <div className="cv-dropveil" aria-hidden="true"><span>{t('converter.empty.dropHere')}</span></div>}
 
+      {(!work || shared.pending || shared.status === 'error') && (
+        <SharedBanner shared={shared} onApply={work ? () => applySaved(shared.data, shared.name, true) : undefined} />
+      )}
+
       {!work
-        ? <OpenJson onText={load} onSample={() => load(JSON.stringify(SAMPLE), 'orders-sample.json')} error={error} setError={setError} />
+        ? <OpenJson onText={load} onSample={() => load(JSON.stringify(SAMPLE), 'orders-sample.json', { sample: true })} error={error} setError={setError} />
         : <>
           <header className="cv-bar">
             <div className="cv-file">
@@ -443,7 +469,12 @@ const Reshape = () => {
                 {applied.missing.length > 0 && <> {t('mappings.missingKeys', { count: applied.missing.length, names: applied.missing.join(', ') })}</>}
                 {applied.added.length > 0 && <> {t('mappings.addedKeys', { count: applied.added.length, names: applied.added.join(', ') })}</>}
               </span>
-              <button type="button" className="cv-link" onClick={() => setApplied(null)}>{t('mappings.dismiss')}</button>
+              <span className="sh-banner__actions">
+                {applied.shared && shared.status === 'ready' && (
+                  <button type="button" className="cv-link" onClick={() => { shared.dismiss(); setApplied(null) }}>{t('share.stopApplying')}</button>
+                )}
+                <button type="button" className="cv-link" onClick={() => setApplied(null)}>{t('mappings.dismiss')}</button>
+              </span>
             </div>
           )}
 

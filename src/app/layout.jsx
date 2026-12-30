@@ -6,7 +6,11 @@ import "./globals.css";
 export const metadata = {
 	title: "Excel → JSON",
 	description: "Convert Excel files to JSON, reshape the JSON, test it against an API and visualize it.",
+	appleWebApp: { capable: true, title: "XLSX" },
 };
+
+// color of the bar of the phone around the page
+export const viewport = { themeColor: "#b7c4ff" };
 
 export default async function RootLayout({ children }) {
 	const lang = resolveLanguage(

@@ -19,6 +19,7 @@ export const publicUser = (user) => ({
 	username: user.username,
 	email: user.email,
 	createdAt: user.createdAt,
+	role: user.role,
 	hasPassword: Boolean(user.password), // false for an account created with Google
 });
 

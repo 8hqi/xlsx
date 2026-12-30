@@ -1,0 +1,90 @@
+{
+  "name": {
+    "message": "XLSX: من الجداول إلى Excel وJSON"
+  },
+  "description": {
+    "message": "يأخذ جداول الصفحة التي تقرؤها: افتحها في XLSX أو انسخها بصيغة JSON أو احفظها بصيغة CSV."
+  },
+  "title": {
+    "message": "جداول هذه الصفحة"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "reading": {
+    "message": "جارٍ قراءة الصفحة…"
+  },
+  "size": {
+    "message": "الصفوف: $ROWS$، الأعمدة: $COLUMNS$",
+    "placeholders": {
+      "rows": {
+        "content": "$1"
+      },
+      "columns": {
+        "content": "$2"
+      }
+    }
+  },
+  "cut": {
+    "message": "(كبير جدًا: البداية فقط)"
+  },
+  "open": {
+    "message": "فتح في XLSX"
+  },
+  "copyJson": {
+    "message": "نسخ JSON"
+  },
+  "csv": {
+    "message": "CSV"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "copyFailed": {
+    "message": "لم يُنسخ"
+  },
+  "none": {
+    "message": "لا يوجد جدول في هذه الصفحة."
+  },
+  "notAllowed": {
+    "message": "لا يسمح Chrome للإضافات بقراءة هذه الصفحة."
+  },
+  "setUp": {
+    "message": "لفتح الجداول في XLSX، أدخل عنوانه أولًا في الإعدادات."
+  },
+  "failed": {
+    "message": "لم يستجب $SITE$. تحقق من العنوان في الإعدادات.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsTitle": {
+    "message": "إضافة XLSX"
+  },
+  "siteLabel": {
+    "message": "عنوان موقع XLSX الخاص بك"
+  },
+  "siteHelp": {
+    "message": "تُفتح الجداول في محوّل هذا الموقع. سيطلب منك Chrome السماح بذلك."
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "saved": {
+    "message": "تم الحفظ. افتح صفحة فيها جدول وانقر على الإضافة."
+  },
+  "siteInvalid": {
+    "message": "هذا العنوان غير صالح."
+  },
+  "siteRefused": {
+    "message": "بدون هذا الإذن لا يمكن فتح الجداول في XLSX. يبقى النسخ والحفظ متاحين."
+  },
+  "privacyTitle": {
+    "message": "بياناتك"
+  },
+  "privacy": {
+    "message": "لا تُقرأ الصفحة إلا عند النقر على الإضافة. تبقى جداولها في متصفحك: لا يُرسل شيء إلى أي خادم."
+  }
+}

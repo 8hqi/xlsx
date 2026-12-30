@@ -1,0 +1,265 @@
+/* The cleaning steps and the checks of the converter. Controls come from converter.css and field-app.css. */
+
+.pp-body {
+	display: grid;
+	gap: 1rem;
+	padding: 1rem 1.25rem 1.25rem;
+}
+
+.cv .pp-intro,
+.cv .pp-hint,
+.cv .pp-summary {
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+
+.cv .pp-summary {
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.pp-list {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pp-item {
+	display: grid;
+	gap: 0.5rem;
+	min-width: 0;
+	padding: 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+
+.pp-item.is-off {
+	background: var(--head);
+}
+
+.pp-item.is-off .pp-item__name strong {
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.pp-item__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.pp-item__name,
+.pp-check {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	min-width: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.pp-item__name .cv-check,
+.pp-check .cv-check {
+	margin-block-start: 0.25rem;
+}
+
+.pp-item__tools {
+	display: flex;
+	flex: none;
+}
+
+.cv .pp-item__tools [aria-disabled="true"] {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.pp-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75rem 1rem;
+}
+
+.pp-field {
+	display: grid;
+	flex: 0 1 14rem;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.pp-field--wide,
+.pp-wide {
+	flex: 1 1 100%;
+}
+
+.pp-field .cv-select,
+.pp-field .cv-input {
+	width: 100%;
+}
+
+.cv .pp textarea.cv-input {
+	height: auto;
+	padding-block: 0.375rem;
+	resize: vertical;
+}
+
+.pp-check {
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.pp-columns {
+	flex: 1 1 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.pp-columns legend {
+	float: none;
+	width: auto;
+	margin: 0 0 0.25rem;
+	padding: 0;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+/* a sheet can have a hundred columns */
+.pp-columns__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	max-height: 9rem;
+	padding: 0.5rem 0.625rem;
+	overflow-y: auto;
+	border: 1px solid var(--cell-line);
+	border-radius: 0.5rem;
+}
+
+.pp-parts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.pp-parts .cv-input {
+	flex: 0 1 11rem;
+}
+
+.pp-parts__tools {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	font-size: 0.8125rem;
+}
+
+.pp-parts__tools .cv-link:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.cv .pp-result {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.pp-result .is-warning {
+	color: var(--danger);
+}
+
+.pp-result .is-ok {
+	color: var(--cobalt-deep);
+}
+
+.pp-problems,
+.pp-suggestions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.pp-suggestions {
+	gap: 0.5rem;
+}
+
+.pp-problems .pp-hint,
+.pp-suggestions > p {
+	flex: 1 1 100%;
+	font-size: 0.8125rem;
+}
+
+.cv .pp-suggestions .cv-btn {
+	max-width: 100%;
+}
+
+.pp-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pp-add {
+	display: grid;
+	justify-items: start;
+	gap: 0.5rem;
+}
+
+.pp-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: 0.25rem;
+	width: 100%;
+	margin: 0;
+	padding: 0.375rem;
+	list-style: none;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+
+.pp-choices[hidden] {
+	display: none;
+}
+
+.pp-choice {
+	display: grid;
+	align-content: start;
+	gap: 0.125rem;
+	width: 100%;
+	height: 100%;
+	padding: 0.5rem 0.625rem;
+	font: inherit;
+	text-align: start;
+	color: var(--ink);
+	background: none;
+	border: 0;
+	border-radius: 0.5rem;
+	cursor: pointer;
+}
+
+.pp-choice:hover,
+.pp-choice:focus-visible {
+	background: var(--key-bg);
+}
+
+.pp-choice strong {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.pp-choice span {
+	font-size: 0.75rem;
+	color: var(--muted);
+}

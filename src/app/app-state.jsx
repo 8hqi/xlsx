@@ -9,11 +9,16 @@ const AppStateContext = createContext(null);
 export function AppStateProvider({ children }) {
 	// data sent to /test-api by another page; the API tester takes it once, then sets it back to null
 	const [bodyRequestData, setBodyRequestData] = useState(null);
+	// workbook another tool opens in /excel-to-json: { fileName, sheets } (see tableToSheet in utils/table.js);
+	// the converter takes it once, then sets it back to null
+	const [incomingWorkbook, setIncomingWorkbook] = useState(null);
 	// kept across page reloads
 	const [visualData, setVisualData] = useSessionState("visualData", null);
 
 	return (
-		<AppStateContext.Provider value={{ bodyRequestData, setBodyRequestData, visualData, setVisualData }}>
+		<AppStateContext.Provider
+			value={{ bodyRequestData, setBodyRequestData, incomingWorkbook, setIncomingWorkbook, visualData, setVisualData }}
+		>
 			{children}
 		</AppStateContext.Provider>
 	);

@@ -29,9 +29,11 @@ export function isPrivateAddress(ip) {
 		const lower = ip.toLowerCase();
 		const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(lower);
 		if (mapped) return isPrivateAddress(mapped[1]);
-		if (lower === "::" || lower === "::1") return true;
-		// fc00::/7 unique local, fe80::/10 link-local, ff00::/8 multicast
-		return /^f[cd]/.test(lower) || /^fe[89ab]/.test(lower) || /^ff/.test(lower);
+		// public addresses are all in 2000::/3. This leaves out loopback, private and link-local ones, and those
+		// holding an IPv4 address: new URL() writes [::ffff:127.0.0.1] as [::ffff:7f00:1]
+		if (!/^[23][\da-f]{3}:/.test(lower)) return true;
+		// tunnels to an IPv4 address (Teredo 2001::/32, 6to4 2002::/16) and documentation (2001:db8::/32)
+		return /^2002:/.test(lower) || /^2001:(0{0,4}:|0?db8:)/.test(lower);
 	}
 	return true;
 }

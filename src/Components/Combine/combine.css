@@ -1,0 +1,383 @@
+/* Combine page, on the field of field.css with the controls of converter.css */
+
+.cb [hidden] {
+	display: none;
+}
+
+.cb-intro {
+	max-width: 48rem;
+	padding-block: 1rem 1.5rem;
+}
+
+.field.cb .cb-intro__title {
+	font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.cv.cb .cb-intro .field-text {
+	max-width: 40rem;
+	margin-top: 1rem;
+}
+
+.cb-work {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+}
+
+.cb-muted {
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------- modes */
+
+.cb-modes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+	min-width: 0;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	border: 0;
+}
+
+.cb-mode {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	margin: 0;
+	padding: 1rem 1.25rem;
+	background: rgba(255, 255, 255, 0.42);
+	border: 2px solid transparent;
+	border-radius: 1rem;
+	cursor: pointer;
+}
+
+.cb-mode.is-on {
+	background: #ffffff;
+	border-color: var(--cobalt);
+	box-shadow: 0 4px 0 var(--edge);
+}
+
+.cb-mode input {
+	flex: none;
+	width: 1.125rem;
+	height: 1.125rem;
+	margin: 0.25rem 0 0;
+	accent-color: var(--cobalt);
+}
+
+.cb-mode__text {
+	display: grid;
+	gap: 0.125rem;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.cb-mode__text strong {
+	font-size: 1.0625rem;
+	color: var(--ink);
+}
+
+/* ------------------------------------------------------- files to stack */
+
+.cv.cv--field .cb-files.is-over {
+	outline: 3px dashed var(--cobalt-deep);
+	outline-offset: -3px;
+}
+
+.cb-list {
+	max-height: 28rem;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.cb-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	padding: 0.625rem 1.25rem;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.cb-item__pick {
+	display: flex;
+	flex: 1 1 14rem;
+	gap: 0.75rem;
+	align-items: center;
+	min-width: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.cb-item__text {
+	display: grid;
+	justify-items: start;
+	min-width: 0;
+	font-size: 0.8125rem;
+	color: var(--ink-soft);
+}
+
+.cb-item__text strong {
+	overflow-wrap: anywhere;
+	font-size: 0.9375rem;
+	color: var(--ink);
+}
+
+.cb-item.is-off .cb-item__text strong {
+	font-weight: 500;
+	color: var(--ink-soft);
+}
+
+.cb-item__tools {
+	display: inline-flex;
+	gap: 0.125rem;
+	margin-inline-start: auto;
+}
+
+.cb-add,
+.cb-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	padding: 1rem 1.25rem;
+}
+
+.cb-options {
+	border-top: 1px solid var(--cell-line);
+}
+
+.cb-add__icon {
+	display: grid;
+	color: var(--cobalt);
+}
+
+.cv .cb-info {
+	padding: 0.75rem 1.25rem 0;
+	font-size: 0.875rem;
+}
+
+.cb-report .cb-info {
+	padding: 0;
+}
+
+.cb-add + .cb-info {
+	padding-block: 0 1rem;
+}
+
+.cb-errors {
+	margin: 0 1.25rem 1rem;
+	padding: 0.625rem 0.875rem;
+	font-size: 0.875rem;
+	color: var(--danger);
+	list-style: none;
+	background: var(--danger-bg);
+	border-radius: 0.625rem;
+}
+
+.cb-check {
+	display: flex;
+	gap: 0.625rem;
+	align-items: center;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.9375rem;
+	cursor: pointer;
+}
+
+.cb-check span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------- matching */
+
+.cb-pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	gap: 1.5rem;
+}
+
+.cb-settings {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 1.5rem 2rem;
+	padding: 1.25rem;
+}
+
+.cb-group {
+	display: grid;
+	gap: 0.625rem;
+	align-content: start;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.cb-group__title {
+	float: none;
+	width: auto;
+	margin: 0 0 0.5rem;
+	padding: 0;
+	font-size: 1.0625rem;
+	font-weight: 700;
+}
+
+.cb-group__links {
+	display: flex;
+	gap: 1.25rem;
+	font-size: 0.875rem;
+}
+
+.cb-keys {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.75rem;
+	align-items: flex-end;
+}
+
+.cb-key {
+	display: grid;
+	flex: 1 1 8rem;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.cv.cb .cb-key .cv-select {
+	width: 100%;
+	text-overflow: ellipsis;
+}
+
+.cb-keys__equal {
+	font: 700 1.125rem/2.5rem var(--font-code);
+	color: var(--cobalt);
+}
+
+.cb-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+	gap: 0.5rem 1rem;
+	max-height: 14rem;
+	padding: 0.25rem;
+	overflow-y: auto;
+}
+
+/* --------------------------------------------------------------- result */
+
+.cb-result__head {
+	padding-block: 1rem;
+}
+
+.cb-report {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+}
+
+.cb-lines {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.cb-ok,
+.cb-warn {
+	padding: 0.5rem 0.875rem;
+	font-size: 0.9375rem;
+	border-radius: 0.625rem;
+}
+
+.cb-ok {
+	color: #0b5c40;
+	background: #e9f7f0;
+}
+
+.cb-warn {
+	color: #7a4600;
+	background: #fdf0d5;
+}
+
+.cb-names {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.375rem;
+	max-width: 100%;
+	vertical-align: bottom;
+}
+
+.cb-name {
+	max-width: 100%;
+	padding: 0 0.375rem;
+	overflow-wrap: anywhere;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--ink);
+	background: rgba(255, 255, 255, 0.7);
+	border-radius: 0.25rem;
+	box-shadow: inset 0 0 0 1px rgba(23, 32, 54, 0.14);
+}
+
+.cb-sources {
+	display: grid;
+	gap: 0.625rem;
+	max-height: 18rem;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	font-size: 0.875rem;
+	list-style: none;
+}
+
+.cb-sources li {
+	display: grid;
+	gap: 0.25rem;
+	padding-inline-start: 0.75rem;
+	overflow-wrap: anywhere;
+	border-inline-start: 3px solid var(--edge);
+}
+
+.cb-preview {
+	border-top: 1px solid var(--cell-line);
+}
+
+.cb-preview:last-child {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.cb-preview:focus-visible {
+	outline-offset: -3px;
+}
+
+/* a single header row here: the converter has three */
+.cb-preview .cv-sheet__table thead th {
+	top: 0;
+}
+
+.cb-preview__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	padding: 0.75rem 1.25rem;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+	/* no list to scroll inside the page on a phone */
+	.cb-list,
+	.cb-sources {
+		max-height: none;
+	}
+
+	.cb .cv-icon-btn {
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+}

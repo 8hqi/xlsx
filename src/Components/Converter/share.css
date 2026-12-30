@@ -1,0 +1,80 @@
+/* Shared structures: the link in the saved structures menu, and the banner of an opened link */
+
+/* ------------------------------------------------------------- link */
+
+/* the link sits under its structure, on the full width */
+.cv-pop .sh-item {
+	flex-wrap: wrap;
+}
+
+/* room for the link without scrolling inside a small list */
+.cv-pop .sh-list {
+	max-height: min(26rem, 60vh);
+}
+
+.sh-panel {
+	display: grid;
+	flex: 1 0 100%;
+	gap: 0.625rem;
+	min-width: 0;
+	padding: 0.25rem 0 0.5rem;
+}
+
+.sh-panel p {
+	margin: 0;
+}
+
+.sh-panel__link {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.sh-panel__link .cv-input {
+	flex: 1;
+	text-overflow: ellipsis;
+}
+
+.cv .sh-panel__create,
+.cv .sh-panel__stop {
+	justify-self: start;
+	font-size: 0.8125rem;
+}
+
+/* on a phone the menu spans the row of buttons: next to its own button it could leave the screen */
+@media (max-width: 640px) {
+	.cv .cv-bar__edit {
+		position: relative;
+		width: 100%;
+	}
+
+	.cv .cv-bar__edit .cv-mappings {
+		position: static;
+	}
+
+	.cv .cv-bar__edit .cv-pop {
+		inset-inline: 0;
+		width: auto;
+	}
+}
+
+/* ------------------------------------------------------------- banner */
+
+.sh-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+}
+
+.sh-banner__text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sh-banner__actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}

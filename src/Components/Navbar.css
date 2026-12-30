@@ -1,4 +1,4 @@
-/* App navigation bar (every page but home and login). Same tokens as the home page. */
+/* The header of every page but login. Same tokens as the home page. */
 
 .app-nav {
 	display: flex;
@@ -103,8 +103,232 @@
 	white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 47.99rem) {
 	.app-nav__username {
 		display: none;
+	}
+}
+
+/* the "More tools" menu, next to the links */
+.app-nav__more {
+	position: relative;
+}
+
+.app-nav__more summary {
+	padding: 0.25rem 0;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: #5b6478;
+	list-style: none;
+	border-bottom: 2px solid transparent;
+	cursor: pointer;
+}
+
+.app-nav__more summary::-webkit-details-marker {
+	display: none;
+}
+
+.app-nav__more summary::after {
+	content: "";
+	display: inline-block;
+	width: 0.375rem;
+	height: 0.375rem;
+	margin-inline-start: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.app-nav__more summary:hover {
+	color: #172036;
+}
+
+.app-nav__more summary.is-current {
+	color: #1b2a8a;
+	border-bottom-color: #2f45d8;
+}
+
+.app-nav__more summary:focus-visible {
+	outline: 2px solid #2f45d8;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.app-nav__more-list {
+	position: absolute;
+	inset-block-start: calc(100% + 0.375rem);
+	inset-inline-start: -0.75rem;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	min-width: 13rem;
+	padding: 0.5rem 0.75rem;
+	background: #ffffff;
+	border: 1px solid #cdd4e0;
+	border-radius: 0.75rem;
+	box-shadow: 0 8px 24px rgba(23, 32, 54, 0.16);
+}
+
+.app-nav .app-nav__more-list a {
+	padding: 0.5rem 0;
+	color: #172036;
+}
+
+/* the list is white on every page, the field included */
+.app-nav.app-nav--field .app-nav__more summary {
+	color: #172036;
+}
+
+.app-nav .app-nav__signup {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: #ffffff;
+	text-decoration: none;
+	background: #2f45d8;
+	border-radius: 0.625rem;
+	box-shadow: 0 3px 0 #1b2a8a;
+}
+
+.app-nav .app-nav__signup:hover {
+	background: #2536b8;
+}
+
+.app-nav__install {
+	margin-top: 0.25rem;
+	border-top: 1px solid #cdd4e0;
+}
+
+.app-nav__install button {
+	width: 100%;
+	padding: 0.5rem 0;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-align: start;
+	color: #2f45d8;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.app-nav__install button:focus-visible {
+	outline: 2px solid #2f45d8;
+	outline-offset: 2px;
+}
+
+.app-nav__install p {
+	max-width: 15rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: #2c3760;
+}
+
+/* ------------------------------------------------------------- on the field */
+
+/* same width, sides and height on every page: nothing moves from one page to the other */
+.app-nav.app-nav--field {
+	flex-wrap: nowrap;
+	max-width: 100rem;
+	height: 5rem;
+	margin: 0 auto;
+	padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+	background: transparent;
+	border-bottom: 0;
+}
+
+.app-nav--field .app-nav__logo,
+.app-nav--field .app-nav__links a,
+.app-nav--field .app-nav__logout,
+.app-nav--field .app-nav__more summary {
+	white-space: nowrap;
+}
+
+.app-nav--field .app-nav__links {
+	flex-wrap: nowrap;
+	column-gap: 1rem;
+}
+
+.app-nav--field .app-nav__links a,
+.app-nav--field .app-nav__links a:hover,
+.app-nav--field .app-nav__logout {
+	color: #172036;
+}
+
+.app-nav--field .app-nav__links > a:hover {
+	border-bottom-color: #172036;
+}
+
+.app-nav--field .app-nav__links a[aria-current="page"] {
+	color: #1b2a8a;
+	border-bottom-color: #2f45d8;
+}
+
+.app-nav--field .app-nav__account-link {
+	border-color: rgba(23, 32, 54, 0.35);
+}
+
+.app-nav--field .lang-switch {
+	--ls-line: rgba(23, 32, 54, 0.35);
+}
+
+/* the scroll bar keeps its place on short pages, or the header would move sideways */
+html:has(.app-nav--field) {
+	scrollbar-gutter: stable;
+}
+
+/* ------------------------------------------------------------ narrow screens */
+
+.app-nav__menu-label,
+.app-nav__more-list .app-nav__menu-link,
+.app-nav__menu-account {
+	display: none;
+}
+
+/* the links do not fit on one line any more: they fold in the menu */
+@media (max-width: 85.99rem) {
+	.app-nav__links > a,
+	.app-nav__more-label {
+		display: none;
+	}
+
+	.app-nav__menu-label {
+		display: inline;
+	}
+
+	.app-nav__more-list .app-nav__menu-link {
+		display: block;
+	}
+
+	.app-nav__more-list {
+		max-height: calc(100vh - 6rem);
+		max-height: calc(100dvh - 6rem);
+		overflow-y: auto;
+	}
+}
+
+@media (max-width: 39.99rem) {
+	.app-nav.app-nav--field {
+		gap: 0.75rem;
+	}
+
+	.app-nav__account {
+		gap: 0.625rem;
+	}
+
+	.app-nav .app-nav__logout,
+	.app-nav .app-nav__signup {
+		display: none;
+	}
+
+	.app-nav__menu-account {
+		display: flex;
+		flex-direction: column;
+		margin-top: 0.25rem;
+		border-top: 1px solid #cdd4e0;
 	}
 }

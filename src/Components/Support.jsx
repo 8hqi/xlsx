@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { CONTACT_TOPICS } from "../utils/contact";
+import ContactFiles, { useContactFiles } from "./ContactFiles";
 import Mascot from "./Mascot";
 import FormScene from "./scene3d/FormScene";
 import "./Converter/converter.css";
@@ -15,6 +16,17 @@ const MAX_MESSAGE = 5000;
 // the message as sent, then the answer of the server
 const OBJECT_KEYS = ["name", "email", "topic", "message", "status", "reply"];
 
+/** Sends the form; onProgress(0 to 1) while it leaves, which fetch cannot tell. */
+const send = (form, onProgress) => new Promise((resolve, reject) => {
+	const xhr = new XMLHttpRequest();
+	xhr.open("POST", "/api/contact");
+	xhr.responseType = "json";
+	xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+	xhr.onload = () => resolve({ status: xhr.status, data: xhr.response ?? {} });
+	xhr.onerror = reject;
+	xhr.send(form);
+});
+
 export default function Support() {
 	const { t } = useTranslation();
 	const id = useId();
@@ -22,6 +34,10 @@ export default function Support() {
 	const [errors, setErrors] = useState({});
 	const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
 	const [failure, setFailure] = useState("");
+
+	const [progress, setProgress] = useState(0);
+	const [over, setOver] = useState(false); // files are held over the form
+	const attached = useContactFiles((code) => setErrors((er) => ({ ...er, files: code })));
 
 	const [focus, setFocus] = useState(null);
 	const sentRef = useRef(null);
@@ -46,22 +62,26 @@ export default function Support() {
 
 	const submit = async (e) => {
 		e.preventDefault();
+		if (status === "sending" || attached.reading) return;
 		setStatus("sending");
+		setProgress(0);
 		setFailure("");
 		try {
-			const r = await fetch("/api/contact", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(form),
-			});
-			const data = await r.json().catch(() => ({}));
-			if (r.ok) return setStatus("sent");
+			const body = new FormData();
+			Object.entries(form).forEach(([key, value]) => body.append(key, value));
+			attached.files.forEach((f) => body.append("files", f.blob, f.name));
+			const r = await send(body, setProgress);
+			const { data } = r;
+			if (r.status === 201) {
+				attached.clear();
+				return setStatus("sent");
+			}
 			if (r.status === 400 && data.errors) {
 				setErrors(data.errors);
 				setStatus("idle");
 				return;
 			}
-			setFailure(r.status === 429 ? t("contact.errors.tooMany") : t("contact.errors.failed"));
+			setFailure(t(`contact.errors.${{ 429: "tooMany", 413: "totalSize" }[r.status] ?? "failed"}`));
 			setStatus("failed");
 		} catch {
 			setFailure(t("contact.errors.failed"));
@@ -102,7 +122,26 @@ export default function Support() {
 					</div>
 				</section>
 				) : (
-				<form className="field-card ac-form sp-form" onSubmit={submit} noValidate>
+				<form className={`field-card ac-form sp-form${over ? " is-over" : ""}`} onSubmit={submit} noValidate
+					onDragOver={(e) => {
+						if (!e.dataTransfer.types.includes("Files")) return;
+						e.preventDefault();
+						setOver(true);
+					}}
+					onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false); }}
+					onDrop={(e) => {
+						if (!e.dataTransfer.types.includes("Files")) return;
+						e.preventDefault();
+						setOver(false);
+						if (status !== "sending") attached.add([...e.dataTransfer.files]);
+					}}
+					onPaste={(e) => {
+						// a screenshot; text copied from Word or Excel comes with a picture of itself
+						const pasted = [...e.clipboardData.files];
+						if (!pasted.length || e.clipboardData.types.includes("text/plain")) return;
+						e.preventDefault();
+						if (status !== "sending") attached.add(pasted);
+					}}>
 					<div className="sp-row">
 						<label className="ac-field">
 							<span>{t("contact.name")}</span>
@@ -143,14 +182,16 @@ export default function Support() {
 						{error("message")}
 					</label>
 
+					<ContactFiles attached={attached} disabled={status === "sending"} error={error("files")} errorId={`${id}-files-err`} hintId={`${id}-files-hint`} />
+
 					{/* left empty by people, filled in by spam bots */}
 					<div className="sp-trap" aria-hidden="true">
 						<label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} /></label>
 					</div>
 
 					{failure && <p className="ac-msg is-error" role="alert">{failure}</p>}
-					<button type="submit" className="field-btn" disabled={status === "sending"}>
-						{status === "sending" ? t("contact.sending") : t("contact.send")}
+					<button type="submit" className="field-btn" disabled={status === "sending" || attached.reading}>
+						{status === "sending" ? (attached.files.length ? t("contact.sendingPart", { percent: Math.round(progress * 100) }) : t("contact.sending")) : t("contact.send")}
 					</button>
 				</form>
 				)}

@@ -1,0 +1,94 @@
+/* Messages of the contact form, read by the admins */
+
+.ms-list,
+.ms-files {
+	display: grid;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cv .ms-item {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.ms-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	justify-content: space-between;
+}
+
+.ms-who {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.cv .ms-who h2 {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.ms-who a,
+.ms-file {
+	font-size: 0.9375rem;
+	color: var(--cobalt-deep);
+}
+
+.ms-when {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+.ms-topic {
+	margin-inline-end: 0.625rem;
+	padding: 0.125rem 0.625rem;
+	font-style: normal;
+	font-weight: 600;
+	color: var(--ink);
+	background: #dbe2ff;
+	border-radius: 1rem;
+}
+
+.ms-text {
+	max-width: 70ch;
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.ms-files {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.ms-files li {
+	display: grid;
+	gap: 0.375rem;
+	align-content: start;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.ms-files img,
+.ms-files video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: contain;
+	background: #eef1ff;
+	border-radius: 0.625rem;
+}
+
+.ms-files video {
+	background: #1c2541;
+}
+
+.ms-tools {
+	display: flex;
+	gap: 0.5rem;
+}

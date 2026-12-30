@@ -1,0 +1,70 @@
+/* Keys panel: groups that are lists (one entry per row) and the keys that identify an object */
+
+.cvl-info {
+	display: grid;
+	gap: 0.25rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.8125rem;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.cvl-info strong {
+	font-weight: 600;
+}
+
+.cvl-info__warning,
+.cvl-conflict {
+	color: #7a4600;
+}
+
+/* a group has more controls than the other keys: on a narrow panel they go to a second line */
+.cvl-row {
+	flex-wrap: wrap;
+}
+
+.cv .cvl-toggle {
+	flex: none;
+	min-height: 1.5rem;
+	padding: 0 0.375rem;
+	font: 500 0.6875rem/1.25rem var(--font-ui);
+	color: var(--muted);
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.cv .cvl-toggle:hover {
+	color: var(--ink);
+	background: var(--head);
+}
+
+.cv .cvl-toggle[aria-pressed="true"],
+.cv .cvl-toggle[aria-pressed="true"]:hover {
+	color: var(--cobalt-deep);
+	background: var(--key-bg);
+	border-color: var(--cobalt);
+}
+
+.cv .cvl-identify {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 1px solid transparent;
+}
+
+.cv .cvl-identify[aria-pressed="true"],
+.cv .cvl-identify[aria-pressed="true"]:hover {
+	color: var(--cobalt-deep);
+	background: var(--key-bg);
+	border-color: var(--cobalt);
+}
+
+.cv .cvl-conflict {
+	margin: 0 1rem 0.375rem;
+	margin-inline-start: 2.5rem;
+	padding: 0.125rem 0.5rem;
+	font-size: 0.75rem;
+	background: #fdf0d5;
+	border-radius: 4px;
+}

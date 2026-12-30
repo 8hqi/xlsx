@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BookmarkIcon, CloseIcon } from './icons'
+import ShareLink, { LinkIcon } from './ShareLink'
 import { SignInLink, useSignedIn } from '../SignedIn'
 
 /**
@@ -10,7 +11,7 @@ import { SignInLink, useSignedIn } from '../SignedIn'
  * Signed out, it offers to sign in.
  * getData() -> what to store; onApply(data, name) applies a saved structure.
  */
-const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) => {
+const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled, label, className = 'cv-btn cv-btn--quiet' }) => {
   const { t, i18n } = useTranslation()
   const id = useId()
   const panel = useRef(null)
@@ -21,6 +22,7 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
   const [name, setName] = useState('')
   const [status, setStatus] = useState(null) // { kind: 'ok'|'error'|'confirm', text }
   const [deleting, setDeleting] = useState(null)
+  const [sharing, setSharing] = useState(null) // id of the structure whose link is shown
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
@@ -39,6 +41,7 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
     if (!open) return
     setName((n) => n || defaultName)
     setStatus(null)
+    setSharing(null)
     if (signedIn) load()
     const close = (e) => {
       if (e.type === 'keydown' ? e.key === 'Escape' : !panel.current?.contains(e.target)) setOpen(false)
@@ -61,7 +64,10 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, name: trimmed, data: getData(), overwrite }),
       })
-      if (r.status === 409) return setStatus({ kind: 'confirm', text: t('mappings.replaceQuestion', { name: trimmed }) })
+      if (r.status === 409) return setStatus({ kind: 'confirm', text: [
+        t('mappings.replaceQuestion', { name: trimmed }),
+        list?.some((m) => m.name === trimmed && m.shareToken) && t('share.replaceNote'),
+      ].filter(Boolean).join(' ') })
       if (!r.ok) {
         const code = (await r.json().catch(() => ({}))).code
         throw new Error(code === 'tooLarge' || code === 'tooMany' ? code : 'save')
@@ -90,13 +96,15 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
     }
   }
 
+  const setToken = (id, shareToken) => setList((l) => l.map((m) => (m.id === id ? { ...m, shareToken } : m)))
+
   const date = (iso) => new Date(iso).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })
 
   return (
     <div className="cv-mappings" ref={panel}>
-      <button type="button" className="cv-btn cv-btn--quiet" aria-expanded={open} aria-controls={`${id}-panel`}
+      <button type="button" className={className} aria-expanded={open} aria-controls={`${id}-panel`}
         onClick={() => setOpen((o) => !o)} disabled={disabled}>
-        <BookmarkIcon />{t('mappings.button')}
+        <BookmarkIcon />{label ?? t('mappings.button')}
       </button>
 
       {open && (
@@ -138,12 +146,12 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
                 ? <p className="cv-pop__text">{t('loading')}</p>
                 : list.length === 0
                   ? <p className="cv-pop__text">{t('mappings.none')}</p>
-                  : <ul className="cv-pop__list">
+                  : <ul className={`cv-pop__list${sharing ? ' sh-list' : ''}`}>
                     {list.map((m) => (
-                      <li key={m.id} className="cv-pop__item">
+                      <li key={m.id} className="cv-pop__item sh-item">
                         <span className="cv-pop__item-text">
-                          <span className="cv-pop__item-name">{m.name}</span>
-                          <span className="cv-pop__item-date">{t('mappings.updated', { date: date(m.updatedAt) })}</span>
+                          <span className="cv-pop__item-name" dir="auto">{m.name}</span>
+                          <span className="cv-pop__item-date">{t('mappings.updated', { date: date(m.updatedAt) })}{m.shareToken && <> · {t('share.shared')}</>}</span>
                         </span>
                         {deleting === m.id
                           ? <span className="cv-pop__confirm">
@@ -152,9 +160,15 @@ const MappingsMenu = ({ kind, getData, onApply, defaultName = '', disabled }) =>
                           </span>
                           : <span className="cv-pop__confirm">
                             <button type="button" className="cv-btn cv-btn--small" onClick={() => { onApply(m.data, m.name); setOpen(false) }}>{t('mappings.apply')}</button>
+                            <button type="button" className="cv-icon-btn" aria-label={t('share.shareNamed', { name: m.name })}
+                              title={t('share.shareNamed', { name: m.name })} aria-expanded={sharing === m.id}
+                              onClick={() => setSharing(sharing === m.id ? null : m.id)}><LinkIcon /></button>
                             <button type="button" className="cv-icon-btn" aria-label={t('mappings.deleteNamed', { name: m.name })}
-                              title={t('mappings.deleteNamed', { name: m.name })} onClick={() => setDeleting(m.id)}><CloseIcon /></button>
+                              title={t('mappings.deleteNamed', { name: m.name })} onClick={() => { setDeleting(m.id); setSharing(null) }}><CloseIcon /></button>
                           </span>}
+                        {sharing === m.id && (
+                          <ShareLink kind={kind} mapping={m} onToken={(token) => setToken(m.id, token)} onSignedOut={() => setSignedIn(false)} />
+                        )}
                       </li>
                     ))}
                   </ul>}

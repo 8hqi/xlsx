@@ -92,7 +92,7 @@ const Actions = ({ json, items, fileName, disabled }) => {
               <span>{t('converter.actions.formats.jsonlHint')}</span>
             </button>
             <button type="button" role="menuitem" className="cv-menu__item"
-              onClick={other(() => download(toCsv(items), `${name}.csv`, 'text/csv'))}>
+              onClick={other(() => download(`\ufeff${toCsv(items)}`, `${name}.csv`, 'text/csv;charset=utf-8'))}>
               <strong>{t('converter.actions.formats.csv')}</strong>
               <span>{t('converter.actions.formats.csvHint')}</span>
             </button>

@@ -5,9 +5,13 @@
 //   { id, kind: "group", key, children: [...] }
 //   { id, kind: "concat", key, include, separator, skipEmpty, parts: [field, ...] }
 //     one text value joining the values of its parts, in order
+// Several rows can make one object (an order written on three rows): see "rows merged into lists" below.
+//   a group with `list: true` becomes an array, to which every row of the object adds one entry
+//   a field or a concat with `identify: true` tells which rows are the same object
 // The rows themselves are never modified: renaming, grouping or excluding only edits the shape,
 // so every change can be undone and the original sheet stays visible.
 import * as XLSX from "xlsx";
+import { isIsoDate } from "./clean";
 
 export const EXCEL_EXTENSIONS = [".xlsx", ".xlsm", ".xlsb", ".xls", ".xlam", ".csv", ".ods"];
 
@@ -60,7 +64,7 @@ export function readSheet(ws, name) {
 	const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, blankrows: false, raw: true });
 	if (raw.length === 0) return { name, letters: [], matrix: [], headerRow: 0 };
 
-	const width = Math.max(...raw.map((r) => r.length));
+	const width = raw.reduce((max, r) => Math.max(max, r.length), 0);
 	const letters = Array.from({ length: width }, (_, i) => XLSX.utils.encode_col(range.s.c + i));
 	const matrix = raw
 		.map((r) => letters.map((_, i) => cellValue(r[i])))
@@ -76,7 +80,7 @@ const isLabel = (v) => typeof v === "string" && v.trim() !== "";
  */
 export function guessHeaderRow(matrix) {
 	if (matrix.length < 2) return 0;
-	const width = Math.max(...matrix.map((r) => r.filter((v) => v !== null).length));
+	const width = matrix.reduce((max, r) => Math.max(max, r.filter((v) => v !== null).length), 0);
 	if (width < 2) return 0;
 	const limit = Math.min(10, matrix.length - 1);
 	for (let i = 0; i < limit; i++) {
@@ -131,9 +135,63 @@ export function sheetView(sheet) {
 	};
 }
 
+/**
+ * Text of a CSV (or other delimited) file, null for any other format. Files saved without a byte order mark
+ * are UTF-8 when they can be read as such, else in the Windows encoding of older Excel versions.
+ */
+function readText(buffer) {
+	const bytes = new Uint8Array(buffer);
+	const utf16 = (bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff);
+	// workbooks are binary; a zero byte is never found in delimited text (UTF-16 aside)
+	if (utf16 || (bytes[0] === 0x50 && bytes[1] === 0x4b) || bytes.includes(0)) return null;
+	let text;
+	try {
+		text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+	} catch {
+		text = new TextDecoder("windows-1252").decode(bytes);
+	}
+	// .xls files are sometimes web pages, XML, SYLK, DIF or RTF
+	if (/^\s*(<(\?xml|!|(html|head|body|table|meta|style|div)\b|\w+:)|\{\\rtf)/i.test(text)) return null;
+	if ((/^ID;P[^\r\n]*\r?\n[A-Z]{1,2};/.test(text) && /\nE\s*$/.test(text)) || /^TABLE\r?\n0,1\r?\n/.test(text)) return null;
+	// the library would take a table whose first header starts like this for one of those formats, unless it is quoted
+	return text
+		.replace(/^\s+(?=<)/, "")
+		.replace(/^(<|ID|TABL)[^\r\n,;\t|]*/, (first) => `"${first.replace(/"/g, '""')}"`);
+}
+
+// 1,234,567 or 1,234.50: these commas can only be between thousands. In "2500,50" and "1,234" they may be decimal marks.
+const THOUSANDS = /^[-+]?\$?\d{1,3}((,\d{3}){2,}(\.\d+)?|,\d{3}\.\d+)$/;
+
+// is the number the library read another one than the text, or the text of a code ("007", "12E5", "0x1F")?
+const isOtherNumber = (typed) =>
+	/^[-+]?0\d|^\+|[a-z]/i.test(typed)
+	|| typed.replace(/\D/g, "").length > 15
+	|| (typed.includes(",") && !THOUSANDS.test(typed));
+
+/**
+ * A CSV has no types: the library guesses them, and loses "007", "+212...", long ids, reads 2500,50 as 250050,
+ * 03/04/2024 as March 4th and 2024-02-30 as March 1st. Those cells keep the text of the file (the number and date
+ * types and the cleaning steps read decimal commas and day-first dates).
+ */
+function keepTyped(ws) {
+	for (const address of Object.keys(ws)) {
+		const cell = ws[address];
+		if (address[0] === "!" || typeof cell.w !== "string") continue;
+		const typed = cell.w.trim();
+		const lost = cell.t === "n"
+			? isOtherNumber(typed)
+			: cell.t === "d" && !(/^[12]\d{3}-/.test(typed) && isIsoDate(typed.replace(" ", "T")));
+		if (lost) ws[address] = { t: "s", v: typed };
+	}
+}
+
 /** ArrayBuffer of an Excel / CSV / ODS file -> every sheet of the workbook. */
 export function readWorkbook(buffer) {
-	const wb = XLSX.read(buffer, { type: "array", cellDates: true });
+	const text = readText(buffer);
+	const wb = text === null
+		? XLSX.read(buffer, { type: "array", cellDates: true })
+		: XLSX.read(text, { type: "string", cellDates: true });
+	if (text !== null) wb.SheetNames.forEach((name) => keepTyped(wb.Sheets[name]));
 	return wb.SheetNames.map((name) => readSheet(wb.Sheets[name], name));
 }
 
@@ -174,19 +232,24 @@ export function nodePath(nodes, id, prefix = []) {
 	return null;
 }
 
-/** column index -> { id, path, include } of the field built from it */
+/**
+ * column index -> { id, path, include, lists } of the field built from it.
+ * `lists` holds the positions in `path` of the keys that are lists: ["items", "sku"] with [0] is items[].sku
+ */
 export function fieldsBySource(nodes) {
 	const map = new Map();
-	const visit = (list, prefix, parentIncluded) => {
+	const visit = (list, prefix, parentIncluded, lists) => {
 		for (const node of list) {
 			const path = [...prefix, node.key];
-			if (node.kind === "group") visit(node.children, path, parentIncluded);
-			else if (node.kind === "concat") {
-				for (const part of node.parts) map.set(part.source, { id: node.id, path, include: parentIncluded && node.include, concat: true });
-			} else map.set(node.source, { id: node.id, path, include: parentIncluded && node.include });
+			if (node.kind === "group") {
+				// a list inside a list is a plain group
+				visit(node.children, path, parentIncluded, isList(node) && lists.length === 0 ? [prefix.length] : lists);
+			} else if (node.kind === "concat") {
+				for (const part of node.parts) map.set(part.source, { id: node.id, path, include: parentIncluded && node.include, concat: true, lists });
+			} else map.set(node.source, { id: node.id, path, include: parentIncluded && node.include, lists });
 		}
 	};
-	visit(nodes, [], true);
+	visit(nodes, [], true, []);
 	return map;
 }
 
@@ -238,8 +301,9 @@ export function setIncluded(nodes, ids, include) {
 /**
  * Moves the selected nodes into a new group, created where the first of them stood.
  * They must share the same parent.
+ * @param {boolean} options.list the group is a list: one entry per row (see "rows merged into lists")
  */
-export function groupNodes(nodes, ids, key) {
+export function groupNodes(nodes, ids, key, { list = false } = {}) {
 	if (ids.length === 0) return fail("selectColumn");
 	const found = ids.map((id) => findNode(nodes, id));
 	if (found.some((f) => !f)) return fail("notFound");
@@ -248,6 +312,7 @@ export function groupNodes(nodes, ids, key) {
 	const siblings = found[0].siblings;
 	const error = keyError(key, siblings, ids);
 	if (error) return fail(error);
+	if (list && (insideList(nodes, parentId) || found.some((f) => containsList([f.node])))) return fail("nestedList");
 
 	const group = {
 		id: newId("g"),
@@ -255,6 +320,7 @@ export function groupNodes(nodes, ids, key) {
 		key: String(key).trim(),
 		children: siblings.filter((s) => ids.includes(s.id)),
 	};
+	if (list) group.list = true;
 	const first = Math.min(...found.map((f) => f.index));
 	return ok(
 		mapChildren(nodes, parentId, (list) => {
@@ -318,34 +384,72 @@ export function moveNode(nodes, id, step) {
 // ------------------------------------------------------------------ output
 
 /**
- * Builds one JSON object per row.
+ * Builds one JSON object per row, or one per group of rows when the shape has a list.
  * @param {"null"|"omit"|"empty"} options.emptyCells what an empty cell becomes
  */
-export function buildJson(rows, shape, { emptyCells = "null" } = {}) {
-	const build = (row, list) => {
+export const buildJson = (rows, shape, options) => convertRows(rows, shape, options).json;
+
+/**
+ * buildJson and mergeReport in one pass over the rows.
+ * @returns {{ json: object[], merge: object | null }} merge is null when the shape has no list
+ */
+export function convertRows(rows, shape, { emptyCells = "null" } = {}) {
+	const make = objectMaker(shape, emptyCells);
+	const plan = listPlan(shape);
+	if (plan.lists.length === 0) return { json: rows.map((row) => make(shape, (node) => readValue(row, node))), merge: null };
+
+	const { objects, report } = mergeRows(rows, plan);
+	const slots = new Map(plan.own.map((node, i) => [node, i]));
+	const json = objects.map(({ values, entries }) => {
+		const lists = new Map(plan.lists.map((list, i) => [
+			list,
+			entries[i].map((row) => make(list.children, (node) => readValue(row, node))),
+		]));
+		return make(shape, (node) => values[slots.get(node)], lists);
+	});
+	return { json, merge: report };
+}
+
+const readValue = (row, node) =>
+	node.kind === "concat"
+		? concatValues(node.parts.map((p) => row[p.source]), node)
+		: convertValue(row[node.source] ?? null, node.type).value;
+
+// obj["__proto__"] = value would change the prototype instead of adding the key
+const put = (obj, key, value) => {
+	if (key === "__proto__") Object.defineProperty(obj, key, { value, enumerable: true, configurable: true, writable: true });
+	else obj[key] = value;
+};
+
+// make(nodes, read, lists): the object described by nodes; read(node) gives the value of a field,
+// lists the entries of each list group. Without `lists`, every group is a plain one.
+function objectMaker(shape, emptyCells) {
+	// a group whose fields are all excluded is left out
+	const hidden = new Set();
+	walk(shape, (node) => {
+		if (node.kind === "group" && includedCount(node.children) === 0) hidden.add(node);
+	});
+	const make = (nodes, read, lists = null) => {
 		const obj = {};
-		for (const node of list) {
+		for (const node of nodes) {
 			if (node.kind === "group") {
-				const child = build(row, node.children);
-				// a group whose fields are all excluded is left out
-				if (includedCount(node.children) === 0) continue;
-				if (Object.keys(child).length > 0 || emptyCells !== "omit") obj[node.key] = child;
+				if (hidden.has(node)) continue;
+				if (lists?.has(node)) {
+					put(obj, node.key, lists.get(node));
+					continue;
+				}
+				const child = make(node.children, read, lists);
+				if (Object.keys(child).length > 0 || emptyCells !== "omit") put(obj, node.key, child);
 				continue;
 			}
 			if (!node.include) continue;
-			const value = node.kind === "concat"
-				? concatValues(node.parts.map((p) => row[p.source]), node)
-				: convertValue(row[node.source] ?? null, node.type).value;
-			if (value === null) {
-				if (emptyCells === "omit") continue;
-				obj[node.key] = emptyCells === "empty" ? "" : null;
-			} else {
-				obj[node.key] = value;
-			}
+			const value = read(node);
+			if (value !== null) put(obj, node.key, value);
+			else if (emptyCells !== "omit") put(obj, node.key, emptyCells === "empty" ? "" : null);
 		}
 		return obj;
 	};
-	return rows.map((row) => build(row, shape));
+	return make;
 }
 
 /** Number of fields that end up in the output. */
@@ -356,6 +460,147 @@ export const includedCount = (shape) => {
 	});
 	return n;
 };
+
+// ------------------------------------------------------------------ rows merged into lists
+//
+// With a list in the shape, the rows of the same object are merged, wherever they are in the sheet;
+// the objects come in the order of their first row.
+// - Same object: the rows have the same identifying values. Those are the keys marked `identify`, even
+//   left out of the JSON; when none is marked, every key of the JSON outside the lists.
+// - Two values are the same when their text, once converted to the type of the key, is the same, spaces
+//   around it aside: 1001 and "1001" are one order, "007" and 7 are two, and so are "A1" and "a1".
+// - A row whose identifying values are all empty is never merged. So when every key is in a list,
+//   nothing tells the rows apart and each one stays its own object, with a list of one entry.
+// - The first non empty value of a key outside the lists is kept. Rows that say something else are
+//   counted (mergeReport), by the same rule of comparison.
+// - Every row adds one entry to each list, unless all the fields of the entry are empty.
+// - A list has no list inside it: if a structure says so, the inner one is a plain group.
+
+const isList = (node) => node.kind === "group" && node.list === true;
+
+const containsList = (nodes) => nodes.some((n) => n.kind === "group" && (isList(n) || containsList(n.children)));
+
+/** True when the shape turns several rows into one object. */
+export const hasList = (shape) => containsList(shape);
+
+// is the node `id` a list, or anywhere inside one?
+const insideList = (nodes, id) => {
+	for (let at = id === null ? null : findNode(nodes, id); at; at = at.parentId === null ? null : findNode(nodes, at.parentId)) {
+		if (isList(at.node)) return true;
+	}
+	return false;
+};
+
+// lists: the list groups; own: keys of the JSON outside of them; identifying: what makes the same object
+function listPlan(shape) {
+	const values = [];
+	const lists = [];
+	const visit = (nodes) => {
+		for (const node of nodes) {
+			if (isList(node)) lists.push(node);
+			else if (node.kind === "group") visit(node.children);
+			else values.push(node);
+		}
+	};
+	visit(shape);
+	const own = values.filter((n) => n.include);
+	const marked = values.filter((n) => n.identify);
+	return { lists, own, marked, identifying: marked.length > 0 ? marked : own };
+}
+
+/**
+ * What makes rows the same object, to explain it, or null without a list.
+ * @returns {{ paths: string[][], marked: boolean } | null} marked: chosen by the user, not all the keys by default
+ */
+export function identityInfo(shape) {
+	const { lists, marked, identifying } = listPlan(shape);
+	if (lists.length === 0) return null;
+	return { paths: identifying.map((n) => nodePath(shape, n.id)), marked: marked.length > 0 };
+}
+
+const comparable = (v) => (isEmpty(v) ? null : asText(v).trim());
+
+const hasValue = (row, nodes) =>
+	nodes.some((n) => (n.kind === "group" ? hasValue(row, n.children) : n.include && !isEmpty(readValue(row, n))));
+
+// The rows of each object: its values outside the lists, and the rows giving an entry to each list
+function mergeRows(rows, { lists, own, identifying }) {
+	const known = new Set(identifying);
+	// the identifying values are equal in all the rows of an object: only the others can differ
+	const others = own.map((node, slot) => ({ node, slot })).filter(({ node }) => !known.has(node));
+	const byIdentity = new Map();
+	const objects = [];
+	const conflicts = new Map();
+	let blank = 0;
+
+	for (const row of rows) {
+		let identity = "";
+		let identified = false;
+		for (const node of identifying) {
+			const text = comparable(readValue(row, node));
+			// with its length, a value cannot be taken for the end of the previous one
+			if (text === null) identity += "-";
+			else {
+				identity += `${text.length}:${text}`;
+				identified = true;
+			}
+		}
+		if (!identified) blank++;
+
+		let object = identified ? byIdentity.get(identity) : undefined;
+		if (!object) {
+			object = { values: own.map((node) => readValue(row, node)), entries: lists.map(() => []), disputed: null };
+			objects.push(object);
+			if (identified) byIdentity.set(identity, object);
+		} else {
+			for (const { node, slot } of others) {
+				const value = readValue(row, node);
+				const text = comparable(value);
+				if (text === null) continue;
+				const kept = comparable(object.values[slot]);
+				if (kept === null) object.values[slot] = value;
+				else if (kept !== text && !object.disputed?.has(node.id)) {
+					(object.disputed ??= new Set()).add(node.id);
+					conflicts.set(node.id, (conflicts.get(node.id) ?? 0) + 1);
+				}
+			}
+		}
+		lists.forEach((list, i) => {
+			if (hasValue(row, list.children)) object.entries[i].push(row);
+		});
+	}
+	return { objects, report: { objects: objects.length, rows: rows.length, conflicts, blank } };
+}
+
+/**
+ * What merging the rows did.
+ * conflicts: field id -> number of objects whose rows have different values there (only the first is kept).
+ * blank: rows left alone because their identifying values are all empty.
+ * @returns {{ objects: number, rows: number, conflicts: Map<string, number>, blank: number }}
+ */
+export function mergeReport(rows, shape) {
+	const plan = listPlan(shape);
+	if (plan.lists.length === 0) return { objects: rows.length, rows: rows.length, conflicts: new Map(), blank: 0 };
+	return mergeRows(rows, plan).report;
+}
+
+/** Makes a group a list (one entry per row), or a plain group again. */
+export function setList(nodes, id, list) {
+	const found = findNode(nodes, id);
+	if (!found || found.node.kind !== "group") return fail("notFound");
+	if (list && (insideList(nodes, found.parentId) || containsList(found.node.children))) return fail("nestedList");
+	return ok(updateNode(nodes, id, { list: Boolean(list) }));
+}
+
+/** Marks a key outside the lists as telling which rows are the same object. */
+export function setIdentify(nodes, id, identify) {
+	const found = findNode(nodes, id);
+	if (!found || found.node.kind === "group") return fail("notFound");
+	if (identify && insideList(nodes, found.parentId)) return fail("identifyInList");
+	return ok(updateNode(nodes, id, { identify: Boolean(identify) }));
+}
+
+const withIdentify = (node, identify) => (Boolean(node.identify) === identify ? node : { ...node, identify });
 
 // ------------------------------------------------------------------ concatenation
 
@@ -402,6 +647,8 @@ export function concatNodes(nodes, ids, { key, separator = " ", skipEmpty = true
 		skipEmpty,
 		parts: found.map((f) => f.node),
 	};
+	// the combined key takes over from a part that told the objects apart, or rows would merge differently
+	if (concat.parts.some((p) => p.identify)) concat.identify = true;
 	const first = Math.min(...found.map((f) => f.index));
 	return ok(
 		mapChildren(nodes, parentId, (list) => {
@@ -441,9 +688,13 @@ export function splitConcat(nodes, id) {
 	if (!found || found.node.kind !== "concat") return fail("notFound");
 	const others = found.siblings.filter((s) => s.id !== id);
 	if (found.node.parts.some((p) => others.some((o) => o.key === p.key))) return fail("keyTaken");
+	// the combined key has the last word on what tells the objects apart
+	const { identify = false } = found.node;
+	const marked = found.node.parts.some((p) => p.identify);
+	const parts = found.node.parts.map((p) => withIdentify(p, identify && (!marked || Boolean(p.identify))));
 	return ok(
 		mapChildren(nodes, found.parentId, (list) =>
-			list.flatMap((node) => (node.id === id ? node.parts : [node]))
+			list.flatMap((node) => (node.id === id ? parts : [node]))
 		)
 	);
 }
@@ -459,12 +710,14 @@ const FALSE_WORDS = ["false", "no", "n", "non", "faux", "0", "off"];
 const toNumber = (v) => {
 	if (typeof v === "number") return v;
 	if (typeof v === "boolean") return v ? 1 : 0;
+	// the largest number has 309 digits; longer texts are only slow to read
+	if (String(v).length > 400) return NaN;
 	let text = String(v).trim().replace(/[\s  ]/g, "");
 	// 1.234,56 or 1234,56: comma as the decimal mark
 	if (/^-?[\d.]*,\d+$/.test(text)) text = text.replace(/\./g, "").replace(",", ".");
 	// 1,234.56: comma between thousands
 	else text = text.replace(/,(?=\d{3}(\D|$))/g, "");
-	if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(text)) return NaN;
+	if (!/^[-+]?(\d+(\.\d*)?|\.\d+)(e[-+]?\d+)?$/i.test(text)) return NaN;
 	return Number(text);
 };
 
@@ -553,21 +806,25 @@ export function mappingData(shape, columns, options = {}) {
 /**
  * Applies a saved structure to new columns, matching them by name.
  * Keys whose column is gone are dropped; new columns are added at the end.
+ * A list inside a list becomes a plain group.
  * @returns {{ nodes, missing: string[], added: string[] }}
  */
 export function applyMapping(data, columns) {
 	const index = new Map(columns.map((c, i) => [c.name, i]));
 	const used = new Set();
 	const missing = [];
-	const place = (node) => {
+	const place = (node, inList) => {
 		if (node.kind === "group") {
-			const children = node.children.map(place).filter(Boolean);
-			return children.length ? { ...node, id: newId("g"), children } : null;
+			const children = node.children.map((n) => place(n, inList || isList(node))).filter(Boolean);
+			if (children.length === 0) return null;
+			const group = { ...node, id: newId("g"), children };
+			if (inList) delete group.list;
+			return group;
 		}
 		if (node.kind === "concat") {
-			const parts = node.parts.map(place).filter(Boolean);
+			const parts = node.parts.map((n) => place(n, inList)).filter(Boolean);
 			if (parts.length === 0) return null;
-			if (parts.length === 1) return { ...parts[0], key: node.key };
+			if (parts.length === 1) return { ...withIdentify(parts[0], Boolean(node.identify)), key: node.key };
 			return { ...node, id: newId("k"), parts };
 		}
 		const source = index.get(node.column);
@@ -579,7 +836,7 @@ export function applyMapping(data, columns) {
 		const { column, ...field } = node;
 		return { ...field, id: `c${source}`, source };
 	};
-	const nodes = data.shape.map(place).filter(Boolean);
+	const nodes = data.shape.map((n) => place(n, false)).filter(Boolean);
 	const added = [];
 	columns.forEach((c, i) => {
 		if (used.has(i)) return;
@@ -590,4 +847,61 @@ export function applyMapping(data, columns) {
 		nodes.push({ id: `c${i}`, kind: "field", source: i, key, include: true, type: "auto" });
 	});
 	return { nodes, missing, added };
+}
+
+// ------------------------------------------------------------------ structures written by someone else
+
+const SHAPE_LIMITS = { depth: 8, nodes: 2000, text: 1000, id: 100, separator: 100, source: 16383 };
+
+const NODE_PROPS = {
+	field: ["id", "kind", "key", "include", "source", "column", "type", "identify"],
+	concat: ["id", "kind", "key", "include", "separator", "skipEmpty", "parts", "identify"],
+	group: ["id", "kind", "key", "children", "list"],
+};
+
+const isText = (v, max) => typeof v === "string" && v.length <= max;
+const isName = (v, max) => isText(v, max) && v.trim() !== "";
+const isFlag = (v) => v === undefined || typeof v === "boolean";
+
+/**
+ * Is this the shape of a saved structure (mappingData)? For the ones received through a link:
+ * anything unknown, oversized or incoherent is refused, so that the rest of the code can trust it.
+ */
+export function isValidShape(value) {
+	const ids = new Set();
+	let count = 0;
+
+	const validNode = (node, depth, kinds) => {
+		if (++count > SHAPE_LIMITS.nodes) return false;
+		if (node === null || typeof node !== "object" || Array.isArray(node)) return false;
+		if (!kinds.includes(node.kind)) return false;
+		if (Object.keys(node).some((prop) => !NODE_PROPS[node.kind].includes(prop))) return false;
+		if (!isName(node.id, SHAPE_LIMITS.id) || ids.has(node.id)) return false;
+		ids.add(node.id);
+		if (!isName(node.key, SHAPE_LIMITS.text)) return false;
+		if (node.kind === "group") return isFlag(node.list) && validList(node.children, depth + 1);
+		if (typeof node.include !== "boolean" || !isFlag(node.identify)) return false;
+		if (node.kind === "concat") {
+			return isText(node.separator, SHAPE_LIMITS.separator) && typeof node.skipEmpty === "boolean"
+				&& Array.isArray(node.parts) && node.parts.length > 1
+				&& node.parts.every((part) => validNode(part, depth, ["field"]));
+		}
+		const { source, column, type } = node;
+		if (source === undefined && column === undefined) return false;
+		if (source !== undefined && !(Number.isInteger(source) && source >= 0 && source <= SHAPE_LIMITS.source)) return false;
+		if (column !== undefined && !isName(column, SHAPE_LIMITS.text)) return false;
+		return type === undefined || VALUE_TYPES.includes(type);
+	};
+
+	const validList = (nodes, depth) => {
+		if (!Array.isArray(nodes) || nodes.length === 0 || depth > SHAPE_LIMITS.depth) return false;
+		const keys = new Set();
+		return nodes.every((node) => {
+			if (!validNode(node, depth, ["field", "concat", "group"]) || keys.has(node.key)) return false;
+			keys.add(node.key);
+			return true;
+		});
+	};
+
+	return validList(value, 1);
 }

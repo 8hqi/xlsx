@@ -158,17 +158,20 @@
 @media (max-width: 60rem) {
 	.cv.sp {
 		grid-template-columns: minmax(0, 1fr);
-		justify-items: center;
 		min-height: 0;
 	}
 
 	.sp-intro {
 		position: static;
 		width: 100%;
-		max-width: 38rem;
 		height: auto;
 		min-height: 0;
 		padding-top: 0.5rem;
+	}
+
+	/* on the same sides as the header */
+	.sp-main {
+		max-width: none;
 	}
 
 	.sp-intro .scene3d {
@@ -205,4 +208,88 @@
 
 .cv.sp .field-card .field-btn--light:hover {
 	background: #c6d0ff;
+}
+
+/* ------------------------------------------- pictures and videos */
+.sp-files {
+	display: grid;
+	gap: 0.625rem;
+}
+
+.sp-files__add {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.875rem;
+	align-items: center;
+}
+
+.sp-files__add .sp-hint {
+	flex: 1 1 14rem;
+}
+
+.sp-files__list {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sp-files__list li {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	padding: 0.375rem;
+	background: #eef1ff;
+	border-radius: 0.625rem;
+}
+
+.sp-files__list img,
+.sp-files__list video {
+	flex: none;
+	width: 4rem;
+	height: 3rem;
+	object-fit: cover;
+	background: var(--ink);
+	border-radius: 0.375rem;
+}
+
+.sp-files__name {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	font-size: 0.9375rem;
+}
+
+.sp-files__name bdi {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sp-files__name small {
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+
+.sp-files__remove {
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	font-size: 1.375rem;
+	line-height: 1;
+	color: var(--ink);
+	background: none;
+	border: 0;
+	border-radius: 0.5rem;
+}
+
+.sp-files__remove:hover {
+	background: #c6d0ff;
+}
+
+/* files held over the form */
+.cv .sp-form.is-over {
+	outline: 3px dashed var(--cobalt);
+	outline-offset: -0.75rem;
 }

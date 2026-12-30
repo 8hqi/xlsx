@@ -25,6 +25,13 @@ import {
 	mappingColumns,
 	setIncluded,
 	ungroupNode,
+	convertRows,
+	hasList,
+	identityInfo,
+	isValidShape,
+	mergeReport,
+	setIdentify,
+	setList,
 } from "./converter";
 
 const columns = [{ name: "name" }, { name: "city" }, { name: "zip" }];
@@ -312,4 +319,292 @@ describe("finding the header row", () => {
 		expect(matchHeaderRow(sheet, ["order", "zip", "paid"])).toBe(1);
 		expect(mappingColumns({ shape: [{ kind: "group", children: [{ kind: "field", column: "zip" }] }, { kind: "field", column: "order" }] })).toEqual(["zip", "order"]);
 	});
+});
+
+describe("rows merged into lists", () => {
+	const cols = ["order_id", "customer", "city", "product", "qty"].map((name) => ({ name }));
+	const base = initialShape(cols);
+	const withItems = groupNodes(base, ["c3", "c4"], "items", { list: true }).nodes;
+	const itemsId = withItems[3].id;
+	const byOrder = setIdentify(withItems, "c0", true).nodes;
+	const orders = [
+		[1001, "Amina", "Rabat", "Pen", 2],
+		[1002, "Louis", "Lyon", "Cup", 1],
+		[1001, "Amina", "Rabat", "Ink", 1],
+		[1001, "Amina", "Rabat", "Pad", 5],
+	];
+
+	test("three rows of an order become one order with three items, even when they are not adjacent", () => {
+		const expected = [
+			{ order_id: 1001, customer: "Amina", city: "Rabat", items: [{ product: "Pen", qty: 2 }, { product: "Ink", qty: 1 }, { product: "Pad", qty: 5 }] },
+			{ order_id: 1002, customer: "Louis", city: "Lyon", items: [{ product: "Cup", qty: 1 }] },
+		];
+		expect(buildJson(orders, byOrder)).toEqual(expected);
+		// nothing marked: all the keys outside the list together
+		expect(buildJson(orders, withItems)).toEqual(expected);
+		expect(mergeReport(orders, byOrder)).toEqual({ objects: 2, rows: 4, conflicts: new Map(), blank: 0 });
+	});
+
+	test("nothing marked: rows that differ anywhere outside the list are different objects", () => {
+		const rows = [[1, "Amina", "Rabat", "Pen", 1], [1, "Amina", "Fes", "Ink", 1]];
+		expect(buildJson(rows, withItems)).toHaveLength(2);
+		// a key left out of the JSON no longer counts
+		expect(buildJson(rows, setIncluded(withItems, ["c2"], false))).toEqual([
+			{ order_id: 1, customer: "Amina", items: [{ product: "Pen", qty: 1 }, { product: "Ink", qty: 1 }] },
+		]);
+	});
+
+	test("the first non empty value is kept, and objects whose rows disagree are counted once per key", () => {
+		const rows = [
+			[1, null, "Rabat", "a", 1],
+			[1, "Amina", "Fes", "b", 1],
+			[1, "Amina B.", "Agadir", "c", 1],
+			[1, "Amina C.", null, "d", 1],
+			[2, "Louis", "Lyon", "e", 1],
+			[2, "Louis", "Paris", "f", 1],
+		];
+		const { json, merge } = convertRows(rows, byOrder);
+		expect(json[0]).toMatchObject({ customer: "Amina", city: "Rabat" });
+		expect(json[0].items).toHaveLength(4);
+		expect([...merge.conflicts].sort()).toEqual([["c1", 1], ["c2", 2]]);
+		expect(mergeReport(rows, byOrder)).toEqual(merge);
+		// what is not in the JSON is not a dropped value
+		expect([...mergeReport(rows, setIncluded(byOrder, ["c2"], false)).conflicts.keys()]).toEqual(["c1"]);
+	});
+
+	test("1001 and \"1001\" are the same order; 007 and 7, or A1 and a1, are not", () => {
+		const count = (...ids) => buildJson(ids.map((id) => [id, "x", "y", "p", 1]), byOrder).length;
+		expect(count(1001, "1001", " 1001 ")).toBe(1);
+		expect(count("007", 7)).toBe(2);
+		expect(count("A1", "a1")).toBe(2);
+		// compared after the conversion to the type of the key
+		const typed = setFieldType(byOrder, "c0", "integer").nodes;
+		expect(buildJson([["007", "x", "y", "p", 1], [7, "x", "y", "q", 1]], typed)).toEqual([
+			{ order_id: 7, customer: "x", city: "y", items: [{ product: "p", qty: 1 }, { product: "q", qty: 1 }] },
+		]);
+	});
+
+	test("neighbouring values are not mixed up, nor an empty cell with a text", () => {
+		const rows = [["ab", "c", null, "p", 1], ["a", "bc", null, "q", 1], ["a", "bc", "-", "r", 1], ["1:a", null, null, "s", 1]];
+		expect(buildJson(rows, withItems)).toHaveLength(4);
+	});
+
+	test("rows without any identifying value are never merged, and are counted", () => {
+		const rows = [[null, "Amina", null, "Pen", 1], [" ", "Amina", null, "Ink", 1], [1, "Louis", null, "Cup", 1]];
+		expect(buildJson(rows, byOrder)).toHaveLength(3);
+		expect(mergeReport(rows, byOrder)).toMatchObject({ objects: 3, blank: 2 });
+		// a value that cannot be converted is empty too
+		const typed = setFieldType(byOrder, "c0", "integer").nodes;
+		expect(buildJson([["n/a", "x", null, "p", 1], ["n/a", "x", null, "q", 1]], typed)).toHaveLength(2);
+	});
+
+	test("the identifying key can be left out of the JSON", () => {
+		const shape = setIncluded(byOrder, ["c0", "c1", "c2"], false);
+		expect(buildJson(orders, shape)).toEqual([
+			{ items: [{ product: "Pen", qty: 2 }, { product: "Ink", qty: 1 }, { product: "Pad", qty: 5 }] },
+			{ items: [{ product: "Cup", qty: 1 }] },
+		]);
+	});
+
+	test("empty entries are skipped, and empty cells follow the option", () => {
+		const rows = [[1, "Amina", null, "Pen", null], [1, null, null, null, " "], [2, null, null, null, null]];
+		expect(buildJson(rows, byOrder)).toEqual([
+			{ order_id: 1, customer: "Amina", city: null, items: [{ product: "Pen", qty: null }] },
+			{ order_id: 2, customer: null, city: null, items: [] },
+		]);
+		expect(buildJson(rows, byOrder, { emptyCells: "omit" })).toEqual([
+			{ order_id: 1, customer: "Amina", items: [{ product: "Pen" }] },
+			{ order_id: 2, items: [] },
+		]);
+		expect(buildJson(rows, byOrder, { emptyCells: "empty" })[0]).toEqual({ order_id: 1, customer: "Amina", city: "", items: [{ product: "Pen", qty: "" }] });
+	});
+
+	test("excluded fields of a list do not make an entry; a list with nothing in the JSON is left out", () => {
+		const noProduct = setIncluded(byOrder, ["c3"], false);
+		expect(buildJson([[1, "x", "y", "Pen", null], [1, "x", "y", "Ink", 0]], noProduct)[0].items).toEqual([{ qty: 0 }]);
+		const none = setIncluded(byOrder, ["c3", "c4"], false);
+		expect(buildJson(orders, none)).toEqual([{ order_id: 1001, customer: "Amina", city: "Rabat" }, { order_id: 1002, customer: "Louis", city: "Lyon" }]);
+	});
+
+	test("every key in a list: each row stays its own object", () => {
+		const all = groupNodes(base, base.map((n) => n.id), "lines", { list: true }).nodes;
+		const out = buildJson(orders, all);
+		expect(out).toHaveLength(4);
+		expect(out[0]).toEqual({ lines: [{ order_id: 1001, customer: "Amina", city: "Rabat", product: "Pen", qty: 2 }] });
+		expect(identityInfo(all)).toEqual({ paths: [], marked: false });
+	});
+
+	test("a list in a group, a group in a list, and two lists side by side", () => {
+		let shape = groupNodes(byOrder, ["c1", itemsId], "customer").nodes;
+		expect(buildJson(orders, shape, { emptyCells: "omit" })[1]).toEqual({ order_id: 1002, customer: { customer: "Louis", items: [{ product: "Cup", qty: 1 }] }, city: "Lyon" });
+		expect(fieldsBySource(shape).get(3)).toMatchObject({ path: ["customer", "items", "product"], lists: [1] });
+		expect(fieldsBySource(shape).get(0).lists).toEqual([]);
+
+		shape = groupNodes(byOrder, ["c4"], "detail").nodes;
+		expect(buildJson(orders, shape)[1].items).toEqual([{ product: "Cup", detail: { qty: 1 } }]);
+
+		shape = setIdentify(initialShape(cols), "c0", true).nodes;
+		shape = groupNodes(shape, ["c3"], "products", { list: true }).nodes;
+		shape = groupNodes(shape, ["c4"], "quantities", { list: true }).nodes;
+		expect(buildJson([[1, null, null, "a", null], [1, null, null, "b", 3]], shape)[0]).toMatchObject({
+			products: [{ product: "a" }, { product: "b" }],
+			quantities: [{ qty: 3 }],
+		});
+	});
+
+	test("typed fields and concatenations in and out of the list", () => {
+		let shape = setFieldType(byOrder, "c4", "text").nodes;
+		shape = concatNodes(shape, ["c1", "c2"], { key: "who", separator: ", " }).nodes;
+		expect(buildJson(orders, shape)[1]).toEqual({ order_id: 1002, who: "Louis, Lyon", items: [{ product: "Cup", qty: "1" }] });
+		const rows = [[1, "Amina", null, "a", 1], [1, "Amina", "Rabat", "b", 1]];
+		expect([...mergeReport(rows, shape).conflicts]).toEqual([[shape[1].id, 1]]);
+		const joined = concatNodes(byOrder, ["c3", "c4"], { key: "line", separator: " x" }).nodes;
+		expect(buildJson(orders, joined)[1].items).toEqual([{ line: "Cup x1" }]);
+	});
+
+	test("a combined key takes over what identified its parts, and gives it back", () => {
+		const made = concatNodes(byOrder, ["c0", "c2"], { key: "ref" }).nodes;
+		expect(made[0].identify).toBe(true);
+		expect(identityInfo(made)).toEqual({ paths: [["ref"]], marked: true });
+		expect(splitConcat(made, made[0].id).nodes.map((n) => Boolean(n.identify))).toEqual([true, false, false, false]);
+		const off = setIdentify(made, made[0].id, false).nodes;
+		expect(identityInfo(splitConcat(off, made[0].id).nodes).marked).toBe(false);
+		// marked once combined: all of its parts together say the same
+		const later = concatNodes(withItems, ["c0", "c2"], { key: "ref" }).nodes;
+		const marked = setIdentify(later, later[0].id, true).nodes;
+		expect(identityInfo(splitConcat(marked, marked[0].id).nodes).paths).toEqual([["order_id"], ["city"]]);
+	});
+
+	test("a list inside a list is refused", () => {
+		expect(groupNodes(withItems, ["c3"], "x", { list: true }).error).toBe("nestedList");
+		expect(groupNodes(withItems, ["c0", itemsId], "x", { list: true }).error).toBe("nestedList");
+		const outer = groupNodes(withItems, ["c0", itemsId], "outer").nodes;
+		expect(setList(outer, outer[0].id, true).error).toBe("nestedList");
+		const inner = groupNodes(withItems, ["c3"], "x").nodes;
+		expect(setList(inner, inner[3].children[0].id, true).error).toBe("nestedList");
+		// deeper, through a plain group
+		const deep = groupNodes(inner, ["c3"], "y").nodes;
+		expect(setList(deep, deep[3].children[0].children[0].id, true).error).toBe("nestedList");
+	});
+
+	test("moving out of a list, ungrouping it, and turning it back into a plain group", () => {
+		const out = moveOut(byOrder, "c4").nodes;
+		expect(buildJson(orders, out)[1]).toEqual({ order_id: 1002, customer: "Louis", city: "Lyon", items: [{ product: "Cup" }], qty: 1 });
+		expect(hasList(ungroupNode(byOrder, itemsId).nodes)).toBe(false);
+		const plain = setList(byOrder, itemsId, false).nodes;
+		expect(buildJson(orders, plain)).toHaveLength(4);
+		expect(convertRows(orders, plain).merge).toBeNull();
+		expect(mergeReport(orders, plain)).toEqual({ objects: 4, rows: 4, conflicts: new Map(), blank: 0 });
+	});
+
+	test("setList and setIdentify check the node and do not change their input", () => {
+		const before = JSON.stringify(withItems);
+		expect(setList(withItems, "c0", true).error).toBe("notFound");
+		expect(setIdentify(withItems, itemsId, true).error).toBe("notFound");
+		expect(setIdentify(withItems, "c3", true).error).toBe("identifyInList");
+		expect(setIdentify(withItems, "nope", true).error).toBe("notFound");
+		setIdentify(withItems, "c0", true);
+		setList(withItems, itemsId, false);
+		buildJson(orders, withItems);
+		expect(JSON.stringify(withItems)).toBe(before);
+		expect(identityInfo(base)).toBeNull();
+	});
+
+	test("a column called __proto__ is a key like another, as a value, a group or a list", () => {
+		const rows = [["__proto__", "x"], ["__proto__", "y"]];
+		const shape = initialShape([{ name: "__proto__" }, { name: "constructor" }]);
+		expect(JSON.stringify(buildJson(rows, shape)[0])).toBe('{"__proto__":"__proto__","constructor":"x"}');
+		const list = groupNodes(shape, ["c0"], "id").nodes;
+		const made = groupNodes(list, ["c1"], "__proto__", { list: true }).nodes;
+		const out = buildJson(rows, made);
+		expect(JSON.stringify(out)).toBe('[{"id":{"__proto__":"__proto__"},"__proto__":[{"constructor":"x"},{"constructor":"y"}]}]');
+		expect(Object.getPrototypeOf(out[0])).toBe(Object.prototype);
+	});
+
+	test("saved and applied to a file with its columns in another order", () => {
+		const shape = concatNodes(byOrder, ["c0", "c1"], { key: "ref", separator: "-" }).nodes;
+		const data = JSON.parse(JSON.stringify(mappingData(shape, cols)));
+		expect(isValidShape(data.shape)).toBe(true);
+		const order = [4, 3, 2, 1, 0];
+		const { nodes, missing } = applyMapping(data, order.map((i) => cols[i]));
+		expect(missing).toEqual([]);
+		expect(nodes[0].parts[0].identify).toBe(true);
+		expect(buildJson(orders.map((r) => order.map((i) => r[i])), nodes)).toEqual(buildJson(orders, shape));
+
+		// one part left: the plain key still tells the objects apart
+		const less = applyMapping(data, [cols[1], cols[2], cols[3], cols[4]]).nodes;
+		expect(less[0]).toMatchObject({ kind: "field", key: "ref", identify: true });
+	});
+
+	test("a loaded list inside a list becomes a plain group", () => {
+		const field = (column, extra) => ({ id: `f${column}`, kind: "field", key: column, column, include: true, type: "auto", ...extra });
+		const shape = [field("order_id"), { id: "a", kind: "group", key: "items", list: true, children: [field("product"), { id: "b", kind: "group", key: "more", list: true, children: [field("qty")] }] }];
+		expect(isValidShape(shape)).toBe(true);
+		const { nodes } = applyMapping({ shape }, [cols[0], cols[3], cols[4]]);
+		expect(nodes[1].children[1].list).toBeUndefined();
+		const expected = [{ order_id: 1, items: [{ product: "Pen", more: { qty: 2 } }] }];
+		expect(buildJson([[1, "Pen", 2]], nodes)).toEqual(expected);
+		// used as it is, the same
+		const raw = initialShape([cols[0], cols[3], cols[4]]);
+		const nested = [raw[0], { id: "a", kind: "group", key: "items", list: true, children: [raw[1], { id: "b", kind: "group", key: "more", list: true, children: [raw[2]] }] }];
+		expect(buildJson([[1, "Pen", 2]], nested)).toEqual(expected);
+		expect(fieldsBySource(nested).get(2).lists).toEqual([0]);
+	});
+
+	test("100,000 rows into 30,000 objects stay fast", () => {
+		const rows = Array.from({ length: 100000 }, (_, i) => [`ORD-${i % 30000}`, `Customer ${i % 30000}`, i % 3 ? "Rabat" : "Lyon", `P${i}`, i]);
+		for (const shape of [withItems, byOrder]) {
+			const start = performance.now();
+			const { json } = convertRows(rows, shape);
+			expect(performance.now() - start).toBeLessThan(2000);
+			expect(json).toHaveLength(30000);
+			expect(json.reduce((n, o) => n + o.items.length, 0)).toBe(100000);
+			expect(json[0].items.map((x) => x.qty)).toEqual([0, 30000, 60000, 90000]);
+		}
+	});
+});
+
+describe("structures received through a link", () => {
+	const field = (id, extra) => ({ id, kind: "field", key: id, column: id, include: true, type: "auto", ...extra });
+	const group = (id, children, extra) => ({ id, kind: "group", key: id, children, ...extra });
+	const concat = (id, extra) => ({ id, kind: "concat", key: id, include: true, separator: " ", skipEmpty: true, parts: [field(`${id}1`), field(`${id}2`)], ...extra });
+	const nest = (depth) => (depth === 1 ? [field("leaf")] : [group(`g${depth}`, nest(depth - 1))]);
+
+	test.each([
+		["fields, groups, lists and concats", [field("a", { source: 3, identify: true }), group("g", [field("b")], { list: true }), concat("c", { identify: false })]],
+		["a field without a type, saved before types", [field("a", { type: undefined })]],
+		["8 levels", nest(8)],
+		["2000 keys", Array.from({ length: 2000 }, (_, i) => field(`f${i}`))],
+	])("accepted: %s", (_, shape) => expect(isValidShape(shape)).toBe(true));
+
+	test.each([
+		["not a list", { a: 1 }],
+		["nothing", null],
+		["no key at all", []],
+		["9 levels", nest(9)],
+		["2001 keys", Array.from({ length: 2001 }, (_, i) => field(`f${i}`))],
+		["2001 keys counting the parts", [concat("c"), ...Array.from({ length: 1998 }, (_, i) => field(`f${i}`))]],
+		["an unknown kind", [field("a", { kind: "script" })]],
+		["a kind from the prototype", [field("a", { kind: "constructor" })]],
+		["a node that is not an object", ["a"]],
+		["an unknown property", [field("a", { html: "<b>" })]],
+		["__proto__ as a property", JSON.parse('[{"id":"a","kind":"field","key":"a","column":"a","include":true,"__proto__":{}}]')],
+		["a key that is not text", [field("a", { key: { a: 1 } })]],
+		["a blank key", [field("a", { key: "  " })]],
+		["a very long key", [field("a", { key: "x".repeat(1001) })]],
+		["two keys with the same name", [field("a"), field("b", { key: "a" })]],
+		["two nodes with the same id", [field("a"), field("a", { key: "b" })]],
+		["no column", [field("a", { column: undefined })]],
+		["a source path", [field("a", { source: ["a"] })]],
+		["a negative source", [field("a", { source: -1 })]],
+		["a source that is not whole", [field("a", { source: 1.5 })]],
+		["an unknown type", [field("a", { type: "money" })]],
+		["include that is not a boolean", [field("a", { include: "yes" })]],
+		["identify that is not a boolean", [field("a", { identify: 1 })]],
+		["list that is not a boolean", [group("g", [field("a")], { list: "yes" })]],
+		["an empty group", [group("g", [])]],
+		["a very long separator", [concat("c", { separator: "-".repeat(101) })]],
+		["a concat of one part", [concat("c", { parts: [field("a")] })]],
+		["a group in a concat", [concat("c", { parts: [field("a"), group("g", [field("b")])] })]],
+	])("refused: %s", (_, shape) => expect(isValidShape(shape)).toBe(false));
 });

@@ -1,0 +1,90 @@
+{
+  "name": {
+    "message": "XLSX : tableaux vers Excel et JSON"
+  },
+  "description": {
+    "message": "Récupère les tableaux de la page affichée : ouvrez-les dans XLSX, copiez-les en JSON ou enregistrez-les en CSV."
+  },
+  "title": {
+    "message": "Tableaux de cette page"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "reading": {
+    "message": "Lecture de la page…"
+  },
+  "size": {
+    "message": "Lignes : $ROWS$, colonnes : $COLUMNS$",
+    "placeholders": {
+      "rows": {
+        "content": "$1"
+      },
+      "columns": {
+        "content": "$2"
+      }
+    }
+  },
+  "cut": {
+    "message": "(trop grand : seulement le début)"
+  },
+  "open": {
+    "message": "Ouvrir dans XLSX"
+  },
+  "copyJson": {
+    "message": "Copier le JSON"
+  },
+  "csv": {
+    "message": "CSV"
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copyFailed": {
+    "message": "Non copié"
+  },
+  "none": {
+    "message": "Il n’y a pas de tableau sur cette page."
+  },
+  "notAllowed": {
+    "message": "Chrome ne laisse pas les extensions lire cette page."
+  },
+  "setUp": {
+    "message": "Pour ouvrir des tableaux dans XLSX, indiquez d’abord son adresse dans les réglages."
+  },
+  "failed": {
+    "message": "$SITE$ n’a pas répondu. Vérifiez l’adresse dans les réglages.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsTitle": {
+    "message": "Extension XLSX"
+  },
+  "siteLabel": {
+    "message": "Adresse de votre site XLSX"
+  },
+  "siteHelp": {
+    "message": "Les tableaux s’ouvrent dans le convertisseur de ce site. Chrome vous demandera de l’autoriser."
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saved": {
+    "message": "Enregistré. Ouvrez une page avec un tableau et cliquez sur l’extension."
+  },
+  "siteInvalid": {
+    "message": "Cette adresse n’est pas valide."
+  },
+  "siteRefused": {
+    "message": "Sans cette autorisation, les tableaux ne peuvent pas s’ouvrir dans XLSX. La copie et l’enregistrement fonctionnent toujours."
+  },
+  "privacyTitle": {
+    "message": "Vos données"
+  },
+  "privacy": {
+    "message": "Une page n’est lue que lorsque vous cliquez sur l’extension. Ses tableaux restent dans votre navigateur : rien n’est envoyé à un serveur."
+  }
+}

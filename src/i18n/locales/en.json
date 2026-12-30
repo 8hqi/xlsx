@@ -24,7 +24,14 @@
 		"logout": "Log out",
 		"signIn": "Sign in",
 		"signUp": "Sign up",
-		"account": "Your account"
+		"account": "Your account",
+		"more": "More tools",
+		"combine": "Combine files",
+		"compare": "Compare files",
+		"apiToExcel": "API to Excel",
+		"menu": "Menu",
+		"fakeData": "Fake data",
+		"blog": "Blog"
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -79,6 +86,13 @@
 		"closing": {
 			"title": "Open a spreadsheet and start converting.",
 			"text": "No account needed. Create one to save your structures and requests. Your files are read in the browser, never uploaded."
+		},
+		"footer": {
+			"label": "All the tools",
+			"files": "Your files",
+			"data": "JSON and APIs",
+			"site": "XLSX",
+			"about": "Free tools to convert, clean, combine and compare your spreadsheets. They also work on your phone."
 		}
 	},
 	"login": {
@@ -291,7 +305,9 @@
 			"selectColumn": "Select at least one column.",
 			"notFound": "This key no longer exists.",
 			"concatTwo": "Select at least two keys to combine them.",
-			"concatFields": "Only simple keys can be combined, not groups or combined keys."
+			"concatFields": "Only simple keys can be combined, not groups or combined keys.",
+			"nestedList": "A list cannot contain another list.",
+			"identifyInList": "A key inside a list cannot say which rows go together."
 		},
 		"file": {
 			"replace": "Open another file",
@@ -313,7 +329,8 @@
 			"shown": "{{shown}} of {{total}} rows shown",
 			"selectColumn": "Select the column {{name}}",
 			"headerRow": "Headers in",
-			"rowNumber": "row {{row}}"
+			"rowNumber": "row {{row}}",
+			"editCell": "Edit {{column}}, row {{row}}"
 		},
 		"keys": {
 			"title": "JSON keys",
@@ -416,6 +433,20 @@
 			"integer": "integer",
 			"boolean": "true/false",
 			"date": "date"
+		},
+		"tools": {
+			"label": "Prepare the data",
+			"clean": "Clean data",
+			"checks": "Check data",
+			"problemRows_one": "{{count}} row to fix",
+			"problemRows_other": "{{count}} rows to fix",
+			"editHint": "Double-click a cell to correct it.",
+			"notOfType": "Can’t be read as: {{type}}",
+			"notHidden_one": "The column {{names}} should be hidden but isn’t in this file. Check that its data isn’t under another name before you share the result.",
+			"notHidden_other": "These columns should be hidden but aren’t in this file: {{names}}. Check that their data isn’t under other names before you share the result.",
+			"stepsFromLink": "It was made by someone else and changes your data: {{names}}. Check the steps below.",
+			"partsShown_one": "The column {{names}} was cut from a hidden column and still shows its data. Hide it too.",
+			"partsShown_other": "The columns {{names}} were cut from a hidden column and still show its data. Hide them too."
 		}
 	},
 	"apiTester": {
@@ -642,7 +673,8 @@
 		"title": "Saved structures",
 		"help": {
 			"sheet": "Save the keys you built to apply them to next month's file. Columns are matched by their header.",
-			"json": "Save the keys you built to apply them to other JSON with the same keys."
+			"json": "Save the keys you built to apply them to other JSON with the same keys.",
+			"fake": "Save this structure to create the same kind of data again later."
 		},
 		"name": "Name of the structure",
 		"save": "Save",
@@ -778,7 +810,31 @@
 			"invalidEmail": "Enter a valid email address.",
 			"messageLength": "Write at least 10 characters.",
 			"tooMany": "Too many messages sent. Try again in an hour.",
-			"failed": "The message couldn't be sent. Check your connection and try again."
+			"failed": "The message couldn't be sent. Check your connection and try again.",
+			"fileCount": "Attach 5 files at most.",
+			"fileType": "Only PNG, JPEG, WebP and GIF images, and MP4, MOV and WebM videos can be attached.",
+			"fileRead": "This file could not be read. Choose it again.",
+			"videoSize": "A video can be 20 MB at most. Send a shorter one.",
+			"imageSize": "An image can be 5 MB at most.",
+			"totalSize": "The files can be 25 MB in all. Remove one.",
+			"storage": "We cannot receive files right now. Remove them and send your message without them."
+		},
+		"files": {
+			"add": "Add images or a video",
+			"limits": "Up to 5 files: images 5 MB, videos 20 MB, 25 MB in all.",
+			"reading": "Preparing…",
+			"remove": "Remove {{name}}"
+		},
+		"megabytes": "{{size}} MB",
+		"sendingPart": "Sending… {{percent}}%",
+		"admin": {
+			"title": "Contact messages",
+			"text": "What visitors wrote, with their images and videos.",
+			"read": "Read the messages",
+			"none": "No message.",
+			"older": "Older messages",
+			"newest": "Newest messages",
+			"deleteError": "The message could not be deleted. Try again."
 		}
 	},
 	"dbLoad": {
@@ -914,6 +970,893 @@
 			"noKey": "No key column in {{tables}}: their rows are simply inserted. Tick the key columns to update or skip existing rows.",
 			"issues_one": "{{count}} value can't be converted to its column type and becomes NULL. Check the types in step 2.",
 			"issues_other": "{{count}} values can't be converted to their column type and become NULL. Check the types in step 2."
+		}
+	},
+	"tableSource": {
+		"sheet": "Sheet",
+		"drop": "or drop it here"
+	},
+	"apiToExcel": {
+		"title": "API to Excel",
+		"text": "Read a list from an API, page after page, and download it as a spreadsheet.",
+		"url": "URL of the list",
+		"hint": "Only GET requests are sent. Reading the first page shows how the API splits its list.",
+		"readFirst": "Read the first page",
+		"fetchAll": "Fetch everything",
+		"stop": "Stop",
+		"resume": "Continue from page {{page}}",
+		"options": "Authentication and headers",
+		"headers": "Headers",
+		"optionsNote": "Sent with every page. Kept in this tab only and cleared when you leave the page.",
+		"pages_one": "{{count}} page",
+		"pages_other": "{{count}} pages",
+		"empty": {
+			"title": "Start with the URL of a list",
+			"text": "Paste the address that returns your customers, orders or products. You check the first page, then fetch the others.",
+			"example": "Or try a public example:"
+		},
+		"progress": {
+			"first": "Reading the first page from {{host}}…",
+			"total": "of {{total}} announced",
+			"waiting": "The API asked to slow down or didn’t answer. Trying again in {{seconds}} s.",
+			"label": "Rows read"
+		},
+		"paging": {
+			"title": "Pages of the list",
+			"found_one": "{{count}} item found on the first page.",
+			"found_other": "{{count}} items found on the first page.",
+			"total": "The API announces {{total}} in total.",
+			"list": "List to read",
+			"type": "How to get the next page",
+			"types": {
+				"none": "There is only one page",
+				"page": "Page number",
+				"offset": "Offset (items to skip)",
+				"cursor": "Token from the reply",
+				"link": "Link to the next page"
+			},
+			"param": "URL parameter",
+			"start": "First value",
+			"cursorPath": "Where the token is in the reply",
+			"linkPath": "Where the link is in the reply (empty: Link header)",
+			"maxPages": "Pages to read at most",
+			"guess": "The API announces more items but doesn’t say how to ask for them. Check the parameter in its documentation.",
+			"help": {
+				"none": "One request is sent. If the API has more pages, choose how to get them.",
+				"page": "The number goes up by 1 until a page is empty.",
+				"offset": "The number goes up by the count of items received until a page is empty.",
+				"cursor": "The token found in each reply is sent in the next request, until there is none.",
+				"link": "The link found in each reply is followed, only when it stays on the same site."
+			}
+		},
+		"errors": {
+			"param": "Enter the name of the parameter.",
+			"start": "Enter a whole number, 0 or more.",
+			"path": "Enter where the token is, for example meta.next_cursor.",
+			"maxPages": "Enter a number from 1 to {{max}}."
+		},
+		"result": {
+			"title": "Result",
+			"excel": "Download Excel",
+			"csv": "Download CSV",
+			"json": "Open in Excel to JSON",
+			"preview": "First rows",
+			"empty": "The API sent an empty list.",
+			"excelFailed": "The Excel file couldn’t be created. Try the CSV file instead.",
+			"firstRows": "First {{shown}} rows of {{total}}. The files hold them all.",
+			"firstColumns": "First {{shown}} columns of {{total}}. The files hold them all."
+		},
+		"warnings": {
+			"maxPages_one": "Stopped after {{count}} page, the limit you set. There may be more rows.",
+			"maxPages_other": "Stopped after {{count}} pages, the limit you set. There may be more rows.",
+			"maxItems": "Stopped at {{max}} rows, the most this page can read. There are probably more.",
+			"dropped_one": "{{count}} row of the last page was left out.",
+			"dropped_other": "{{count}} rows of the last page were left out.",
+			"repeated": "The API sent a page it had already sent, so reading stopped. If rows are missing, the way to get the next page is probably wrong.",
+			"aborted": "You stopped before the end. The rows read so far are below.",
+			"total": "The API announced {{total}} items but sent {{rows}}. Check that nothing is missing.",
+			"repeatedIds_one": "{{count}} row has an id already present. The list may have changed while it was read.",
+			"repeatedIds_other": "{{count}} rows have an id already present. The list may have changed while it was read.",
+			"rounded_one": "{{count}} number is too long to be read exactly: its last digits may be wrong.",
+			"rounded_other": "{{count}} numbers are too long to be read exactly: their last digits may be wrong.",
+			"cut_one": "{{count}} text is longer than an Excel cell allows (32,767 characters). It is cut in the Excel file and complete in the CSV.",
+			"cut_other": "{{count}} texts are longer than an Excel cell allows (32,767 characters). They are cut in the Excel file and complete in the CSV.",
+			"columns_one": "{{count}} column doesn’t fit in an Excel sheet. It is only in the CSV.",
+			"columns_other": "{{count}} columns don’t fit in an Excel sheet. They are only in the CSV."
+		},
+		"failure": {
+			"kept": "The pages before page {{page}} are kept below.",
+			"retryAfter": "The API asks to wait {{minutes}} min before trying again.",
+			"denied": {
+				"title": "{{host}} refused access ({{status}})",
+				"text": "Check the token, the user name or the headers under Authentication and headers."
+			},
+			"notFound": {
+				"title": "{{host}} has nothing at this address ({{status}})",
+				"text": "Check the path of the URL."
+			},
+			"tooMany": {
+				"title": "{{host}} gets too many requests ({{status}})",
+				"text": "Several tries were refused. Wait a little, then try again."
+			},
+			"server": {
+				"title": "{{host}} had a problem ({{status}})",
+				"text": "The error comes from the API. Try again later."
+			},
+			"status": {
+				"title": "{{host}} refused the request ({{status}})",
+				"text": "Check the parameters of the URL and the way to get the next page."
+			},
+			"redirect": {
+				"title": "{{host}} redirects to another address ({{status}})",
+				"text": "Redirects are not followed, to protect your credentials. Enter the final address."
+			},
+			"truncated": {
+				"title": "This page is too big",
+				"text": "The XLSX server reads 5 MB per page at most. Ask the API for fewer items per page, or send from this browser."
+			},
+			"notJson": {
+				"title": "The reply isn’t JSON",
+				"text": "The URL may lead to a web page instead of the API."
+			},
+			"noList": {
+				"title": "No list in the reply",
+				"text": "The reply holds no list of objects. Check that the URL returns several items, not only one."
+			},
+			"otherOrigin": {
+				"title": "The next page is on another site",
+				"text": "Reading stopped so that your credentials are only sent to {{host}}. Try another way to get the next page."
+			},
+			"badNextUrl": {
+				"title": "The link to the next page can’t be used",
+				"text": "It isn’t an http or https address. Check where the link is in the reply."
+			},
+			"badCursor": {
+				"title": "The token can’t be used",
+				"text": "The place you entered holds an object or a list. Enter the place of the token itself."
+			}
+		}
+	},
+	"combine": {
+		"title": "Combine spreadsheets",
+		"text": "Put several files under one another, or bring in columns from a second sheet. The files are read in your browser and never uploaded.",
+		"more_one": "and {{count}} more",
+		"more_other": "and {{count}} more",
+		"modes": {
+			"legend": "What do you want to do?",
+			"stack": "Stack files",
+			"stackHint": "Twelve monthly files, or several sheets, become one table.",
+			"match": "Match two sheets",
+			"matchHint": "Add columns from a second sheet using a shared column, like VLOOKUP without the formula."
+		},
+		"stack": {
+			"files": "Files to stack",
+			"choose": "Choose files",
+			"addFiles": "Add files",
+			"drop": "or drop them here",
+			"clear": "Remove all",
+			"alreadyAdded": "{{name}} is already in the list. It wasn’t added again.",
+			"emptySheet": "no rows",
+			"headerRowOf": "Header row of {{name}}",
+			"up": "Move {{name}} up",
+			"down": "Move {{name}} down",
+			"remove": "Remove {{name}}",
+			"moved": "{{name}} is now {{position}} of {{total}}.",
+			"otherSheets_one": "{{count}} other sheet is available. Tick it to add it.",
+			"otherSheets_other": "{{count}} other sheets are available. Tick the ones to add.",
+			"tickAll": "Tick every sheet",
+			"addSource": "Add a column that says where each row comes from",
+			"sourceColumn": "Column name",
+			"sourceDefault": "Source",
+			"nothingTicked": "Tick at least one sheet to see the result.",
+			"oneOnly": "Only one sheet is ticked. Add another one to stack them.",
+			"uneven_one": "{{count}} column isn’t in every sheet. Check that its header wasn’t renamed:",
+			"uneven_other": "{{count}} columns aren’t in every sheet. Check that a header wasn’t renamed:",
+			"rowsAdded_one": "{{count}} row added",
+			"rowsAdded_other": "{{count}} rows added",
+			"missing": "Not in this sheet, left empty:",
+			"only": "Only in this sheet:",
+			"respelled": "Spelled differently, treated as the same column:",
+			"rule": "Columns are matched by name. Capital letters, accents and spaces around the name don’t matter."
+		},
+		"match": {
+			"left": "Main sheet",
+			"right": "Sheet with the columns to add",
+			"keys": "Shared column",
+			"keysHint": "The column that identifies the same thing in both sheets, such as a customer number.",
+			"leftKey": "In the main sheet",
+			"rightKey": "In the second sheet",
+			"chooseColumn": "Choose a column",
+			"noKeys": "Choose the shared column in both sheets to see the result.",
+			"columns": "Columns to add",
+			"all": "Tick all",
+			"none": "Untick all",
+			"noColumns": "No column is ticked, so nothing is added to the main sheet.",
+			"options": "Options",
+			"keepAll": "Keep the rows without a match",
+			"ignoreCase": "Ignore capital letters",
+			"rule": "The number 1 and the text “1” match, and spaces around a value are ignored. “007” and “7” are different. Empty cells never match.",
+			"matched_one": "{{count}} row has a match.",
+			"matched_other": "{{count}} rows have a match.",
+			"unmatched_one": "{{count}} row has no match in the second sheet. Value not found:",
+			"unmatched_other": "{{count}} rows have no match in the second sheet. Values not found, for example:",
+			"blankKeys_one": "{{count}} row has an empty shared column, so it can’t be matched.",
+			"blankKeys_other": "{{count}} rows have an empty shared column, so they can’t be matched.",
+			"dropped_one": "{{count}} row without a match is left out of the result.",
+			"dropped_other": "{{count}} rows without a match are left out of the result.",
+			"duplicateKeys_one": "{{count}} value is there several times in the second sheet. Its first row was used:",
+			"duplicateKeys_other": "{{count}} values are there several times in the second sheet. The first row of each was used:",
+			"unusedRight_one": "{{count}} row of the second sheet matches nothing in the main sheet.",
+			"unusedRight_other": "{{count}} rows of the second sheet match nothing in the main sheet.",
+			"renamed": "Renamed, because the main sheet already has a column with this name:"
+		},
+		"result": {
+			"title": "Result",
+			"excel": "Download Excel",
+			"csv": "Download CSV",
+			"json": "Open in Excel to JSON",
+			"preview": "Preview of the result",
+			"empty": "The result has no rows.",
+			"firstRows": "First {{shown}} of {{total}} rows shown.",
+			"firstColumns": "First {{shown}} of {{total}} columns shown.",
+			"tooBig": "This table is too large for an Excel sheet (1,048,576 rows and 16,384 columns at most). Download it as CSV.",
+			"excelFailed": "The Excel file couldn’t be created. The table may be too large, or a cell may hold too much text. Download it as CSV."
+		}
+	},
+	"compare": {
+		"title": "Compare two files",
+		"text": "See which rows were added, removed or changed between two versions of a file, and export only the changes. The files stay in your browser.",
+		"sample": "Try with sample files",
+		"before": "Before",
+		"after": "After",
+		"swap": "Swap",
+		"missingFile": "Open the second file to compare.",
+		"noSharedColumn": "These two files have no column name in common. Check the sheet and the header row of each file.",
+		"key": {
+			"legend": "Columns that identify a row",
+			"hint": "Rows with the same values here are the same record in both files.",
+			"required": "Choose at least one column.",
+			"notFound": "No column identifies the rows by itself. Choose one or several columns.",
+			"unique": "No duplicate and no empty key in either file.",
+			"duplicatesBefore_one": "Before: {{count}} row has a repeated key.",
+			"duplicatesBefore_other": "Before: {{count}} rows have a repeated key.",
+			"duplicatesAfter_one": "After: {{count}} row has a repeated key.",
+			"duplicatesAfter_other": "After: {{count}} rows have a repeated key.",
+			"duplicatesRule": "Rows with the same key are paired by identical content, then in order. Check them, or add a column to the key.",
+			"blankBefore_one": "Before: {{count}} row has an empty key.",
+			"blankBefore_other": "Before: {{count}} rows have an empty key.",
+			"blankAfter_one": "After: {{count}} row has an empty key.",
+			"blankAfter_other": "After: {{count}} rows have an empty key.",
+			"blankRule": "A row with an empty key counts as unchanged if the other file has the same row. Otherwise it is added or removed."
+		},
+		"options": {
+			"title": "How to compare",
+			"ignoreCase": "Ignore upper and lower case",
+			"ignoreColumns": "Columns to ignore",
+			"ignoreColumnsHint": "A difference in these columns does not count as a change.",
+			"rules": "The order of rows and columns and the spaces around a value do not count. The number 1 and the text “1” are equal, “007” and 7 are not."
+		},
+		"result": {
+			"title": "Differences",
+			"added": "Added",
+			"removed": "Removed",
+			"changed": "Changed",
+			"unchanged_one": "{{count}} row unchanged.",
+			"unchanged_other": "{{count}} rows unchanged.",
+			"identical": "No difference: both files hold the same data.",
+			"sameRows": "No difference in the compared columns.",
+			"columnsAdded_one": "Column only in the “After” file, not compared: {{names}}",
+			"columnsAdded_other": "{{count}} columns only in the “After” file, not compared: {{names}}",
+			"columnsRemoved_one": "Column only in the “Before” file, not compared: {{names}}",
+			"columnsRemoved_other": "{{count}} columns only in the “Before” file, not compared: {{names}}"
+		},
+		"actions": {
+			"download": "Download the changes (Excel)",
+			"openJson": "Convert added and changed rows to JSON",
+			"openJsonHint_one": "{{count}} row, with its new values",
+			"openJsonHint_other": "{{count}} rows, with their new values"
+		},
+		"table": {
+			"label": "Rows that differ",
+			"check": "To check",
+			"duplicateKey": "Repeated key",
+			"blankKey": "Empty key",
+			"empty": "empty",
+			"old": "Old value:",
+			"new": "New value:",
+			"compact": "Show only the key and the columns that changed",
+			"noneAdded": "No row was added.",
+			"noneRemoved": "No row was removed.",
+			"noneChanged": "No row was changed.",
+			"previous": "Previous",
+			"next": "Next",
+			"range": "Rows {{from}} to {{to}} of {{total}}"
+		},
+		"excel": {
+			"changedColumns": "Changed columns",
+			"before": "{{name}} (before)",
+			"after": "{{name}} (after)",
+			"file": "File",
+			"reason": "Reason"
+		}
+	},
+	"lists": {
+		"toggle": "One entry per row",
+		"toggleLabel": "One entry per row: {{key}}",
+		"toggleHelp": "Several rows make one object, and each row adds one entry to this list.",
+		"group": "Group as a list",
+		"identify": "Same object when equal",
+		"identifyLabel": "Same object when equal: {{key}}",
+		"sameKeys": "Rows with the same {{keys}} become one object.",
+		"sameAll": "Rows whose keys outside the list are all equal become one object. Use the key symbol to choose the ones that count.",
+		"sameNone": "No key outside the list says which rows go together, so each row stays its own object. Take a key such as an order number out of the list.",
+		"result": "{{objects}} from {{rows}}.",
+		"objects_one": "{{count}} object",
+		"objects_other": "{{count}} objects",
+		"blank_one": "{{count}} row has no value to compare. It is not merged.",
+		"blank_other": "{{count}} rows have no value to compare. They are not merged.",
+		"conflict_one": "{{count}} object has several values here. Only the first is kept.",
+		"conflict_other": "{{count}} objects have several values here. Only the first is kept."
+	},
+	"match": {
+		"open": "Match a format",
+		"title": "Match a format",
+		"text": "Paste an example of the JSON you need. The columns of your sheet are matched to its keys, in your browser. You check the result before it is applied.",
+		"example": "Example of the JSON you need",
+		"templates": "Or start from a template",
+		"next": "Match the columns",
+		"back": "Back to the example",
+		"apply": "Apply this structure",
+		"checkTitle": "Check the matched columns",
+		"key": "JSON key",
+		"column": "Column",
+		"sample": "First value",
+		"columnFor": "Column for {{key}}",
+		"none": "No column",
+		"usedBy": "{{column}} (used by {{key}})",
+		"notFilled": "Not filled",
+		"emptyColumn": "empty column",
+		"misfit": "Check this: most values can’t be read as {{type}}.",
+		"single": "Your example is one record. The result is a list with records of this form.",
+		"wrapper": {
+			"title": "What is the list “{{key}}”?",
+			"on": "The list of all the records",
+			"off": "A list inside each record"
+		},
+		"reasons": {
+			"close": "Check this: the names are only close.",
+			"shared": "Check this: several keys have this name.",
+			"tie": "Check this: another column fits as well.",
+			"type": "Check this: the values look different from what this key expects.",
+			"values": "Check this: found from its values, not its name."
+		},
+		"errors": {
+			"json": "This isn’t valid JSON. Check the quotes, commas and brackets.",
+			"jsonAt": "This isn’t valid JSON: check line {{line}}, column {{column}}.",
+			"notObjects": "The example must be an object or a list of objects.",
+			"noKeys": "The example has no key to fill."
+		},
+		"unsupported": {
+			"title_one": "{{count}} key of the example is left out:",
+			"title_other": "{{count}} keys of the example are left out:",
+			"more_one": "and {{count}} other",
+			"more_other": "and {{count}} others",
+			"nestedList": "a list inside another list",
+			"valueList": "a list of simple values",
+			"emptyList": "an empty list: its keys are unknown",
+			"emptyObject": "an empty object: its keys are unknown",
+			"mixed": "values of different kinds in the example",
+			"emptyKey": "a key without a name",
+			"outside": "outside the list of records"
+		},
+		"summary": {
+			"filled_one": "{{count}} of {{total}} keys filled",
+			"filled_other": "{{count}} of {{total}} keys filled",
+			"doubtful_one": "{{count}} to check",
+			"doubtful_other": "{{count}} to check",
+			"missing_one": "{{count}} not filled",
+			"missing_other": "{{count}} not filled"
+		},
+		"more_one": "Show {{count}} more key",
+		"more_other": "Show more keys ({{count}} left)",
+		"unused_one": "{{count}} column isn’t used. It stays in the structure, switched off.",
+		"unused_other": "{{count}} columns aren’t used. They stay in the structure, switched off.",
+		"checks_one": "This template also adds {{count}} check on your data.",
+		"checks_other": "This template also adds {{count}} checks on your data."
+	},
+	"templates": {
+		"contacts": {
+			"name": "Contacts",
+			"text": "People with their company and address, for a CRM"
+		},
+		"shopifyProducts": {
+			"name": "Shopify products",
+			"text": "Column names of the Shopify product file"
+		},
+		"invoices": {
+			"name": "Invoices with lines",
+			"text": "One invoice, its customer and its lines"
+		},
+		"orders": {
+			"name": "Orders with items",
+			"text": "One order, its customer and its products"
+		},
+		"employees": {
+			"name": "Employees",
+			"text": "Job, department, hire date and salary"
+		}
+	},
+	"clean": {
+		"title": "Clean the data",
+		"intro": "The steps run in this order, on this page only: your file is not changed. They are saved with the structure and can be used on the next file.",
+		"add": "Add a step",
+		"full": "No more than {{max}} steps.",
+		"remove": "Remove",
+		"column": "Column",
+		"columns": "Columns",
+		"compare": "Compare the rows on",
+		"every": "Every column",
+		"wholeRow": "The whole row",
+		"choose": "Choose a column",
+		"chooseFirst": "Choose a column to start.",
+		"notInFile": "{{name}} (not in this file)",
+		"missing_one": "This column is not in the file: {{names}}.",
+		"missing_other": "These columns are not in the file: {{names}}.",
+		"missingMask": "Nothing was hidden there. If the column has another name in this file, its values are still visible.",
+		"missingDedupe": "No row was removed.",
+		"loose": "Ignore case and the spaces around the values",
+		"types": {
+			"trim": {
+				"title": "Remove extra spaces",
+				"hint": "Spaces around the text, double spaces and invisible characters. Line breaks are kept."
+			},
+			"case": {
+				"title": "Change the case",
+				"hint": "Capitals, small letters or a capital for each word."
+			},
+			"replace": {
+				"title": "Find and replace",
+				"hint": "Replaces a text with another one in the cells."
+			},
+			"fillDown": {
+				"title": "Fill blank cells",
+				"hint": "A blank cell takes the value above it, for sheets that write a repeated value only once."
+			},
+			"date": {
+				"title": "Convert dates",
+				"hint": "Dates become 2024-03-01. With a two-digit year, 00 to 29 means 2000 to 2029 and 30 to 99 means 1930 to 1999. Dates shown as an Excel number are converted too."
+			},
+			"phone": {
+				"title": "Convert phone numbers",
+				"hint": "Numbers get the international format, such as +212612345678. The country is used when a number has no country code."
+			},
+			"split": {
+				"title": "Split a column",
+				"hint": "Cuts the text into new columns, added at the end. The last one takes the rest. The original column is kept."
+			},
+			"dedupe": {
+				"title": "Remove duplicate rows",
+				"hint": "Keeps the first of the identical rows. The number 1 and the text “1” are different, and rows with nothing to compare are kept."
+			},
+			"mask": {
+				"title": "Hide personal data",
+				"hint": "Hides values before you share the result. This is not certified anonymization: other columns and your file may still identify people."
+			}
+		},
+		"case": {
+			"label": "Write in",
+			"upper": "CAPITALS",
+			"lower": "small letters",
+			"title": "A Capital For Each Word"
+		},
+		"replace": {
+			"find": "Find",
+			"by": "Replace with",
+			"nothing": "nothing",
+			"matchCase": "Match case",
+			"wholeCell": "Whole cell only",
+			"empty": "Type the text to find."
+		},
+		"date": {
+			"label": "Dates are written",
+			"dmy": "day / month / year",
+			"mdy": "month / day / year",
+			"ymd": "year / month / day"
+		},
+		"phone": {
+			"label": "Country"
+		},
+		"mask": {
+			"label": "Keep visible",
+			"name": "The initials: A. B.",
+			"email": "The first letter and the domain: a***@atlas.ma",
+			"phone": "The last 2 digits: ***78",
+			"full": "Nothing: ***"
+		},
+		"split": {
+			"label": "Separator",
+			"space": "Space",
+			"comma": "Comma ,",
+			"semicolon": "Semicolon ;",
+			"dash": "Hyphen -",
+			"slash": "Slash /",
+			"line": "Line break",
+			"other": "Other",
+			"custom": "Text between the parts",
+			"empty": "Type the text that separates the parts.",
+			"into": "New columns",
+			"part": "Name of new column {{number}}",
+			"more": "Add a column",
+			"less": "Remove the last one"
+		},
+		"result": {
+			"none": "Nothing to change.",
+			"changed_one": "{{count}} cell changed",
+			"changed_other": "{{count}} cells changed",
+			"split_one": "{{count}} cell split",
+			"split_other": "{{count}} cells split",
+			"removed_one": "{{count}} row removed",
+			"removed_other": "{{count}} rows removed"
+		},
+		"failed": {
+			"date_one": "{{count}} value is not a date in this order, left as it was",
+			"date_other": "{{count}} values are not dates in this order, left as they were",
+			"phone_one": "{{count}} value is not a clear phone number, left as it was",
+			"phone_other": "{{count}} values are not clear phone numbers, left as they were",
+			"replace_one": "{{count}} cell would be too long, left as it was",
+			"replace_other": "{{count}} cells would be too long, left as they were",
+			"split_one": "{{count}} cell without the separator, copied to the first new column",
+			"split_other": "{{count}} cells without the separator, copied to the first new column",
+			"mask_one": "{{count}} value has another format, hidden completely",
+			"mask_other": "{{count}} values have another format, hidden completely"
+		}
+	},
+	"checks": {
+		"title": "Check the data",
+		"intro": "The checks run on the cleaned data. A blank cell is only a problem for “Must be filled in”.",
+		"add": "Add a check",
+		"full": "No more than {{max}} checks.",
+		"suggested": "Suggested for this sheet:",
+		"badRows_one": "{{count}} row with problems out of {{total}}",
+		"badRows_other": "{{count}} rows with problems out of {{total}}",
+		"allFine": "No problems found",
+		"count_one": "{{count}} cell with a problem",
+		"count_other": "{{count}} cells with a problem",
+		"fine": "No problems",
+		"only": "Show only the rows with problems",
+		"download": "Download with the problems",
+		"downloadHint": "An Excel file with every row, a first column listing the problems and a comment on the first {{max}} cells with a problem.",
+		"types": {
+			"required": {
+				"title": "Must be filled in",
+				"hint": "No blank cell."
+			},
+			"unique": {
+				"title": "No repeated value",
+				"hint": "Every copy is listed, the first one too. The number 1 and the text “1” are different."
+			},
+			"email": {
+				"title": "Email address",
+				"hint": "Written like name@domain.com. We do not check that the address exists."
+			},
+			"phone": {
+				"title": "Phone number",
+				"hint": "8 to 15 digits, with or without a country code."
+			},
+			"number": {
+				"title": "Number",
+				"hint": "A number, with a minimum and a maximum if you want."
+			},
+			"date": {
+				"title": "Date",
+				"hint": "A real day written 2024-03-01. Use the “Convert dates” step for the other formats."
+			},
+			"oneOf": {
+				"title": "Value from a list",
+				"hint": "Only the values you list are accepted."
+			},
+			"length": {
+				"title": "Text length",
+				"hint": "The number of characters."
+			}
+		},
+		"min": "Minimum",
+		"max": "Maximum",
+		"from": "From",
+		"to": "To",
+		"minLength": "At least (characters)",
+		"maxLength": "At most (characters)",
+		"reversed": "The first limit is above the second one: no value can be accepted.",
+		"values": "Accepted values, one per line",
+		"noValues": "Type the accepted values.",
+		"noLength": "Type at least one limit.",
+		"tooManyValues": "No more than {{max}} values of {{length}} characters each. The list was not saved.",
+		"problem": {
+			"required": "Blank cell.",
+			"unique": "Repeated value.",
+			"email": "Not an email address.",
+			"phone": "Not a phone number.",
+			"number": "Not a number.",
+			"numberMin": "Not a number of {{min}} or more.",
+			"numberMax": "Not a number of {{max}} or less.",
+			"numberRange": "Not a number from {{min}} to {{max}}.",
+			"date": "Not a date.",
+			"dateMin": "Not a date from {{min}} on.",
+			"dateMax": "Not a date up to {{max}}.",
+			"dateRange": "Not a date from {{min}} to {{max}}.",
+			"oneOf": "Not in the list of accepted values.",
+			"length": "Wrong length.",
+			"lengthMin": "Shorter than {{min}} characters.",
+			"lengthMax": "Longer than {{max}} characters.",
+			"lengthRange": "Length not from {{min}} to {{max}} characters."
+		},
+		"problemsColumn": "Problems",
+		"fileSuffix": "problems"
+	},
+	"share": {
+		"shareNamed": "Share {{name}}",
+		"shared": "Shared",
+		"note": "Anyone with the link can see the name, column names, keys and rules of this structure, including the words typed in its rules. No data from your files is shared. The link always gives the version you saved last.",
+		"create": "Create the link",
+		"link": "Link to share",
+		"copy": "Copy",
+		"copied": "Link copied.",
+		"stop": "Stop sharing",
+		"stopQuestion": "The link will stop working for everyone.",
+		"stopped": "No longer shared. The old link doesn’t work any more.",
+		"loading": "Opening the shared structure…",
+		"ready": "Structure {{name}} is ready. Open your file to apply it. Your file stays in your browser.",
+		"readyOpenFile": "Structure {{name}} is ready.",
+		"applyNow": "Apply to this file",
+		"stopApplying": "Don’t apply it to the next files",
+		"retry": "Try again",
+		"errors": {
+			"gone": "This link no longer works. Ask the person who sent it for a new one.",
+			"busy": "Too many links were opened at once. Wait a minute and try again.",
+			"invalid": "The structure behind this link can’t be used on this page.",
+			"load": "The shared structure couldn’t be loaded. Check your connection.",
+			"create": "The link couldn’t be created. Try again.",
+			"stop": "The structure is still shared: the request failed. Try again.",
+			"copy": "The link couldn’t be copied. It is selected: copy it with the keyboard."
+		},
+		"replaceNote": "It is shared: people with the link will get this new version."
+	},
+	"excelFile": {
+		"cut_one": "The file is downloaded, but {{count}} text was longer than an Excel cell allows (32,767 characters) and is cut in it.",
+		"cut_other": "The file is downloaded, but {{count}} texts were longer than an Excel cell allows (32,767 characters) and are cut in it.",
+		"failed": "The Excel file couldn’t be created: there is too much data for one sheet or for this browser."
+	},
+	"pwa": {
+		"install": "Install the app",
+		"ios": "Tap the Share button of the browser, then “Add to Home Screen”.",
+		"offline": {
+			"title": "You are offline",
+			"text": "This page needs a connection. The tools that work on your files are still available."
+		}
+	},
+	"fakeData": {
+		"title": "Create fake data",
+		"text": "Describe the structure you need, then download as many made-up records as you want, in Excel, CSV or JSON. Everything is made in your browser.",
+		"open": {
+			"label": "Start from",
+			"blank": "Empty structure",
+			"blankDone": "Empty structure: add your fields.",
+			"file": "One of my files…",
+			"fileHint": "Excel, CSV or JSON: its columns or keys become the fields",
+			"preset": "{{name}}: structure ready.",
+			"undo": "Bring back the previous structure",
+			"done_one": "{{name}}: {{count}} field found. Check its type below.",
+			"done_other": "{{name}}: {{count}} fields found. Check their types below.",
+			"left_one": "{{count}} column was left out: there are too many.",
+			"left_other": "{{count}} columns were left out: there are too many.",
+			"wrongFile": "{{name}} cannot be used. Choose an Excel, CSV or JSON file.",
+			"unreadable": "{{name}} could not be read. Check that it is not damaged.",
+			"noFields": "No columns or keys were found in {{name}}.",
+			"use": "Use this structure",
+			"save": "Save or reopen",
+			"blankText": "Field by field",
+			"fileText": "Excel, CSV or JSON"
+		},
+		"presets": {
+			"customers": "Customers",
+			"products": "Products",
+			"orders": "Orders",
+			"employees": "Employees"
+		},
+		"fields": {
+			"title": "Structure",
+			"count_one": "{{count}} field",
+			"count_other": "{{count}} fields",
+			"help": "To put a key inside another one, or in a list:",
+			"key": "Key name",
+			"type": "Type of {{name}}",
+			"unnamed": "field without a name",
+			"add": "Add a field",
+			"up": "Move {{name}} up",
+			"down": "Move {{name}} down",
+			"remove": "Remove {{name}}",
+			"quick": "Add in one click",
+			"example": "Example:"
+		},
+		"groups": {
+			"person": "People",
+			"place": "Places",
+			"business": "Business",
+			"numbers": "Numbers and dates",
+			"codes": "Identifiers",
+			"text": "Text and choices"
+		},
+		"types": {
+			"firstName": "First name",
+			"lastName": "Last name",
+			"fullName": "Full name",
+			"email": "Email",
+			"username": "Username",
+			"phone": "Phone",
+			"jobTitle": "Job title",
+			"department": "Department",
+			"street": "Street address",
+			"city": "City",
+			"zip": "Postal code",
+			"country": "Country",
+			"countryCode": "Country code",
+			"company": "Company",
+			"product": "Product",
+			"currency": "Currency",
+			"url": "Web address",
+			"image": "Image address",
+			"integer": "Whole number",
+			"decimal": "Decimal number",
+			"boolean": "True / false",
+			"date": "Date",
+			"datetime": "Date and time",
+			"id": "Number in sequence",
+			"uuid": "Unique ID (UUID)",
+			"pattern": "Code (pattern)",
+			"oneOf": "One of these values",
+			"constant": "Always the same value",
+			"word": "Word",
+			"sentence": "Sentence",
+			"paragraph": "Paragraph",
+			"color": "Color"
+		},
+		"options": {
+			"min": "Min",
+			"max": "Max",
+			"from": "From",
+			"to": "To",
+			"prefix": "Before it",
+			"start": "First number",
+			"pattern": "# = digit, ? = letter",
+			"values": "Values, separated by commas",
+			"value": "Value",
+			"empty": "% empty",
+			"addEmpty": "Leave some empty"
+		},
+		"errors": {
+			"key": "Write a name, without empty parts between the dots.",
+			"duplicate": "Another field already has this name.",
+			"conflict": "This name is already used in another way: a key cannot be both a value and a group or a list.",
+			"empty": "The share of empty values goes from 0 to 100.",
+			"number": "Min and max must be numbers, up to 1,000 billion.",
+			"range": "Min must come before max, with a possible value between them.",
+			"date": "Choose both dates.",
+			"start": "The first number must be a whole number, such as 1 or 001.",
+			"pattern": "Write a pattern, such as REF-####.",
+			"values": "Write at least one value."
+		},
+		"settings": {
+			"rows": "Records",
+			"rowsError": "Enter a whole number from 1 to {{max}}.",
+			"region": "Names and places",
+			"lists": "Elements per list",
+			"listError": "Enter two whole numbers from 0 to {{max}}, the smaller one first.",
+			"again": "Other values"
+		},
+		"regions": {
+			"ma": "Morocco (French)",
+			"ar": "Morocco (Arabic)",
+			"fr": "France",
+			"us": "United States"
+		},
+		"result": {
+			"title": "Data",
+			"download": "Download {{format}}",
+			"making": "Creating the file…",
+			"stop": "Stop",
+			"view": "Preview",
+			"shown": "First {{shown}} of {{total}}",
+			"listRows": "In Excel and CSV, a record takes one row per element of its lists.",
+			"noFields": "Name the field, or add a ready-made one. Its data appears here.",
+			"wrong_one": "{{count}} field to correct before downloading.",
+			"wrong_other": "{{count}} fields to correct before downloading.",
+			"settings": "Correct the settings above to see the data.",
+			"excelRows": "This is more rows than an Excel sheet can hold. Ask for fewer records, or download CSV or JSON.",
+			"failed": "The file could not be created. Ask for fewer records and try again.",
+			"note": "The people are made up, but a phone number may belong to someone: do not call or send messages to them."
+		}
+	},
+	"blog": {
+		"title": "Blog",
+		"text": "Guides and news about Excel, JSON and APIs.",
+		"manage": "Manage the blog",
+		"language": "Language of the articles",
+		"all": "All",
+		"none": "No article yet. Come back soon.",
+		"more": "Show more",
+		"back": "All articles",
+		"edit": "Edit",
+		"draftNote": "Draft: only administrators can see this page.",
+		"try": "Turn your own spreadsheet into JSON, free and without an account.",
+		"status": {
+			"draft": "Draft",
+			"published": "Published"
+		},
+		"admin": {
+			"title": "Blog articles",
+			"text": "You can write and publish the articles of the site.",
+			"new": "New article",
+			"none": "No article yet. Write the first one.",
+			"updated": "changed {{date}}",
+			"view": "View",
+			"back": "All articles",
+			"deleteSure": "Delete for good",
+			"deleteError": "{{title}} could not be deleted. Try again."
+		},
+		"editor": {
+			"edit": "Edit the article",
+			"publish": "Publish",
+			"update": "Update",
+			"unpublish": "Turn back into a draft",
+			"save": "Save the draft",
+			"unsaved": "Changes not saved",
+			"published": "The article is online.",
+			"savedDraft": "Draft saved.",
+			"restored": "Your unsaved changes were restored.",
+			"discard": "Discard them",
+			"title": "Title",
+			"lang": "Language",
+			"slug": "Address (made from the title if left empty)",
+			"slugWarning": "links to the old address will stop working",
+			"excerpt": "Summary, shown in the list and by search engines",
+			"cover": "Cover picture",
+			"coverAdd": "Choose a picture",
+			"coverChange": "Change the picture",
+			"coverRemove": "Remove it",
+			"content": "Text of the article",
+			"placeholder": "Write here…",
+			"preview": "Preview",
+			"uploading": "Sending the picture…",
+			"sample": "text",
+			"tools": {
+				"label": "Formatting",
+				"title": "Heading",
+				"bold": "Bold",
+				"italic": "Italic",
+				"list": "List",
+				"numbers": "Numbered list",
+				"quote": "Quote",
+				"code": "Code",
+				"link": "Link",
+				"image": "Picture"
+			},
+			"errors": {
+				"fields": "Correct the fields in red.",
+				"changed": "Someone else changed this article since you opened it. Copy your text, then reload the page.",
+				"signedOut": "Your session has ended. Sign in in another tab, then save again.",
+				"forbidden": "Your account may no longer write on the blog.",
+				"notFound": "This article was deleted.",
+				"failed": "The article was not saved. Check your connection and try again.",
+				"tooLarge": "This picture is too large: 3 MB at most.",
+				"notImage": "Choose a PNG, JPEG, WebP or GIF picture.",
+				"upload": "The picture was not sent. Try again."
+			},
+			"fieldErrors": {
+				"required": "Fill in this field.",
+				"tooLong": "This text is too long.",
+				"invalid": "This value cannot be used.",
+				"taken": "Another article already has this address."
+			}
 		}
 	}
 }

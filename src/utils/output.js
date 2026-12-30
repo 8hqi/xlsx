@@ -1,6 +1,6 @@
 // Output formats shared by the converter and the JSON structure page
-import * as XLSX from "xlsx";
 import { jsonToRows } from "./excelExport";
+import { makeColumns, tableToCsv } from "./table";
 
 /**
  * The JSON to deliver: the list itself, or the list under a key ({ "customers": [...] }).
@@ -19,6 +19,9 @@ export const toJsonLines = (items) => items.map((item) => JSON.stringify(item)).
 /** CSV with nested keys flattened into "parent.child" columns. */
 export function toCsv(items) {
 	const rows = jsonToRows(items);
-	const header = [...new Set(rows.flatMap((r) => Object.keys(r)))];
-	return XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(rows, { header }));
+	const names = new Set();
+	for (const row of rows) for (const name of Object.keys(row)) names.add(name);
+	const header = [...names];
+	const table = { columns: makeColumns(header), rows: rows.map((row) => header.map((name) => row[name] ?? null)) };
+	return tableToCsv(table, "\n").slice(0, -1);
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { createI18n, resources } from "@/i18n";
+import { startPwa } from "@/utils/pwa";
 import { AppStateProvider } from "./app-state";
 
 export default function Providers({ lang, children }) {
@@ -19,6 +20,8 @@ export default function Providers({ lang, children }) {
 		}
 		i18n.changeLanguage(i18n.language);
 	});
+
+	useEffect(() => startPwa(i18n), [i18n]);
 
 	return (
 		<I18nextProvider i18n={i18n}>

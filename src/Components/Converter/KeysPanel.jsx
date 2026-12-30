@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CaretIcon, ConcatIcon, DownIcon, EyeIcon, OutIcon, PencilIcon, SplitIcon, UngroupIcon, UpIcon } from './icons'
 import ConcatDialog from './ConcatDialog'
-import { VALUE_TYPES, findNode, suggestConcatKey } from '../../utils/converter'
+import { VALUE_TYPES, findNode, identityInfo, suggestConcatKey } from '../../utils/converter'
+import './lists.css'
 
 const RenameInput = ({ initial, onSave, onCancel, label }) => {
   const [value, setValue] = useState(initial)
@@ -49,9 +50,16 @@ const IconButton = ({ label, onClick, disabled, children }) => (
   </button>
 )
 
-const KeyItem = ({ node, index, count, parent, path, ctx }) => {
+const KeyIcon = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"
+    fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="5" cy="11" r="2.75" /><path d="M7 9l6-6M10.5 5.5l2 2" />
+  </svg>
+)
+
+const KeyItem = ({ node, index, count, parent, path, inList = false, ctx }) => {
   const { t } = useTranslation()
-  const { selected, toggle, editing, setEditing, rename, move, moveOut, ungroup, setInclude, sourceInfo, folded, fold, editConcat, split, setType, issues } = ctx
+  const { selected, toggle, editing, setEditing, rename, move, moveOut, ungroup, setInclude, sourceInfo, folded, fold, editConcat, split, setType, issues, setList, setIdentify, identity, conflicts } = ctx
   const issue = issues?.get(node.id)
   const isGroup = node.kind === 'group'
   const isConcat = node.kind === 'concat'
@@ -60,10 +68,15 @@ const KeyItem = ({ node, index, count, parent, path, ctx }) => {
   const keyPath = [...path, node.key]
   const source = sourceInfo?.(node, keyPath)
   const isFolded = isGroup && folded.has(node.id)
+  // a list inside a list is a plain group
+  const isList = isGroup && !inList && node.list === true
+  const [open, close] = isList ? ['[', ']'] : ['{', '}']
+  const canList = isGroup && !inList && Boolean(setList)
+  const conflict = conflicts?.get(node.id)
 
   return (
     <li className={`cv-key${isGroup ? ' cv-key--group' : ''}${isConcat ? ' cv-key--concat' : ''}${out ? ' is-out' : ''}${selected.has(node.id) ? ' is-picked' : ''}`}>
-      <div className="cv-key__row">
+      <div className={`cv-key__row${canList ? ' cvl-row' : ''}`}>
         {isGroup && (
           <button type="button" className="cv-icon-btn cv-key__fold" aria-expanded={!isFolded}
             aria-label={t(isFolded ? 'converter.keys.expand' : 'converter.keys.collapse', { key: node.key })}
@@ -93,8 +106,16 @@ const KeyItem = ({ node, index, count, parent, path, ctx }) => {
             onClick={() => setEditing(node.id)}
           >
             {node.key}
-            {isGroup && <span className="cv-key__brace">{isFolded ? ` { ${node.children.length} }` : ' { }'}</span>}
+            {isGroup && <span className="cv-key__brace">{isFolded ? ` ${open} ${node.children.length} ${close}` : ` ${open} ${close}`}</span>}
           </button>}
+
+        {canList && (
+          <button type="button" className="cvl-toggle" aria-pressed={isList}
+            aria-label={t('lists.toggleLabel', { key: node.key })} title={t('lists.toggleHelp')}
+            onClick={() => setList(node.id, !isList)}>
+            {t('lists.toggle')}
+          </button>
+        )}
 
         {isConcat && (
           <button type="button" className="cv-key__parts" dir="ltr" onClick={() => editConcat(node)}
@@ -128,6 +149,14 @@ const KeyItem = ({ node, index, count, parent, path, ctx }) => {
           </select>
         )}
 
+        {!isGroup && !inList && identity && setIdentify && (
+          <button type="button" className="cv-icon-btn cvl-identify" aria-pressed={Boolean(node.identify)}
+            aria-label={t('lists.identifyLabel', { key: node.key })} title={t('lists.identify')}
+            onClick={() => setIdentify(node.id, !node.identify)}>
+            <KeyIcon />
+          </button>
+        )}
+
         <span className="cv-key__tools">
           {!isGroup && (
             <IconButton
@@ -154,10 +183,12 @@ const KeyItem = ({ node, index, count, parent, path, ctx }) => {
         </span>
       </div>
 
+      {conflict > 0 && <p className="cvl-conflict">{t('lists.conflict', { count: conflict })}</p>}
+
       {isGroup && !isFolded && (
         <ul className="cv-keys__list">
           {node.children.map((child, i) => (
-            <KeyItem key={child.id} node={child} index={i} count={node.children.length} parent={node} path={keyPath} ctx={ctx} />
+            <KeyItem key={child.id} node={child} index={i} count={node.children.length} parent={node} path={keyPath} inList={inList || isList} ctx={ctx} />
           ))}
         </ul>
       )}
@@ -165,11 +196,38 @@ const KeyItem = ({ node, index, count, parent, path, ctx }) => {
   )
 }
 
+// key names are read left to right, whatever the language of the sentence around them
+const isolate = (text) => `\u2066${text}\u2069`
+
+/** How the rows are merged into objects, and what it gave. */
+const MergeInfo = ({ identity, info }) => {
+  const { t } = useTranslation()
+  const { paths, marked } = identity
+  return (
+    <div className="cvl-info" role="status">
+      <p>
+        {paths.length === 0
+          ? t('lists.sameNone')
+          : marked
+            ? t('lists.sameKeys', { keys: isolate(paths.map((path) => path.join('.')).join(' + ')) })
+            : t('lists.sameAll')}
+        {info && <> <strong>{t('lists.result', {
+          objects: t('lists.objects', { count: info.objects }),
+          rows: t('converter.file.rows', { count: info.rows }),
+        })}</strong></>}
+      </p>
+      {paths.length > 0 && info?.blank > 0 && <p className="cvl-info__warning">{t('lists.blank', { count: info.blank })}</p>}
+    </div>
+  )
+}
+
 /**
  * The structure of the output: rename, group, reorder and leave out keys.
  * sourceInfo(node, path) -> { label, title, changed } describes where a key comes from.
+ * Lists (one entry per row) are offered when actions has setList and setIdentify;
+ * mergeInfo is then the result of mergeReport, or null.
  */
-const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, help, toolbar, sample, issues }) => {
+const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, help, toolbar, sample, issues, mergeInfo }) => {
   const { t } = useTranslation()
   const [editing, setEditing] = useState(null)
   const [folded, setFolded] = useState(() => new Set())
@@ -182,6 +240,8 @@ const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, h
   const [groupError, setGroupError] = useState('')
   const [concatDraft, setConcatDraft] = useState(null)
   const id = useId()
+  const withLists = Boolean(actions.setList)
+  const identity = useMemo(() => (withLists ? identityInfo(shape) : null), [withLists, shape])
 
   // the selected keys, in the order they appear in the tree
   const openConcat = () => {
@@ -236,14 +296,13 @@ const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, h
     return error
   }
 
-  const group = (e) => {
-    e.preventDefault()
-    const error = actions.group([...selected], groupKey)
+  const group = (options) => {
+    const error = actions.group([...selected], groupKey, options)
     if (error) setGroupError(error)
     else { setGroupKey(''); setSelected(new Set()) }
   }
 
-  const ctx = { selected, toggle, editing, setEditing, rename, sourceInfo, folded, fold, editConcat, issues, ...actions }
+  const ctx = { selected, toggle, editing, setEditing, rename, sourceInfo, folded, fold, editConcat, issues, identity, conflicts: identity ? mergeInfo?.conflicts : null, ...actions }
   const count = selected.size
 
   return (
@@ -253,7 +312,7 @@ const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, h
         {toolbar}
       </header>
 
-      <form className={`cv-groupbar${count > 0 ? ' is-active' : ''}`} onSubmit={group}>
+      <form className={`cv-groupbar${count > 0 ? ' is-active' : ''}`} onSubmit={(e) => { e.preventDefault(); group() }}>
         {count === 0
           ? <p className="cv-groupbar__hint">{help ?? t('converter.keys.help')}</p>
           : <>
@@ -285,6 +344,11 @@ const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, h
                 onChange={(e) => setGroupKey(e.target.value)}
               />
               <button type="submit" className="cv-btn cv-btn--primary cv-btn--small">{t('converter.keys.group')}</button>
+              {withLists && (
+                <button type="button" className="cv-btn cv-btn--small" title={t('lists.toggleHelp')} onClick={() => group({ list: true })}>
+                  {t('lists.group')}
+                </button>
+              )}
             </div>
             {groupError && <p className="cv-field-error" id={`${id}-err`} role="alert">{groupError}</p>}
           </>}
@@ -293,6 +357,8 @@ const KeysPanel = ({ shape, sourceInfo, selected, setSelected, actions, title, h
       {concatDraft && (
         <ConcatDialog draft={concatDraft} sample={sample} onSubmit={submitConcat} onClose={() => setConcatDraft(null)} />
       )}
+
+      {identity && <MergeInfo identity={identity} info={mergeInfo} />}
 
       <ul className="cv-keys__list cv-keys__root">
         {shape.map((node, i) => (

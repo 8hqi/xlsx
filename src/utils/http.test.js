@@ -65,7 +65,9 @@ test("private addresses are blocked for the proxy", () => {
 	for (const ip of ["127.0.0.1", "10.2.3.4", "172.20.0.1", "192.168.1.10", "169.254.169.254", "::1", "fd00::1", "::ffff:10.0.0.1", "0.0.0.0"]) {
 		expect(isPrivateAddress(ip)).toBe(true);
 	}
-	for (const ip of ["8.8.8.8", "172.32.0.1", "2606:4700::1111"]) {
+	const hidden = ["::ffff:7f00:1", "::ffff:a9fe:a9fe", "::7f00:1", "64:ff9b::7f00:1", "2002:7f00:1::", "2001::1", "2001:0:1::", "2001:db8::1"];
+	for (const ip of hidden) expect(isPrivateAddress(ip)).toBe(true);
+	for (const ip of ["8.8.8.8", "172.32.0.1", "2606:4700::1111", "2001:4860:4860::8888", "::ffff:8.8.8.8"]) {
 		expect(isPrivateAddress(ip)).toBe(false);
 	}
 });

@@ -15,25 +15,29 @@ model User {
   password       String? // bcrypt hash; null for an account created with Google
   googleId       String?  @unique @map("google_id")
   // bumped when the password changes: older session tokens stop working
+  role           String   @default("user") // "admin" writes the blog (npm run db:admin)
   sessionVersion Int      @default(0) @map("session_version")
   createdAt      DateTime @default(now()) @map("created_at")
 
   mappings Mapping[]
   requests SavedRequest[]
   messages ContactMessage[]
+  posts    Post[]
 
   @@map("users")
 }
 
 // A saved key structure, applied again to new files with the same columns or keys
 model Mapping {
-  id        Int      @id @default(autoincrement())
-  userId    Int      @map("user_id")
-  kind      String // "sheet" (Excel to JSON) or "json" (JSON structure)
-  name      String
-  data      Json // { shape, options, sources }
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  kind       String // "sheet" (Excel to JSON), "json" (JSON structure) or "fake" (fake data)
+  name       String
+  data       Json // { shape, options, sources }
+  // set while the structure is shared: whoever has the link can read name, kind and data
+  shareToken String?  @unique @map("share_token")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -71,5 +75,53 @@ model ContactMessage {
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
+  files ContactFile[]
+
   @@map("contact_messages")
+}
+
+// Pictures and videos sent with a contact message, read by admins only
+model ContactFile {
+  id        String @id @default(uuid())
+  messageId Int    @map("message_id")
+  name      String
+  mime      String
+  size      Int // in bytes
+  bytes     Bytes
+
+  message ContactMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId])
+  @@map("contact_files")
+}
+
+// An article of the blog, written by an admin in /admin/blog
+model Post {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique // its address: /blog/<slug>
+  lang        String // en, fr or ar
+  title       String
+  excerpt     String    @default("")
+  content     String    @default("") // Markdown (src/utils/markdown.js)
+  coverUrl    String?   @map("cover_url")
+  status      String    @default("draft") // "draft" or "published"
+  publishedAt DateTime? @map("published_at") // first publication
+  authorId    Int?      @map("author_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  author User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@map("posts")
+}
+
+// Pictures of the articles, served by /blog-images/<id>: no disk to keep next to the database
+model BlogImage {
+  id        String   @id @default(uuid())
+  mime      String
+  bytes     Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("blog_images")
 }

@@ -122,42 +122,8 @@ body:has(.field) {
 	color: var(--ink-soft);
 }
 
-/* the header sits on the field on these pages */
-.app-nav.app-nav--field {
-	max-width: 100rem;
-	margin: 0 auto;
-	padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
-	background: transparent;
-	border-bottom: 0;
-}
-
-.app-nav--field .app-nav__links a,
-.app-nav--field .app-nav__links a:hover,
-.app-nav--field .app-nav__logout {
-	color: #172036;
-}
-
-.app-nav--field .app-nav__links a:hover {
-	border-bottom-color: #172036;
-}
-
-.app-nav--field .app-nav__account-link {
-	border-color: rgba(23, 32, 54, 0.35);
-}
-
-.app-nav--field .lang-switch {
-	--ls-line: rgba(23, 32, 54, 0.35);
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.field .field-btn {
 		transition: none;
-	}
-}
-
-/* one line on phones: the logo already leads home */
-@media (max-width: 30rem) {
-	.app-nav--field .app-nav__logo[href="/"] + .app-nav__links a[href="/"] {
-		display: none;
 	}
 }
