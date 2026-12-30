@@ -29,6 +29,7 @@ import {
 import BatchView from './BatchView'
 import RequestsMenu from './RequestsMenu'
 import Mascot from '../Mascot'
+import { SignInLink, useSignedIn } from '../SignedIn'
 import FormScene from '../scene3d/FormScene'
 import { fillTemplate, runBatch, summarize, templateKeys } from '../../utils/batch'
 import '../Converter/converter.css'
@@ -321,7 +322,7 @@ const AuthEditor = ({ auth, setAuth }) => {
 
 // ------------------------------------------------------------------ response side
 
-const ResponseView = ({ res, onRetryServer, history, onPickHistory, sending, elapsed, onCancel }) => {
+const ResponseView = ({ res, signedIn, onRetryServer, history, onPickHistory, sending, elapsed, onCancel }) => {
   const { t } = useTranslation()
   const { setVisualData } = useAppState()
   const [tab, setTab] = useState('body')
@@ -373,7 +374,9 @@ const ResponseView = ({ res, onRetryServer, history, onPickHistory, sending, ela
         <p className="at-fail__title">{t(`apiTester.failure.${res.error}.title`, { host })}</p>
         <p className="at-fail__text">{t(`apiTester.failure.${res.error}.text`, { host })}</p>
         {res.error === 'network' && res.via === 'browser' && (
-          <button type="button" className="cv-btn cv-btn--primary" onClick={onRetryServer}>{t('apiTester.failure.network.retry')}</button>
+          signedIn
+            ? <button type="button" className="cv-btn cv-btn--primary" onClick={onRetryServer}>{t('apiTester.failure.network.retry')}</button>
+            : <SignInLink className="cv-btn cv-btn--primary">{t('apiTester.failure.network.signIn')}</SignInLink>
         )}
       </div>
     )
@@ -445,6 +448,9 @@ const ApiTester = () => {
   const { t } = useTranslation()
   const { bodyRequestData, setBodyRequestData } = useAppState()
   const [req, setReq] = useSessionState('apiRequest', INITIAL)
+  const signedIn = useSignedIn()
+  // the server only sends for signed in users; the choice may remain from before signing out
+  const sendVia = signedIn ? req.via : 'browser'
   const [history, setHistory] = useSessionState('apiHistory', [])
   const [auth, setAuth] = useState(NO_AUTH)
   const [imported, setImported] = useState(null) // JSON text received from another page
@@ -537,7 +543,7 @@ const ApiTester = () => {
     abort.current = null
   }, [req, batchItems, auth])
 
-  const send = useCallback(async (via = req.via) => {
+  const send = useCallback(async (via = sendVia) => {
     if (batchItems) return sendBatch(via)
     const found = requestErrors(req)
     setErrors(found)
@@ -564,7 +570,7 @@ const ApiTester = () => {
       setSending(null)
       abort.current = null
     }
-  }, [req, headers, hasBody, update, record, batchItems, sendBatch, placeholders])
+  }, [req, sendVia, headers, hasBody, update, record, batchItems, sendBatch, placeholders])
 
   // elapsed time while waiting
   useEffect(() => {
@@ -681,12 +687,15 @@ const ApiTester = () => {
             />
             <fieldset className="at-via">
               <legend>{t('apiTester.via.label')}</legend>
-              {['browser', 'server'].map((via) => (
-                <label key={via} className={req.via === via ? 'is-on' : undefined} title={t(`apiTester.via.${via}Title`)}>
-                  <input type="radio" name={`${id}-via`} checked={req.via === via} onChange={() => update({ via })} />
+              {(signedIn ? ['browser', 'server'] : ['browser']).map((via) => (
+                <label key={via} className={sendVia === via ? 'is-on' : undefined} title={t(`apiTester.via.${via}Title`)}>
+                  <input type="radio" name={`${id}-via`} checked={sendVia === via} onChange={() => update({ via })} />
                   {t(`apiTester.via.${via}`)}
                 </label>
               ))}
+              {!signedIn && (
+                <SignInLink className="at-via__sign-in" title={t('apiTester.via.serverTitle')}>{t('apiTester.via.signIn')}</SignInLink>
+              )}
             </fieldset>
           </div>
         </div>
@@ -725,11 +734,12 @@ const ApiTester = () => {
             ? <BatchView
               batch={batch}
               onStop={() => abort.current?.abort()}
-              onRetryFailed={() => sendBatch(req.via, batch.results.map((r, i) => (r && !r.ok) || !r ? i : -1).filter((i) => i >= 0))}
+              onRetryFailed={() => sendBatch(sendVia, batch.results.map((r, i) => (r && !r.ok) || !r ? i : -1).filter((i) => i >= 0))}
               onClose={() => setBatch(null)}
             />
             : <ResponseView
             res={res}
+            signedIn={signedIn}
             sending={sending}
             elapsed={elapsed}
             onCancel={() => abort.current?.abort()}

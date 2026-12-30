@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createToken, sessionCookie, verifyToken } from "@/lib/session";
 import { clientIp } from "@/lib/auth";
 import { LIMITS, hit, reset } from "@/lib/rateLimit";
+import { LINK_COOKIE, clearedCookie, openCookie } from "@/lib/google";
 
 // POST { email, pwd } -> { auth: true, user } and sets the session cookie
 export async function POST(request) {
@@ -27,11 +28,19 @@ export async function POST(request) {
 	}
 
 	const user = await prisma.user.findUnique({ where: { email: address } });
-	if (!user || !(await bcrypt.compare(String(pwd), user.password))) {
+	if (!user?.password || !(await bcrypt.compare(String(pwd), user.password))) {
 		return NextResponse.json({ auth: false, code: "unauthorized" }, { status: 401 });
 	}
 	reset(key);
 	reset(`login-account:${address}`);
+
+	// Google sign in found this account and asked for its password: connect the two
+	const link = await openCookie(request, LINK_COOKIE);
+	if (link && link.email === user.email && !user.googleId) {
+		await prisma.user
+			.update({ where: { id: user.id }, data: { googleId: link.googleId } })
+			.catch((e) => console.error("Google account not connected:", e.message)); // the sign in itself is fine
+	}
 
 	const token = await createToken(user);
 	const { exp } = await verifyToken(token);
@@ -40,5 +49,6 @@ export async function POST(request) {
 		user: { id: user.id, username: user.username, email: user.email },
 	});
 	response.cookies.set(sessionCookie(token, exp - Math.floor(Date.now() / 1000)));
+	if (link) response.cookies.set(clearedCookie(LINK_COOKIE));
 	return response;
 }

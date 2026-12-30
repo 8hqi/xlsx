@@ -3,12 +3,15 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BookmarkIcon, CloseIcon } from '../Converter/icons'
+import { SignInLink, useSignedIn } from '../SignedIn'
 
 /** Requests saved in the account: save the current one, open or delete a saved one. */
 const RequestsMenu = ({ current, onOpen }) => {
   const { t } = useTranslation()
   const id = useId()
   const panel = useRef(null)
+  // false too once the server answers that the session has ended
+  const [signedIn, setSignedIn] = useState(useSignedIn())
   const [open, setOpen] = useState(false)
   const [list, setList] = useState(null)
   const [name, setName] = useState('')
@@ -20,6 +23,7 @@ const RequestsMenu = ({ current, onOpen }) => {
   const load = useCallback(async () => {
     try {
       const r = await fetch('/api/requests')
+      if (r.status === 401) return setSignedIn(false)
       if (!r.ok) throw new Error()
       setList((await r.json()).requests)
     } catch {
@@ -31,7 +35,7 @@ const RequestsMenu = ({ current, onOpen }) => {
   useEffect(() => {
     if (!open) return
     setStatus(null)
-    load()
+    if (signedIn) load()
     const close = (e) => {
       if (e.type === 'keydown' ? e.key === 'Escape' : !panel.current?.contains(e.target)) setOpen(false)
     }
@@ -41,7 +45,7 @@ const RequestsMenu = ({ current, onOpen }) => {
       document.removeEventListener('mousedown', close)
       document.removeEventListener('keydown', close)
     }
-  }, [open, load])
+  }, [open, load, signedIn])
 
   const save = async (overwrite = false) => {
     const trimmed = name.trim()
@@ -104,57 +108,66 @@ const RequestsMenu = ({ current, onOpen }) => {
             <button type="button" className="cv-icon-btn" aria-label={t('apiTester.cancel')} onClick={() => setOpen(false)}><CloseIcon /></button>
           </header>
 
-          <form className="cv-pop__save" onSubmit={(e) => { e.preventDefault(); save(false) }}>
-            <label htmlFor={`${id}-name`} className="visually-hidden">{t('savedRequests.name')}</label>
-            <input id={`${id}-name`} className="cv-input" value={name} maxLength={80} placeholder={t('savedRequests.name')}
-              onChange={(e) => { setName(e.target.value); setStatus(null) }} />
-            <button type="submit" className="cv-btn cv-btn--primary cv-btn--small" disabled={busy}>{t('mappings.save')}</button>
-          </form>
-          <label className="at-pop-check">
-            <input type="checkbox" className="cv-check" checked={withBody} onChange={(e) => setWithBody(e.target.checked)} />
-            {t('savedRequests.withBody')}
-          </label>
-          <p className="cv-pop__text">{t('savedRequests.noAuth')}</p>
+          {!signedIn ? (
+            <>
+              <p className="cv-pop__text">{t('savedRequests.signIn')}</p>
+              <SignInLink className="cv-btn cv-btn--primary cv-btn--small" />
+            </>
+          ) : (
+            <>
+              <form className="cv-pop__save" onSubmit={(e) => { e.preventDefault(); save(false) }}>
+                <label htmlFor={`${id}-name`} className="visually-hidden">{t('savedRequests.name')}</label>
+                <input id={`${id}-name`} className="cv-input" value={name} maxLength={80} placeholder={t('savedRequests.name')}
+                  onChange={(e) => { setName(e.target.value); setStatus(null) }} />
+                <button type="submit" className="cv-btn cv-btn--primary cv-btn--small" disabled={busy}>{t('mappings.save')}</button>
+              </form>
+              <label className="at-pop-check">
+                <input type="checkbox" className="cv-check" checked={withBody} onChange={(e) => setWithBody(e.target.checked)} />
+                {t('savedRequests.withBody')}
+              </label>
+              <p className="cv-pop__text">{t('savedRequests.noAuth')}</p>
 
-          {status && (
-            <div className={`cv-pop__status is-${status.kind}`} role={status.kind === 'error' ? 'alert' : 'status'}>
-              <span>{status.text}</span>
-              {status.kind === 'confirm' && (
-                <span className="cv-pop__confirm">
-                  <button type="button" className="cv-btn cv-btn--small cv-btn--primary" onClick={() => save(true)} disabled={busy}>{t('mappings.replace')}</button>
-                  <button type="button" className="cv-btn cv-btn--small" onClick={() => setStatus(null)}>{t('apiTester.cancel')}</button>
-                </span>
-              )}
-            </div>
-          )}
-
-          <h3 className="cv-pop__sub">{t('savedRequests.listTitle')}</h3>
-          {list === null
-            ? <p className="cv-pop__text">{t('loading')}</p>
-            : list.length === 0
-              ? <p className="cv-pop__text">{t('savedRequests.none')}</p>
-              : <ul className="cv-pop__list">
-                {list.map((item) => (
-                  <li key={item.id} className="cv-pop__item">
-                    <span className="cv-pop__item-text">
-                      <span className="cv-pop__item-name">{item.name}</span>
-                      <span className="cv-pop__item-date" dir="ltr">
-                        <span className={`at-method at-method--${item.method.toLowerCase()}`}>{item.method}</span> {item.url}
-                      </span>
+              {status && (
+                <div className={`cv-pop__status is-${status.kind}`} role={status.kind === 'error' ? 'alert' : 'status'}>
+                  <span>{status.text}</span>
+                  {status.kind === 'confirm' && (
+                    <span className="cv-pop__confirm">
+                      <button type="button" className="cv-btn cv-btn--small cv-btn--primary" onClick={() => save(true)} disabled={busy}>{t('mappings.replace')}</button>
+                      <button type="button" className="cv-btn cv-btn--small" onClick={() => setStatus(null)}>{t('apiTester.cancel')}</button>
                     </span>
-                    {deleting === item.id
-                      ? <span className="cv-pop__confirm">
-                        <button type="button" className="cv-btn cv-btn--small cv-btn--danger" onClick={() => remove(item)} disabled={busy}>{t('mappings.delete')}</button>
-                        <button type="button" className="cv-btn cv-btn--small" onClick={() => setDeleting(null)}>{t('apiTester.cancel')}</button>
-                      </span>
-                      : <span className="cv-pop__confirm">
-                        <button type="button" className="cv-btn cv-btn--small" onClick={() => { onOpen(item); setName(item.name); setOpen(false) }}>{t('savedRequests.open')}</button>
-                        <button type="button" className="cv-icon-btn" aria-label={t('mappings.deleteNamed', { name: item.name })}
-                          title={t('mappings.deleteNamed', { name: item.name })} onClick={() => setDeleting(item.id)}><CloseIcon /></button>
-                      </span>}
-                  </li>
-                ))}
-              </ul>}
+                  )}
+                </div>
+              )}
+
+              <h3 className="cv-pop__sub">{t('savedRequests.listTitle')}</h3>
+              {list === null
+                ? <p className="cv-pop__text">{t('loading')}</p>
+                : list.length === 0
+                  ? <p className="cv-pop__text">{t('savedRequests.none')}</p>
+                  : <ul className="cv-pop__list">
+                    {list.map((item) => (
+                      <li key={item.id} className="cv-pop__item">
+                        <span className="cv-pop__item-text">
+                          <span className="cv-pop__item-name">{item.name}</span>
+                          <span className="cv-pop__item-date" dir="ltr">
+                            <span className={`at-method at-method--${item.method.toLowerCase()}`}>{item.method}</span> {item.url}
+                          </span>
+                        </span>
+                        {deleting === item.id
+                          ? <span className="cv-pop__confirm">
+                            <button type="button" className="cv-btn cv-btn--small cv-btn--danger" onClick={() => remove(item)} disabled={busy}>{t('mappings.delete')}</button>
+                            <button type="button" className="cv-btn cv-btn--small" onClick={() => setDeleting(null)}>{t('apiTester.cancel')}</button>
+                          </span>
+                          : <span className="cv-pop__confirm">
+                            <button type="button" className="cv-btn cv-btn--small" onClick={() => { onOpen(item); setName(item.name); setOpen(false) }}>{t('savedRequests.open')}</button>
+                            <button type="button" className="cv-icon-btn" aria-label={t('mappings.deleteNamed', { name: item.name })}
+                              title={t('mappings.deleteNamed', { name: item.name })} onClick={() => setDeleting(item.id)}><CloseIcon /></button>
+                          </span>}
+                      </li>
+                    ))}
+                  </ul>}
+            </>
+          )}
         </div>
       )}
     </div>

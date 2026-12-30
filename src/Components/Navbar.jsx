@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import { BrandMark } from './Mascot'
+import { SignInLink } from './SignedIn'
 import './Navbar.css'
 
 const LINKS = [
@@ -43,14 +44,16 @@ const Navbar = ({ username, onField: field = false }) => {
 
       <div className='app-nav__account'>
         <LanguageSwitcher />
-        {username && (
-          <Link href='/account' className='app-nav__account-link' aria-current={pathname === '/account' ? 'page' : undefined}
-            title={t('nav.account')}>
-            <span className='app-nav__avatar' aria-hidden='true'>{username.trim().charAt(0).toUpperCase()}</span>
-            <span className='app-nav__username'>{username}</span>
-          </Link>
-        )}
-        <a href='/login' className='app-nav__logout' onClick={logOut}>{t('nav.logout')}</a>
+        {username ? (
+          <>
+            <Link href='/account' className='app-nav__account-link' aria-current={pathname === '/account' ? 'page' : undefined}
+              title={t('nav.account')}>
+              <span className='app-nav__avatar' aria-hidden='true'>{username.trim().charAt(0).toUpperCase()}</span>
+              <span className='app-nav__username'>{username}</span>
+            </Link>
+            <a href='/login' className='app-nav__logout' onClick={logOut}>{t('nav.logout')}</a>
+          </>
+        ) : <SignInLink className='app-nav__logout' />}
       </div>
     </header>
   )

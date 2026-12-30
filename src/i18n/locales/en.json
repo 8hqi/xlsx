@@ -31,7 +31,7 @@
 		"subtitle": "Convert your spreadsheets to JSON, reshape the structure, test it against your API and visualize it as a graph or a database schema.",
 		"headline": "Turn a spreadsheet into the JSON your API expects.",
 		"cta": "Convert an Excel file",
-		"tryCta": "Try it without an account",
+		"tryCta": "Try the demo",
 		"privacy": "Your files are read in the browser, never uploaded.",
 		"demo": {
 			"title": "Group columns and watch the JSON follow",
@@ -77,11 +77,13 @@
 			"writes": "Writes"
 		},
 		"closing": {
-			"title": "Create an account to start converting.",
-			"text": "The tools open once you sign in. Your files are read in the browser, never uploaded."
+			"title": "Open a spreadsheet and start converting.",
+			"text": "No account needed. Create one to save your structures and requests. Your files are read in the browser, never uploaded."
 		}
 	},
 	"login": {
+		"google": "Continue with Google",
+		"or": "or with your email",
 		"tabsLabel": "Account",
 		"createAccount": "Create account",
 		"userName": "User name",
@@ -109,6 +111,9 @@
 		"accountCreated": "Account created. Enter your password to sign in.",
 		"showcaseTitle": "Even your account is a JSON object.",
 		"errors": {
+			"googleFailed": "Google sign in didn't work. Try again.",
+			"googleLink": "An account already uses this email. Sign in with its password once to connect Google.",
+			"googleEmailTaken": "The email of this Google account is already used by another account.",
 			"passwordsMismatch": "Passwords do not match",
 			"registrationFailed": "Registration failed",
 			"emailTaken": "An account already exists with this email.",
@@ -424,6 +429,7 @@
 		"hint": "Ctrl+Enter sends the request from anywhere on the page.",
 		"copyCurl": "Copy as cURL",
 		"via": {
+			"signIn": "XLSX server (sign in)",
 			"label": "Send from",
 			"browser": "This browser",
 			"server": "XLSX server",
@@ -497,6 +503,7 @@
 		},
 		"failure": {
 			"network": {
+				"signIn": "Sign in to send from the XLSX server",
 				"title": "No response from {{host}}",
 				"text": "The server may be down or the URL wrong. Often the API simply doesn't accept calls from a browser on another site (CORS). Sending it from the XLSX server avoids that.",
 				"retry": "Send from the XLSX server"
@@ -630,6 +637,7 @@
 		"keysHelp": "Tick keys to group them under a new key, or ungroup a nested object to flatten it. Click a key to rename it."
 	},
 	"mappings": {
+		"signIn": "Sign in to save your structures and find them again next time.",
 		"button": "Saved structures",
 		"title": "Saved structures",
 		"help": {
@@ -668,6 +676,7 @@
 		}
 	},
 	"savedRequests": {
+		"signIn": "Sign in to save requests and open them again later. Tokens and passwords of the Auth tab have to be entered again.",
 		"button": "Saved requests",
 		"title": "Saved requests",
 		"name": "Name of the request",
@@ -693,6 +702,9 @@
 			"saved": "Profile saved."
 		},
 		"password": {
+			"noneText": "You sign in with Google. Add a password to sign in with your email too.",
+			"add": "Add a password",
+			"added": "Password added. You can now sign in with your email too.",
 			"title": "Password",
 			"text": "Changing it signs you out on your other devices.",
 			"current": "Current password",

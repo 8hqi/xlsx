@@ -225,7 +225,8 @@ const SavedWork = ({ onCountsChange }) => {
 
 // ------------------------------------------------------------------ password, deletion
 
-const Password = () => {
+// hasPassword: false for an account created with Google, which sets its first password here
+const Password = ({ hasPassword, onSet }) => {
   const { t } = useTranslation()
   const id = useId()
   const [current, setCurrent] = useState('')
@@ -245,7 +246,8 @@ const Password = () => {
     setBusy(false)
     if (r.ok) {
       setCurrent(''); setNext(''); setConfirm('')
-      setStatus({ kind: 'ok', text: t('account.password.changed') })
+      setStatus({ kind: 'ok', text: t(hasPassword ? 'account.password.changed' : 'account.password.added') })
+      onSet()
     } else {
       setStatus({ kind: 'error', text: t(`account.errors.${r.data.code ?? 'failed'}`, { min: MIN_PASSWORD, defaultValue: t('account.errors.failed') }) })
     }
@@ -254,11 +256,13 @@ const Password = () => {
   return (
     <form className="ac-form" onSubmit={submit}>
       <div className="ac-pw">
-        <label className="ac-field">
-          <span>{t('account.password.current')}</span>
-          <input className="cv-input" type="password" value={current} required autoComplete="current-password"
-            onChange={(e) => { setCurrent(e.target.value); setStatus(null) }} />
-        </label>
+        {hasPassword && (
+          <label className="ac-field">
+            <span>{t('account.password.current')}</span>
+            <input className="cv-input" type="password" value={current} required autoComplete="current-password"
+              onChange={(e) => { setCurrent(e.target.value); setStatus(null) }} />
+          </label>
+        )}
         <label className="ac-field">
           <span>{t('account.password.new')}</span>
           <input className="cv-input" type="password" value={next} required autoComplete="new-password" minLength={MIN_PASSWORD}
@@ -279,13 +283,13 @@ const Password = () => {
       </div>
       <Message status={status} />
       <div className="ac-form__foot ac-form__foot--start">
-        <button type="submit" className="cv-btn cv-btn--primary" disabled={busy || !current || !next || !confirm}>{t('account.password.save')}</button>
+        <button type="submit" className="cv-btn cv-btn--primary" disabled={busy || (hasPassword && !current) || !next || !confirm}>{t(hasPassword ? 'account.password.save' : 'account.password.add')}</button>
       </div>
     </form>
   )
 }
 
-const DeleteAccount = ({ counts }) => {
+const DeleteAccount = ({ counts, hasPassword }) => {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [password, setPassword] = useState('')
@@ -296,7 +300,7 @@ const DeleteAccount = ({ counts }) => {
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true)
-    const r = await call('/api/account', 'DELETE', { password }).catch(() => ({ ok: false, data: {} }))
+    const r = await call('/api/account', 'DELETE', hasPassword ? { password } : { confirm: sure }).catch(() => ({ ok: false, data: {} }))
     setBusy(false)
     if (r.ok) { window.location.href = '/'; return }
     setStatus({ kind: 'error', text: t(`account.errors.${r.data.code ?? 'failed'}`, { defaultValue: t('account.errors.failed') }) })
@@ -308,18 +312,20 @@ const DeleteAccount = ({ counts }) => {
       {!open
         ? <button type="button" className="cv-btn ac-danger__open" onClick={() => setOpen(true)}>{t('account.delete.open')}</button>
         : <form className="ac-form ac-danger__form" onSubmit={submit}>
-          <label className="ac-field">
-            <span>{t('account.delete.password')}</span>
-            <input className="cv-input" type="password" value={password} required autoComplete="current-password" autoFocus
-              onChange={(e) => { setPassword(e.target.value); setStatus(null) }} />
-          </label>
+          {hasPassword && (
+            <label className="ac-field">
+              <span>{t('account.delete.password')}</span>
+              <input className="cv-input" type="password" value={password} required autoComplete="current-password" autoFocus
+                onChange={(e) => { setPassword(e.target.value); setStatus(null) }} />
+            </label>
+          )}
           <label className="ac-check">
             <input type="checkbox" className="cv-check" checked={sure} onChange={(e) => setSure(e.target.checked)} />
             {t('account.delete.confirm')}
           </label>
           <Message status={status} />
           <div className="ac-form__foot ac-form__foot--start">
-            <button type="submit" className="cv-btn cv-btn--danger" disabled={!sure || !password || busy}>{t('account.delete.submit')}</button>
+            <button type="submit" className="cv-btn cv-btn--danger" disabled={!sure || (hasPassword && !password) || busy}>{t('account.delete.submit')}</button>
             <button type="button" className="cv-btn" onClick={() => { setOpen(false); setPassword(''); setSure(false); setStatus(null) }}>{t('apiTester.cancel')}</button>
           </div>
         </form>}
@@ -383,11 +389,11 @@ const Account = () => {
         <Section id="saved" title={t('account.saved.title')} text={t('account.saved.note')}>
           <SavedWork onCountsChange={setCount} />
         </Section>
-        <Section id="security" title={t('account.password.title')} text={t('account.password.text')}>
-          <Password />
+        <Section id="security" title={t('account.password.title')} text={t(user.hasPassword ? 'account.password.text' : 'account.password.noneText')}>
+          <Password hasPassword={user.hasPassword} onSet={() => setData((d) => ({ ...d, user: { ...d.user, hasPassword: true } }))} />
         </Section>
         <Section id="delete" title={t('account.delete.title')} tone="danger">
-          <DeleteAccount counts={counts} />
+          <DeleteAccount counts={counts} hasPassword={user.hasPassword} />
         </Section>
       </div>
     </main>

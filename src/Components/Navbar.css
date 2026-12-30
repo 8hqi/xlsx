@@ -1,4 +1,4 @@
-/* App navigation bar (signed in pages). Same tokens as the home page. */
+/* App navigation bar (every page but home and login). Same tokens as the home page. */
 
 .app-nav {
 	display: flex;

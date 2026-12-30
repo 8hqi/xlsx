@@ -31,7 +31,7 @@
 		"subtitle": "Convertissez vos tableurs en JSON, modifiez leur structure, testez-les avec votre API et visualisez-les sous forme de graphe ou de schéma de base de données.",
 		"headline": "Transformez un tableur en JSON, au format qu'attend votre API.",
 		"cta": "Convertir un fichier Excel",
-		"tryCta": "Essayer sans compte",
+		"tryCta": "Essayer la démo",
 		"privacy": "Vos fichiers sont lus dans le navigateur, jamais envoyés sur un serveur.",
 		"demo": {
 			"title": "Regroupez des colonnes, le JSON suit",
@@ -77,11 +77,13 @@
 			"writes": "Produit"
 		},
 		"closing": {
-			"title": "Créez un compte pour commencer à convertir.",
-			"text": "Les outils s'ouvrent une fois connecté. Vos fichiers sont lus dans le navigateur, jamais envoyés sur un serveur."
+			"title": "Ouvrez un tableur et commencez à convertir.",
+			"text": "Aucun compte nécessaire. Créez-en un pour enregistrer vos structures et vos requêtes. Vos fichiers sont lus dans le navigateur, jamais envoyés sur un serveur."
 		}
 	},
 	"login": {
+		"google": "Continuer avec Google",
+		"or": "ou avec votre e-mail",
 		"tabsLabel": "Compte",
 		"createAccount": "Créer un compte",
 		"userName": "Nom d'utilisateur",
@@ -109,6 +111,9 @@
 		"accountCreated": "Compte créé. Saisissez votre mot de passe pour vous connecter.",
 		"showcaseTitle": "Même votre compte est un objet JSON.",
 		"errors": {
+			"googleFailed": "La connexion avec Google a échoué. Réessayez.",
+			"googleLink": "Un compte utilise déjà cet e-mail. Connectez-vous une fois avec son mot de passe pour y associer Google.",
+			"googleEmailTaken": "L’e-mail de ce compte Google est déjà utilisé par un autre compte.",
 			"passwordsMismatch": "Les mots de passe ne correspondent pas",
 			"registrationFailed": "L'inscription a échoué",
 			"emailTaken": "Un compte existe déjà avec cet e-mail.",
@@ -424,6 +429,7 @@
 		"hint": "Ctrl+Entrée envoie la requête depuis n’importe où sur la page.",
 		"copyCurl": "Copier en cURL",
 		"via": {
+			"signIn": "Serveur XLSX (se connecter)",
 			"label": "Envoyer depuis",
 			"browser": "Ce navigateur",
 			"server": "Serveur XLSX",
@@ -497,6 +503,7 @@
 		},
 		"failure": {
 			"network": {
+				"signIn": "Se connecter pour envoyer depuis le serveur XLSX",
 				"title": "Aucune réponse de {{host}}",
 				"text": "Le serveur est peut-être arrêté ou l’URL erronée. Souvent, l’API n’accepte simplement pas les appels d’un navigateur depuis un autre site (CORS). L’envoi depuis le serveur XLSX évite ce problème.",
 				"retry": "Envoyer depuis le serveur XLSX"
@@ -630,6 +637,7 @@
 		"keysHelp": "Cochez des clés pour les regrouper sous une nouvelle clé, ou dégroupez un objet imbriqué pour l’aplatir. Cliquez sur une clé pour la renommer."
 	},
 	"mappings": {
+		"signIn": "Connectez-vous pour enregistrer vos structures et les retrouver la prochaine fois.",
 		"button": "Structures enregistrées",
 		"title": "Structures enregistrées",
 		"help": {
@@ -668,6 +676,7 @@
 		}
 	},
 	"savedRequests": {
+		"signIn": "Connectez-vous pour enregistrer des requêtes et les rouvrir plus tard. Les jetons et mots de passe de l’onglet Authentification seront à ressaisir.",
 		"button": "Requêtes enregistrées",
 		"title": "Requêtes enregistrées",
 		"name": "Nom de la requête",
@@ -693,6 +702,9 @@
 			"saved": "Profil enregistré."
 		},
 		"password": {
+			"noneText": "Vous vous connectez avec Google. Ajoutez un mot de passe pour vous connecter aussi avec votre e-mail.",
+			"add": "Ajouter un mot de passe",
+			"added": "Mot de passe ajouté. Vous pouvez aussi vous connecter avec votre e-mail.",
 			"title": "Mot de passe",
 			"text": "Le changer vous déconnecte de vos autres appareils.",
 			"current": "Mot de passe actuel",

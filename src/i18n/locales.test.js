@@ -84,6 +84,8 @@ describe("translations", () => {
 		["failed", "invalidUsername", "invalidEmail", "emailTaken", "wrongPassword", "weakPassword", "tooManyAttempts"].forEach((code) => used.add(`account.errors.${code}`));
 		["question", "bug", "idea", "account", "other"].forEach((topic) => used.add(`contact.topics.${topic}`));
 		["required", "invalidEmail", "messageLength"].forEach((code) => used.add(`contact.errors.${code}`));
+		["googleFailed", "googleLink", "googleEmailTaken"].forEach((code) => used.add(`login.errors.${code}`));
+		["text", "noneText", "save", "add", "changed", "added"].forEach((key) => used.add(`account.password.${key}`));
 		["weak", "fair", "good", "strong"].forEach((level) => used.add(`login.strength.${level}`));
 		["network", "aborted", "timeout", "privateAddress", "dnsFailed", "unreachable", "invalidUrl", "invalidRequest", "tooManyRequests", "unauthorized"].forEach(
 			(code) => used.add(`apiTester.batch.errors.${code}`)

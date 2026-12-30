@@ -7,6 +7,7 @@ import { LIMITS, hit } from "@/lib/rateLimit";
 import { MIN_PASSWORD_LENGTH } from "@/lib/validate";
 
 // POST { current, next } -> changes the password and signs out every other session
+// (an account created with Google has no current password: this sets its first one)
 export async function POST(request) {
 	const user = await getCurrentUser();
 	if (!user) return unauthorized();
@@ -14,7 +15,7 @@ export async function POST(request) {
 		return NextResponse.json({ code: "tooManyAttempts" }, { status: 429 });
 	}
 	const { current, next } = await request.json().catch(() => ({}));
-	if (!current || !(await bcrypt.compare(String(current), user.password))) {
+	if (user.password && (!current || !(await bcrypt.compare(String(current), user.password)))) {
 		return NextResponse.json({ code: "wrongPassword" }, { status: 403 });
 	}
 	if (typeof next !== "string" || next.length < MIN_PASSWORD_LENGTH) return badRequest("weakPassword");

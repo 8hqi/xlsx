@@ -1403,6 +1403,11 @@
 	color: var(--muted);
 }
 
+/* the sign in link, when signed out */
+.cv-pop > .cv-btn {
+	justify-self: start;
+}
+
 .cv-pop__save {
 	display: flex;
 	gap: 0.5rem;

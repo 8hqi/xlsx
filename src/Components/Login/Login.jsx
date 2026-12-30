@@ -83,11 +83,24 @@ const Notice = ({ kind, children }) =>
     </div>
   ) : null;
 
+const GOOGLE_ERRORS = ["googleFailed", "googleLink", "googleEmailTaken"];
+
+// the "G" keeps its official colours
+const GoogleIcon = () => (
+  <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+  </svg>
+);
+
 const ACCOUNT_KEYS = ["username", "email", "password"];
 // which field of the account each input fills
 const FIELD_OF = { username: "username", email: "email", password: "password", "new-password": "password", "confirm-password": "password" };
 
-function Login() {
+/** google: whether signing in with Google is set up on the server */
+function Login({ google = false }) {
   const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -97,6 +110,8 @@ function Login() {
   const mode = searchParams.has("sign-up") ? "signUp" : "signIn";
   // ?next= is the page the user was sent away from; it is kept across tab switches
   const nextParam = searchParams.get("next");
+  // set when Google sends the user back without a session
+  const googleError = GOOGLE_ERRORS.find((code) => code === searchParams.get("error"));
   const setMode = (next) => {
     if (next === mode) return;
     const keep = nextParam ? `&next=${encodeURIComponent(nextParam)}` : "";
@@ -225,7 +240,7 @@ function Login() {
   const fields = mode === "signIn"
     ? { email, password: mask(password) }
     : { username, email: userEmail, password: mask(userPwd) };
-  const failed = mode === "signIn" ? loginError : registerError;
+  const failed = mode === "signIn" ? loginError || googleError : registerError;
   const status = failed ? "error" : mode === "signIn" && notice ? "success" : "idle";
 
   return (
@@ -265,6 +280,18 @@ function Login() {
           >
             <h1 className="auth-title">{mode === "signIn" ? t("login.signInTitle") : t("login.signUpTitle")}</h1>
             <p className="auth-subtitle">{mode === "signIn" ? t("login.signInSubtitle") : t("login.signUpSubtitle")}</p>
+
+            {googleError && !loginError && <Notice kind="error">{t(`login.errors.${googleError}`)}</Notice>}
+            {google && (
+              <>
+                {/* a plain link: the route answers with a redirect to Google */}
+                <a className="auth-google" href={`/api/auth/google?next=${encodeURIComponent(safeNext(nextParam))}`}>
+                  <GoogleIcon />
+                  {t("login.google")}
+                </a>
+                <p className="auth-or"><span>{t("login.or")}</span></p>
+              </>
+            )}
 
             {mode === "signIn" ? (
               <form className="auth-form" onSubmit={login}>

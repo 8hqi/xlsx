@@ -199,6 +199,52 @@ body:has(.auth) {
 	color: var(--muted);
 }
 
+.auth-google {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.625rem;
+	height: 2.875rem;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
+	background: #ffffff;
+	border: 2px solid var(--line);
+	border-radius: 0.625rem;
+	transition: border-color 0.15s ease;
+}
+
+.auth-google:hover {
+	color: var(--ink);
+	border-color: #aab3c4;
+}
+
+.auth-google:focus-visible {
+	outline: 2px solid var(--cobalt);
+	outline-offset: 3px;
+}
+
+.auth-panel > .auth-notice {
+	margin-bottom: 0.9375rem;
+}
+
+.auth-or {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.9375rem 0;
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+
+.auth-or::before,
+.auth-or::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--line);
+}
+
 .auth-form {
 	display: flex;
 	flex-direction: column;

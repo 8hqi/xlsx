@@ -172,6 +172,11 @@
 	margin: 0;
 }
 
+/* the button is at the start of the row: open towards the page */
+.at-under .cv-pop {
+	inset-inline: 0 auto;
+}
+
 /* send from: browser / server */
 .at-via {
 	display: flex;
@@ -207,6 +212,18 @@
 .at-via label.is-on {
 	color: #ffffff;
 	background: var(--cobalt);
+}
+
+.at-via .at-via__sign-in {
+	padding: 0.3125rem 0.75rem;
+	font-weight: 600;
+	color: var(--ink-soft);
+	border-radius: 0.4375rem;
+}
+
+.at-via .at-via__sign-in:focus-visible {
+	outline: 3px solid var(--cobalt-deep);
+	outline-offset: 2px;
 }
 
 .at-via input {

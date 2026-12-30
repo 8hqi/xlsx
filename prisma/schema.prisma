@@ -12,7 +12,8 @@ model User {
   id             Int      @id @default(autoincrement())
   username       String
   email          String   @unique
-  password       String // bcrypt hash
+  password       String? // bcrypt hash; null for an account created with Google
+  googleId       String?  @unique @map("google_id")
   // bumped when the password changes: older session tokens stop working
   sessionVersion Int      @default(0) @map("session_version")
   createdAt      DateTime @default(now()) @map("created_at")

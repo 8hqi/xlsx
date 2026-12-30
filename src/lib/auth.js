@@ -19,6 +19,7 @@ export const publicUser = (user) => ({
 	username: user.username,
 	email: user.email,
 	createdAt: user.createdAt,
+	hasPassword: Boolean(user.password), // false for an account created with Google
 });
 
 export const unauthorized = () => NextResponse.json({ code: "unauthorized" }, { status: 401 });

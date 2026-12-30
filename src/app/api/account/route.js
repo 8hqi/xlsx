@@ -46,12 +46,14 @@ export async function PATCH(request) {
 	return renewSession(NextResponse.json({ user: publicUser(updated) }), updated);
 }
 
-// DELETE { password } -> deletes the account and everything saved with it
+// DELETE { password }, or { confirm: true } without a password -> deletes the account and everything saved with it
 export async function DELETE(request) {
 	const user = await getCurrentUser();
 	if (!user) return unauthorized();
-	const { password } = await request.json().catch(() => ({}));
-	if (!password || !(await bcrypt.compare(String(password), user.password))) {
+	const { password, confirm } = await request.json().catch(() => ({}));
+	if (!user.password) {
+		if (confirm !== true) return badRequest("notConfirmed");
+	} else if (!password || !(await bcrypt.compare(String(password), user.password))) {
 		return NextResponse.json({ code: "wrongPassword" }, { status: 403 });
 	}
 	await prisma.user.delete({ where: { id: user.id } });

@@ -79,14 +79,8 @@ const Home = ({ signedIn = false }) => {
             <p className="closing__text">{t('home.closing.text')}</p>
           </div>
           <div className="closing__actions">
-            {signedIn ? (
-              <Link className="home-btn home-btn--light" href="/excel-to-json">{t('home.cta')}</Link>
-            ) : (
-              <>
-                <Link className="home-btn home-btn--light" href="/login?sign-up">{t('nav.signUp')}</Link>
-                <Link className="home-link home-link--light" href="/login?sign-in">{t('nav.signIn')}</Link>
-              </>
-            )}
+            <Link className="home-btn home-btn--light" href="/excel-to-json">{t('home.cta')}</Link>
+            {!signedIn && <Link className="home-link home-link--light" href="/login?sign-up">{t('nav.signUp')}</Link>}
           </div>
         </section>
       </main>

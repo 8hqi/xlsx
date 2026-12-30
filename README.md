@@ -43,8 +43,10 @@ Graphe JSON, schéma de base de données déduit des données ou d’un SQL `CRE
 ## Sécurité
 
 - Mots de passe hachés avec bcrypt. Session : JWT (HS256, `JWT_SECRET`) dans un cookie **httpOnly** `token`.
-- Le middleware (`src/middleware.js`) vérifie la signature et redirige vers `/login?next=…` ; après connexion, l’utilisateur revient sur la page demandée (chemins du site uniquement).
-- Les pages et les routes API vérifient aussi l’utilisateur en base (`src/lib/auth.js`) : un compte supprimé ou une session antérieure au dernier changement de mot de passe (`session_version`) n’est plus accepté.
+- **Connexion avec Google** (facultative, `src/lib/google.js`) : flux OpenID Connect avec `state`, `nonce` et PKCE ; seuls les e-mails vérifiés par Google sont acceptés. Si un compte avec mot de passe utilise déjà l’e-mail, Google n’y est associé qu’après une connexion avec ce mot de passe (les e-mails ne sont pas vérifiés à l’inscription).
+- Les outils sont accessibles sans compte. Un compte sert à enregistrer des structures et des requêtes, et à envoyer depuis le serveur XLSX ; ces routes API vérifient l’utilisateur.
+- Pour `/account`, le middleware (`src/middleware.js`) vérifie la signature et redirige vers `/login?next=…` ; après connexion, l’utilisateur revient sur la page demandée (chemins du site uniquement).
+- La page du compte, la page de connexion et les routes API vérifient aussi l’utilisateur en base (`src/lib/auth.js`) : un compte supprimé ou une session antérieure au dernier changement de mot de passe (`session_version`) n’est plus accepté.
 - Limites de fréquence (`src/lib/rateLimit.js`) : connexion (par adresse et par compte), inscription, contact, changement de mot de passe, envoi depuis le serveur. Elles sont gardées en mémoire : avec plusieurs instances, utiliser un stockage partagé.
 - Chaque donnée enregistrée appartient à un utilisateur ; les routes ne lisent et ne suppriment que celles de l’utilisateur connecté.
 
@@ -54,9 +56,11 @@ Graphe JSON, schéma de base de données déduit des données ou d’un SQL `CRE
 |---|---|---|
 | `POST` | `/api/auth/register` | Créer un compte `{ username, email, pwd }` |
 | `POST` | `/api/auth/login` | Connexion `{ email, pwd }` ; `429` après trop d’essais |
+| `GET` | `/api/auth/google` | Redirige vers la connexion Google (`?next=`) |
+| `GET` | `/api/auth/google/callback` | Retour de Google : connecte l’utilisateur, crée le compte la première fois |
 | `POST` | `/api/auth/logout` | Déconnexion |
 | `GET` | `/api/auth/me` | Utilisateur connecté |
-| `GET` `PATCH` `DELETE` | `/api/account` | Profil ; modifier `{ username, email }` ; supprimer `{ password }` |
+| `GET` `PATCH` `DELETE` | `/api/account` | Profil ; modifier `{ username, email }` ; supprimer `{ password }` (ou `{ confirm: true }` sans mot de passe) |
 | `POST` | `/api/account/password` | `{ current, next }` |
 | `GET` `POST` | `/api/mappings?kind=sheet\|json` | Structures enregistrées ; `{ kind, name, data, overwrite }` (`409` si le nom existe) |
 | `DELETE` | `/api/mappings/:id` | Supprimer une structure |
@@ -78,10 +82,11 @@ prisma/
 ├── schema.prisma               # User, Mapping, SavedRequest, ContactMessage
 └── migrations/
 src/
-├── middleware.js               # Protection des pages (signature du JWT)
+├── middleware.js               # Protection de /account (signature du JWT)
 ├── lib/                        # Serveur : auth, session, prisma, rateLimit, ssrf, validate, redirect
 ├── app/                        # Routes Next.js (App Router)
-│   ├── (protected)/            # excel-to-json, json-structure, test-api, visualizer, account
+│   ├── (tools)/                # excel-to-json, json-structure, test-api, visualizer (sans compte)
+│   ├── (protected)/            # account
 │   ├── login/ support/         # Pages publiques
 │   └── api/                    # auth, account, mappings, requests, contact, proxy
 ├── utils/                      # Logique pure et testée : converter, reshape, output, batch, http, schéma, SQL…
@@ -120,7 +125,15 @@ Autres scripts :
 | `DATABASE_URL` | Connexion PostgreSQL |
 | `JWT_SECRET` | Clé de signature des sessions (obligatoire) |
 | `JWT_EXPIRES_IN` | Durée de la session (`1d` par défaut) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Connexion avec Google (le bouton est masqué si elles sont vides) |
+| `APP_URL` | Adresse publique de l’application, derrière un proxy qui ne transmet pas l’hôte |
 | `COOKIE_SECURE` | `false` pour servir l’application en http hors localhost (le cookie est `Secure` en production par défaut) |
+
+### Connexion avec Google
+
+1. Dans la [console Google Cloud](https://console.cloud.google.com/apis/credentials), configurer l’écran de consentement puis créer un ID client OAuth de type « Application Web ».
+2. Ajouter l’URI de redirection `http://localhost:3000/api/auth/google/callback`, et la même avec l’adresse de production.
+3. Copier l’ID client et le secret dans `.env`, puis relancer le serveur.
 
 ## Docker
 
