@@ -1,0 +1,85 @@
+/* Online destinations: Google Sheets and PostgreSQL. The rest comes from mcp.css and api-to-excel.css. */
+
+.mo,
+.mo-form,
+.mo-ca {
+	display: grid;
+	gap: 0.875rem;
+	min-width: 0;
+	max-width: 44rem;
+}
+
+.mo .ax-note:empty {
+	display: none;
+}
+
+.mo p {
+	margin: 0;
+}
+
+.mo .cv-input,
+.mo .cv-select {
+	width: 100%;
+	min-width: 0;
+}
+
+.mo-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 0.875rem;
+}
+
+.mo-host {
+	grid-column: span 4;
+}
+
+.mo-port,
+.mo-database,
+.mo-user,
+.mo-password {
+	grid-column: span 2;
+}
+
+.mo .mo-ca textarea {
+	height: auto;
+	padding: 0.5rem 0.75rem;
+	font-family: var(--font-code);
+	font-size: 0.8125rem;
+	resize: vertical;
+}
+
+.mo-file {
+	display: grid;
+	gap: 0.25rem;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.8125rem;
+}
+
+.mo-file input {
+	max-width: 100%;
+}
+
+.mo-wait {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.75rem;
+	align-items: center;
+}
+
+.mo-wait p {
+	margin: 0;
+}
+
+@media (max-width: 560px) {
+	.mo-host,
+	.mo-database,
+	.mo-user,
+	.mo-password {
+		grid-column: 1 / -1;
+	}
+
+	.mo-port {
+		grid-column: span 3;
+	}
+}

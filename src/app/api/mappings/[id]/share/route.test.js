@@ -82,3 +82,10 @@ test("the list gives its owner the token, and asks only for their structures", a
 	expect(mappings.map((m) => m.shareToken)).toEqual([shareToken]);
 	expect(prisma.mapping.findMany.mock.calls[0][0]).toMatchObject({ where: { userId: 7 }, select: { shareToken: true } });
 });
+
+test("a recipe is never shared", async () => {
+	rows.push({ id: 3, userId: 7, kind: "recipe", shareToken: null, updatedAt: SAVED });
+	expect(await call(POST, 3)).toEqual({ status: 403, body: { code: "notShareable" } });
+	expect(rows[2].shareToken).toBeNull();
+	expect(prisma.mapping.updateMany).not.toHaveBeenCalled();
+});

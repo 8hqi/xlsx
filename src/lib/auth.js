@@ -28,6 +28,14 @@ export const unauthorized = () => NextResponse.json({ code: "unauthorized" }, { 
 export const badRequest = (code = "invalidData", extra = {}) =>
 	NextResponse.json({ code, ...extra }, { status: 400 });
 
-/** Client address, for rate limiting (behind a proxy, its first forwarded address). */
-export const clientIp = (request) =>
-	request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "local";
+/**
+ * Client address, for rate limiting. Each proxy adds the address it sees at the end of X-Forwarded-For; what comes before
+ * was written by the client. TRUSTED_PROXIES says how many proxies are in front of the site; without it the first address
+ * is used, which a client can make up when the proxy doesn't replace the header.
+ */
+export function clientIp(request) {
+	const chain = (request.headers.get("x-forwarded-for") ?? "").split(",").map((ip) => ip.trim()).filter(Boolean);
+	const proxies = Number(process.env.TRUSTED_PROXIES);
+	const at = Number.isInteger(proxies) && proxies > 0 ? Math.max(0, chain.length - proxies) : 0;
+	return chain[at] || request.headers.get("x-real-ip") || "local";
+}

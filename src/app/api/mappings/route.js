@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { badRequest, getCurrentUser, unauthorized } from "@/lib/auth";
+import { readJson } from "@/lib/readJson";
 import { jsonSize, text } from "@/lib/validate";
+import { cleanRecipe } from "@/utils/mcp/recipe";
 
-const KINDS = ["sheet", "json", "fake"];
+const KINDS = ["sheet", "json", "fake", "table", "recipe"];
 const MAX_BYTES = 512 * 1024;
 const MAX_PER_USER = 200;
 // shareToken: the list is only ever sent to the owner, who needs it to show the link again
 const SELECT = { id: true, name: true, data: true, updatedAt: true, shareToken: true };
 
-// GET ?kind=sheet|json|fake -> the user's saved mappings of that kind, newest first
+// GET ?kind=sheet|json|fake|table|recipe -> the user's saved mappings of that kind, newest first
 export async function GET(request) {
 	const user = await getCurrentUser();
 	if (!user) return unauthorized();
@@ -27,10 +29,18 @@ export async function GET(request) {
 export async function POST(request) {
 	const user = await getCurrentUser();
 	if (!user) return unauthorized();
-	const body = await request.json().catch(() => ({}));
+	let body;
+	try {
+		body = (await readJson(request, 2 * MAX_BYTES)) ?? {};
+	} catch (e) {
+		return badRequest(e.code);
+	}
 	const name = text(body.name, { max: 80 });
 	if (!KINDS.includes(body.kind) || !name || typeof body.data !== "object" || body.data === null) return badRequest();
 	if (jsonSize(body.data) > MAX_BYTES) return badRequest("tooLarge");
+	// a recipe is run again later, by the page and by the server: only what is known is kept, and never a key
+	const data = body.kind === "recipe" ? cleanRecipe(body.data) : body.data;
+	if (!data) return badRequest();
 
 	const where = { userId_kind_name: { userId: user.id, kind: body.kind, name } };
 	const existing = await prisma.mapping.findUnique({ where });
@@ -40,8 +50,8 @@ export async function POST(request) {
 	}
 	const mapping = await prisma.mapping.upsert({
 		where,
-		update: { data: body.data },
-		create: { userId: user.id, kind: body.kind, name, data: body.data },
+		update: { data },
+		create: { userId: user.id, kind: body.kind, name, data },
 		select: SELECT,
 	});
 	return NextResponse.json({ mapping }, { status: existing ? 200 : 201 });

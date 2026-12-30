@@ -6,10 +6,11 @@ const failure = (code) => Object.assign(new Error(code), { code });
  * Sends one request from the browser or through the XLSX server.
  * redirect: "error" refuses redirections, which would take custom headers (an API key) to another site.
  * The browser drops Authorization itself, and the server never follows any.
+ * credentials: "omit" leaves the cookies of this site out, when the address comes from someone else.
  * @returns {Promise<object>} { status, statusText, headers, body: { json } | { text }, size, ms, truncated? }
  * @throws {{ code }} when there is no response (network, aborted, timeout, privateAddress, unauthorized...)
  */
-export async function performRequest({ method, url, headers, body, via, signal, redirect = "follow" }) {
+export async function performRequest({ method, url, headers, body, via, signal, redirect = "follow", credentials = "same-origin" }) {
 	const started = performance.now();
 	try {
 		if (via === "server") {
@@ -25,7 +26,7 @@ export async function performRequest({ method, url, headers, body, via, signal, 
 			const contentType = data.headers.find(([k]) => k.toLowerCase() === "content-type")?.[1] ?? "";
 			return { ...data, body: readBody(data.body, contentType) };
 		}
-		const r = await fetch(url, { method, headers, body, signal, redirect });
+		const r = await fetch(url, { method, headers, body, signal, redirect, credentials });
 		const raw = await r.text();
 		return {
 			status: r.status,

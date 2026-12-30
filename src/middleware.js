@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE, verifyToken } from "@/lib/session";
 
-// Only the account and admin pages need a signed in user (the admin ones check the role: lib/blog.js); the tools are open to everyone.
+// Only the account, automatic updates and admin pages need a signed in user (the admin ones check the role: lib/blog.js); the tools are open to everyone.
 // /login sends signed in users away itself: that needs the database (see app/login/page.jsx).
 export async function middleware(request) {
 	const { pathname, search } = request.nextUrl;
@@ -17,5 +17,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-	matcher: ["/account/:path*", "/admin/:path*"],
+	matcher: ["/account/:path*", "/automations/:path*", "/admin/:path*"],
 };

@@ -150,3 +150,24 @@ describe("scripts and files", () => {
 		expect(generate(built, "elasticsearch", "script").commands).toContain("_bulk");
 	});
 });
+
+describe("texts from a server stay texts in the scripts", () => {
+	const script = (target, value, type = "string", name = "t") => sqlScript(
+		[{ table: { name, rowsFrom: "", columns: [{ name: "a", type, key: false, source: { kind: "field", path: "a" } }] }, rows: [[value]] }], target);
+
+	test("a date and time that isn't one", () => {
+		const evil = "x'); DROP TABLE users; --";
+		expect(script("oracle", evil, "datetime")).toContain("('x''); DROP TABLE users; --')");
+		expect(script("oracle", "2024-01-02T03:04:05Z", "datetime")).toContain("TIMESTAMP '2024-01-02 03:04:05'");
+	});
+	test("no line of a text is alone on its line where the tools read commands", () => {
+		expect(script("sqlserver", "a\nGO\r\nb")).toContain("(CAST(N'' AS NVARCHAR(MAX)) + N'a' + NCHAR(10) + N'GO' + NCHAR(13) + NCHAR(10) + N'b')");
+		expect(script("oracle", "a\n\nHOST x")).toContain("('a' || CHR(10) || CHR(10) || 'HOST x')");
+		expect(script("postgres", "a\nb")).toContain("'a\nb'");
+	});
+	test("the name of a table stays on its line", () => {
+		for (const target of ["postgres", "mysql", "sqlite", "sqlserver", "oracle"]) {
+			expect(script(target, "v", "string", "t\nDROP TABLE users;\n--")).not.toMatch(/^DROP/m);
+		}
+	});
+});

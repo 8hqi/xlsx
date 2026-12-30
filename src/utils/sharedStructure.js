@@ -5,7 +5,7 @@ import { isPlainObject } from "./jsonGraph";
 import { isShareToken } from "./shareToken";
 
 /** Page that opens each kind of structure. */
-const PAGES = { sheet: "/excel-to-json", json: "/json-structure", fake: "/fake-data" };
+const PAGES = { sheet: "/excel-to-json", json: "/json-structure", fake: "/fake-data", table: "/mcp" };
 
 export const SHARE_PARAM = "structure";
 
@@ -76,14 +76,15 @@ const cleanOutput = (output) =>
 
 /**
  * Checks the data of a shared structure.
- * @param {"sheet"|"json"|"fake"} kind the page that will use it
- * @param {{ isValidShape?, isValidSteps?, isValidChecks?, cleanFake? }} validators for the parts of a "sheet" structure;
+ * @param {"sheet"|"json"|"fake"|"table"} kind the page that will use it
+ * @param {{ isValidShape?, isValidSteps?, isValidChecks?, cleanFake?, cleanTable? }} validators for the parts of a "sheet" structure;
  *   a part that has no validator is refused rather than trusted
  * @returns {{ shape, options } | null} a clean copy, null when it can't be used. Unknown options are left out.
  */
-export function validateStructure(kind, data, { isValidShape, isValidSteps, isValidChecks, cleanFake } = {}) {
+export function validateStructure(kind, data, { isValidShape, isValidSteps, isValidChecks, cleanFake, cleanTable } = {}) {
 	if (!isPlainObject(data) || tooDeep(data)) return null;
 	if (kind === "fake") return cleanFake?.(data) ?? null;
+	if (kind === "table") return cleanTable?.(data) ?? null;
 	const given = data.options ?? {};
 	if (!isPlainObject(given)) return null;
 	const options = {};

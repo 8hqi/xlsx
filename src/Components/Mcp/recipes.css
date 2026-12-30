@@ -1,0 +1,128 @@
+/* Saved recipes on the MCP page. */
+
+.rc {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	margin-bottom: 1rem;
+}
+
+.rc-list {
+	display: grid;
+	max-height: 18rem;
+	margin: 0;
+	padding: 3px;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.rc-item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: center;
+	padding: 0.625rem 0.5rem;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.rc-item:last-child {
+	border-bottom: 0;
+}
+
+.rc-item.is-on {
+	background: #eef1ff;
+	border-radius: 0.625rem;
+}
+
+.rc-item__text {
+	display: grid;
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.rc-item__name {
+	justify-self: start;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.rc-item__about {
+	font-size: 0.8125rem;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+
+.rc-item__tools {
+	display: inline-flex;
+	gap: 0.375rem;
+	align-items: center;
+}
+
+.rc-now {
+	display: grid;
+	gap: 0.625rem;
+	padding-top: 0.75rem;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+	border-top: 1px solid var(--cell-line);
+}
+
+.rc-now .mc-actions:empty {
+	display: none;
+}
+
+.rc-now .cv-btn {
+	max-width: 100%;
+	height: auto;
+	min-height: 2.5rem;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.rc-problem {
+	color: var(--danger);
+}
+
+.rc-notes {
+	display: grid;
+	gap: 0.25rem;
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	font-weight: 600;
+	color: #7a4700;
+}
+
+.rc-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: end;
+}
+
+.rc-form .at-field {
+	flex: 1 1 14rem;
+	max-width: 26rem;
+	margin: 0;
+}
+
+.rc-form .cv-input {
+	width: 100%;
+}
+
+.rc-save .cv-banner {
+	margin: 0;
+}
+
+.cv .rc-failed {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 0;
+}
+
+.rc-failed span {
+	flex: 1 1 12rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

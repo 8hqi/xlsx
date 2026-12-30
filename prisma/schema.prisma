@@ -18,11 +18,14 @@ model User {
   role           String   @default("user") // "admin" writes the blog (npm run db:admin)
   sessionVersion Int      @default(0) @map("session_version")
   createdAt      DateTime @default(now()) @map("created_at")
+  // the address that was proved to be the user's: e-mails are only sent while it is still the one above
+  confirmedEmail String?  @map("confirmed_email")
 
-  mappings Mapping[]
-  requests SavedRequest[]
-  messages ContactMessage[]
-  posts    Post[]
+  mappings    Mapping[]
+  requests    SavedRequest[]
+  messages    ContactMessage[]
+  posts       Post[]
+  automations Automation[]
 
   @@map("users")
 }
@@ -31,7 +34,8 @@ model User {
 model Mapping {
   id         Int      @id @default(autoincrement())
   userId     Int      @map("user_id")
-  kind       String // "sheet" (Excel to JSON), "json" (JSON structure) or "fake" (fake data)
+  // "sheet" (Excel to JSON), "json" (JSON structure), "fake" (fake data), "table" or "recipe" (MCP servers)
+  kind       String
   name       String
   data       Json // { shape, options, sources }
   // set while the structure is shared: whoever has the link can read name, kind and data
@@ -124,4 +128,38 @@ model BlogImage {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("blog_images")
+}
+
+// An extraction the server runs by itself, then sends by e-mail (src/lib/automations)
+model Automation {
+  id         String    @id // chosen before the row exists: the secret is tied to it
+  userId     Int       @map("user_id")
+  name       String
+  recipe     Json // its own copy of the saved recipe (src/utils/mcp/recipe.js)
+  format     String // "xlsx" or "csv"
+  language   String // of the e-mails: en, fr or ar
+  hour       Int // 0 to 23, on the clock of timeZone
+  days       Int[] // 0 is Sunday
+  timeZone   String    @map("time_zone") // IANA name
+  accessType String    @map("access_type") // "none", "headers" or "oauth"
+  secret     String? // the access to the server, encrypted (src/lib/secretBox.js)
+  status     String    @default("active") // "active", "paused" by the user, or "failed": stopped after too many failures
+  nextRunAt  DateTime  @map("next_run_at")
+  // held by the process that runs it, until it is done or the time is over
+  leaseId    String?   @map("lease_id")
+  leaseUntil DateTime? @map("lease_until")
+  attempts   Int       @default(0) // runs started and never finished
+  failures   Int       @default(0) // in a row
+  lastRunAt  DateTime? @map("last_run_at")
+  lastRows   Int?      @map("last_rows")
+  lastError  String?   @map("last_error") // a code, null when the last run went well
+  lastDetail String?   @map("last_detail") // what the server said
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status, nextRunAt])
+  @@map("automations")
 }

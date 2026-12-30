@@ -46,6 +46,7 @@
 }
 
 .db-step__tools {
+	flex-wrap: wrap;
 	display: flex;
 	gap: 0.375rem;
 }

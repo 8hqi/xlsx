@@ -10,7 +10,7 @@ const notFound = () => NextResponse.json({ code: "notFound" }, { status: 404 });
 const findOwn = async (params, user) => {
 	const id = idParam((await params).id);
 	return id
-		? prisma.mapping.findFirst({ where: { id, userId: user.id }, select: { id: true, shareToken: true, updatedAt: true } })
+		? prisma.mapping.findFirst({ where: { id, userId: user.id }, select: { id: true, kind: true, shareToken: true, updatedAt: true } })
 		: null;
 };
 
@@ -20,6 +20,8 @@ export async function POST(_request, { params }) {
 	if (!user) return unauthorized();
 	const mapping = await findOwn(params, user);
 	if (!mapping) return notFound();
+	// the address of a server and the values given to its tools are private
+	if (mapping.kind === "recipe") return NextResponse.json({ code: "notShareable" }, { status: 403 });
 	if (mapping.shareToken) return NextResponse.json({ shareToken: mapping.shareToken });
 
 	const shareToken = randomBytes(32).toString("base64url");

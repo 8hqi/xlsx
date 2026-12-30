@@ -343,7 +343,7 @@ function retryDelay(error, response, attempt, started) {
 	// the first request fails this way when the URL is wrong or the API refuses browsers: say so at once
 	if (["network", "timeout", "unreachable"].includes(error.code)) return started ? backoff : null;
 	if (error.code !== "status" || !(error.status === 429 || error.status >= 500)) return null;
-	const asked = retryAfterMs(headerOf(response, "retry-after"));
+	const asked = error.retryAfter ?? retryAfterMs(headerOf(response, "retry-after"));
 	if (asked === null) return backoff;
 	return asked <= MAX_WAIT ? Math.max(asked, 250) : null;
 }
@@ -414,7 +414,10 @@ export async function fetchAll({
 				response = await send({ method: "GET", url: at.url, headers, signal });
 				error = responseError(response);
 			} catch (e) {
-				error = { code: typeof e?.code === "string" ? e.code : e?.name === "AbortError" ? "aborted" : "network" };
+				error = {
+					code: typeof e?.code === "string" ? e.code : e?.name === "AbortError" ? "aborted" : "network",
+					...(Number.isInteger(e?.status) && { status: e.status }), ...(Number.isFinite(e?.retryAfter) && { retryAfter: e.retryAfter }),
+				};
 			}
 			if (signal?.aborted) return { error: { code: "aborted" } };
 			if (!error) return { response };
@@ -435,7 +438,7 @@ export async function fetchAll({
 		if (error?.code === "aborted") return done("aborted", toResume());
 		if (error) {
 			// some APIs refuse a page after the last one instead of sending an empty list
-			const past = numbered && pages > 0 && ([404, 416].includes(error.status) || (short && [400, 422].includes(error.status)));
+			const past = numbered && pages > 0 && ([404, 416].includes(error.status) || (short && ([400, 422].includes(error.status) || ["toolError", "rpc"].includes(error.code))));
 			return past ? done("end") : done("error", { error, ...toResume() });
 		}
 

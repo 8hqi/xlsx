@@ -4,10 +4,10 @@ import { createHash, randomBytes } from "crypto";
 import { SignJWT, createRemoteJWKSet, jwtVerify } from "jose";
 import { sessionCookie } from "./session";
 
-const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
+export const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+export const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const KEYS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
-const TIMEOUT_MS = 10_000;
+export const TIMEOUT_MS = 10_000;
 
 export const FLOW_COOKIE = "google_flow"; // a sign in on its way: { state, nonce, verifier, next }
 export const LINK_COOKIE = "google_link"; // a Google account waiting for the password of its account: { googleId, email }

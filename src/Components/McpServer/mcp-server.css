@@ -1,0 +1,128 @@
+/* The page of the MCP server. The steps come from dbload.css, the titles of the cards from api-to-excel.css. */
+
+.ms > .field-card,
+.ms-steps {
+	margin-top: 1.75rem;
+}
+
+.ms-steps {
+	overflow: hidden;
+}
+
+.ms-address {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.875rem;
+}
+
+/* a banner is white, for the field: here it is on a white card */
+.cv .ms-address .cv-banner {
+	margin: 0;
+	background: #eef1ff;
+	box-shadow: none;
+}
+
+.ms-copy {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.5rem 0.75rem;
+	align-items: start;
+	max-width: 52rem;
+}
+
+/* both labels of the button fit, so that it does not move */
+.ms-copy .cv-btn {
+	justify-content: center;
+	min-width: 6rem;
+	min-height: 2.75rem;
+}
+
+.ms-copy__text {
+	margin: 0;
+	padding: 0.6875rem 0.875rem;
+	overflow-x: auto;
+	font: 0.875rem/1.5 var(--font-code);
+	color: var(--ink);
+	text-align: left;
+	background: #eef1ff;
+	border-radius: 0.5rem;
+}
+
+.ms-copy__text code {
+	font: inherit;
+	color: inherit;
+}
+
+.ms-copy__note {
+	grid-column: 1 / -1;
+}
+
+.ms-list {
+	display: grid;
+	gap: 0.5rem;
+	max-width: 46rem;
+	margin: 0;
+	padding-inline-start: 1.375rem;
+}
+
+.ms-list li::marker {
+	font-weight: 700;
+	color: var(--cobalt);
+}
+
+.ms-list--limits {
+	margin-top: 0.875rem;
+}
+
+.cv .ms-lead {
+	max-width: 46rem;
+	margin-top: 0.5rem;
+	color: var(--ink-soft);
+}
+
+.ms-tools {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+	gap: 1.5rem 2.5rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ms-tool {
+	display: grid;
+	align-content: start;
+	gap: 0.375rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--cell-line);
+}
+
+.ms-tool__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	font-weight: 700;
+}
+
+.ms-tool__name {
+	justify-self: start;
+	font: 0.8125rem/1.5 var(--font-code);
+	color: var(--cobalt);
+}
+
+.ms-tool__ask {
+	color: var(--ink-soft);
+}
+
+.ms-tool__ask span {
+	font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+	.ms-copy {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ms-copy .cv-btn {
+		justify-self: start;
+	}
+}

@@ -84,6 +84,30 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 - Donner le droit d’écrire à un compte existant : `npm run db:admin -- adresse@example.com` (`--remove` pour le retirer). `npm run db:seed` crée aussi un compte administrateur ; en production, `SEED_ADMIN_PASSWORD` est obligatoire.
 - Les images sont dans la base de données (3 Mo au plus, PNG, JPEG, WebP ou GIF). Le HTML n’est jamais interprété.
 
+### 13. MCP vers un fichier ou une base (`/mcp`)
+- Se connecter à un serveur MCP en ligne (Streamable HTTP, versions 2025-03-26 à 2026-07-28), choisir un outil ou un document, remplir ses valeurs, puis lire toutes ses pages. Un outil qui n’est pas déclaré en lecture seule demande une confirmation.
+- Connexion par clé (section « Authentification et en-têtes ») ou par OAuth, dans une fenêtre du service. Si le service n’accepte pas les nouvelles applications, y déclarer l’adresse de retour `https://votre-site/oauth/mcp`, puis saisir l’ID client.
+- Écrire dans un fichier choisi (`.xlsx`, `.xlsm`, CSV, JSON, JSON Lines) en gardant ses colonnes, sa mise en forme et ses formules, dans une base SQLite, ou obtenir un script SQL (PostgreSQL, MySQL, SQL Server, Oracle…). Ajouter toutes les lignes, seulement les nouvelles (par clé), ou remplacer ; le fichier précédent peut être remis.
+- Les colonnes sont celles de la destination, celles d’un fichier pris comme modèle, celles d’une structure enregistrée, ou définies à la main.
+- L’écriture directe dans un fichier demande Chrome ou Edge sur ordinateur ; ailleurs, la copie modifiée est téléchargée. Les bases SQLite en mode WAL sont refusées. Les serveurs locaux lancés par une commande (stdio) et les anciennes adresses `/sse` ne sont pas pris en charge.
+- **Catalogue** : 31 adresses de services connus, vérifiées (`node scripts/check-mcp-catalog.mjs` les vérifie de nouveau).
+- **Recettes** : un utilisateur connecté enregistre une extraction complète (serveur, outil, valeurs, pages, structure, destination) et la relance en un clic. Aucun identifiant n’y est gardé, et rien n’est écrit sans un clic. Le fichier choisi est retenu par le navigateur, sur l’appareil seulement.
+- **Aperçu** : lignes ajoutées, modifiées (avant et après), inchangées et supprimées, avant d’écrire. Si le fichier a changé entre-temps, rien n’est écrit.
+- **Autres sources** : ajouter les colonnes d’un autre outil, d’un autre serveur ou d’un fichier, par une clé commune.
+- **Google Sheets** (facultatif) : demande `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`, l’URI de redirection `<adresse du site>/oauth/google`, et les API Google Sheets et Google Drive activées. Le site n’accède qu’aux feuilles qu’il a créées ; le jeton reste en mémoire dans la page.
+- **PostgreSQL** : pour les utilisateurs connectés, vers un hôte public et avec TLS ; une seule transaction, 20 000 lignes et 8 Mo au plus. La connexion n’est jamais enregistrée. Un proxy devant le site doit accepter des envois de 8 Mo.
+
+### 14. Excel vers MCP (`/excel-to-mcp`)
+Chaque ligne d’un fichier Excel, CSV, ODS ou JSON devient un appel d’un outil MCP (5 000 lignes au plus) : essai d’une ligne, accord, envoi une par une, rapport Excel ou CSV. Une ligne dont le résultat est inconnu est signalée et n’est pas renvoyée d’elle-même.
+
+### 15. XLSX dans un assistant (`/mcp-server`, `/api/mcp`)
+Le site est aussi un serveur MCP public : un assistant comme Claude peut lire un classeur, en créer un, comparer deux tableaux, créer des données fictives ou un script SQL. Sans compte, rien n’est conservé et aucune adresse n’est ouverte. Limites : 4 Mo par requête, 5 000 lignes, 120 requêtes par minute et par adresse.
+
+### 16. Mises à jour automatiques (`/automations`)
+- Le serveur relance une recette aux jours et à l’heure choisis, puis envoie le fichier à l’adresse confirmée du compte. Seuls les outils déclarés en lecture seule sont acceptés. Chaque e-mail contient un lien pour arrêter.
+- Demande `AUTOMATION_KEY`, un compte SMTP et `APP_URL` ; sinon la page indique que le service n’est pas disponible.
+- Si l’hébergeur met le site en veille, appeler `POST /api/automations/run` toutes les quelques minutes avec `Authorization: Bearer <CRON_SECRET>`.
+
 ## Sécurité
 
 - Mots de passe hachés avec bcrypt. Session : JWT (HS256, `JWT_SECRET`) dans un cookie **httpOnly** `token`.
@@ -92,7 +116,10 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 - Pour `/account`, le middleware (`src/middleware.js`) vérifie la signature et redirige vers `/login?next=…` ; après connexion, l’utilisateur revient sur la page demandée (chemins du site uniquement).
 - La page du compte, la page de connexion et les routes API vérifient aussi l’utilisateur en base (`src/lib/auth.js`) : un compte supprimé ou une session antérieure au dernier changement de mot de passe (`session_version`) n’est plus accepté.
 - Limites de fréquence (`src/lib/rateLimit.js`) : connexion (par adresse et par compte), inscription, contact, changement de mot de passe, envoi depuis le serveur. Elles sont gardées en mémoire : avec plusieurs instances, utiliser un stockage partagé.
+- **Envoi depuis le serveur** (`/api/proxy`, `src/lib/ssrf.js`) : seules les adresses publiques sont jointes. L’adresse est vérifiée au moment de la connexion, et c’est elle qui est utilisée : un nom de domaine qui change d’adresse entre-temps ne mène pas au réseau du serveur.
 - Chaque donnée enregistrée appartient à un utilisateur ; les routes ne lisent et ne suppriment que celles de l’utilisateur connecté.
+- **MCP** : les clés et les jetons OAuth restent en mémoire dans la page et disparaissent quand on la quitte ; ils ne vont qu’au serveur choisi et à son service de connexion (et passent par `/api/proxy` si l’envoi depuis le serveur XLSX est choisi). OAuth utilise PKCE (S256), `state`, `resource` et la vérification de l’émetteur ; https est obligatoire, sauf sur `localhost`.
+- **Mises à jour automatiques** : l’accès au serveur MCP (clé ou jetons OAuth) est chiffré avec AES-256-GCM (`src/lib/secretBox.js`) par une clé distincte, `AUTOMATION_KEY`, et n’est jamais renvoyé par l’API. Supprimer la mise à jour ou le compte l’efface.
 
 ## Routes API
 
@@ -106,7 +133,7 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 | `GET` | `/api/auth/me` | Utilisateur connecté |
 | `GET` `PATCH` `DELETE` | `/api/account` | Profil ; modifier `{ username, email }` ; supprimer `{ password }` (ou `{ confirm: true }` sans mot de passe) |
 | `POST` | `/api/account/password` | `{ current, next }` |
-| `GET` `POST` | `/api/mappings?kind=sheet\|json` | Structures enregistrées ; `{ kind, name, data, overwrite }` (`409` si le nom existe) |
+| `GET` `POST` | `/api/mappings?kind=sheet\|json\|fake\|table\|recipe` | Structures enregistrées ; `{ kind, name, data, overwrite }` (`409` si le nom existe) |
 | `DELETE` | `/api/mappings/:id` | Supprimer une structure |
 | `POST` `DELETE` | `/api/mappings/:id/share` | Créer (ou retrouver) le lien de partage ; le révoquer |
 | `GET` | `/api/shared/:token` | Structure partagée `{ name, kind, data }`, sans compte |
@@ -115,7 +142,13 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 | `POST` | `/api/contact` | `{ name, email, topic, message }` en JSON, ou un formulaire `multipart/form-data` avec des `files` |
 | `DELETE` | `/api/admin/messages/:id` | Supprimer un message et ses fichiers (administrateurs) |
 | `GET` | `/api/admin/contact-files/:id` | Image ou vidéo d’un message (administrateurs) |
-| `POST` | `/api/proxy` | Envoi depuis le serveur `{ method, url, headers, body }` |
+| `POST` | `/api/proxy` | Envoi depuis le serveur `{ method, url, headers, body, replyTo }` (`replyTo` : réponse JSON-RPC attendue dans un flux d’événements) |
+| `GET` | `/oauth/mcp-client.json` | Description de l’application pour les serveurs OAuth (la page de retour est `/oauth/mcp`) |
+| `POST` | `/api/mcp` | Serveur MCP public : 5 outils, sans compte |
+| `GET` | `/api/online` | Destinations en ligne disponibles |
+| `GET` `POST` | `/api/online/…` | Autorisation Google Sheets ; tables et écriture PostgreSQL (utilisateur connecté) |
+| `GET` `POST` | `/api/automations` | Mises à jour automatiques de l’utilisateur ; `/api/automations/:id` pour modifier, lancer ou supprimer |
+| `POST` | `/api/automations/run` | Lance celles qui sont dues (`CRON_SECRET`) |
 
 ## Langues
 
@@ -127,26 +160,30 @@ Pour ajouter une langue : créer `src/i18n/locales/<code>.json` en copiant `en.j
 
 ```
 prisma/
-├── schema.prisma               # User, Mapping, SavedRequest, ContactMessage, ContactFile, Post, BlogImage
+├── schema.prisma               # User, Mapping, SavedRequest, ContactMessage, ContactFile, Post, BlogImage, Automation
 └── migrations/
 extension/                      # Extension Chrome (Manifest V3, sans build)
 public/sw.js                    # Copie hors connexion de l’application installée
 src/
-├── middleware.js               # Protection de /account (signature du JWT)
-├── lib/                        # Serveur : auth, session, prisma, rateLimit, ssrf, validate, redirect
+├── middleware.js               # Protection de /account, /automations et /admin (signature du JWT)
+├── lib/                        # Serveur : auth, session, prisma, rateLimit, ssrf, validate, redirect, secretBox, pgWrite, automations/, mcpServer/
 ├── app/                        # Routes Next.js (App Router)
-│   ├── (tools)/                # excel-to-json, json-structure, test-api, visualizer, combine, compare, api-to-excel, fake-data (sans compte)
-│   ├── (protected)/            # account
+│   ├── (tools)/                # excel-to-json, json-structure, test-api, visualizer, combine, compare, api-to-excel, fake-data, mcp, excel-to-mcp, mcp-server (sans compte)
+│   ├── (protected)/            # account, automations
+│   ├── oauth/                  # Retour de la connexion aux serveurs MCP
 │   ├── login/ support/         # Pages publiques
 │   ├── offline/ offline-files/ # Page hors connexion, et liste des fichiers à garder
 │   ├── manifest.js             # Manifeste de l’application installable
 │   └── api/                    # auth, account, mappings, shared, requests, contact, proxy
 ├── workers/                    # Lecture des classeurs hors de la page
-├── utils/                      # Logique pure et testée : converter, prepare, clean, checks, combine, compare, reshape, output, batch, http, schéma, SQL…
+├── utils/                      # Logique pure et testée : converter, prepare, clean, checks, combine, compare, reshape, output, batch, http, schéma, SQL, fichiers et SQLite…
+│   └── mcp/                    # Client MCP : messages, outils, pages, OAuth
 ├── Components/
 │   ├── Converter/              # Excel → JSON, et composants partagés (clés, concaténation, actions, structures)
 │   ├── Prepare/                # Nettoyer et vérifier
 │   ├── Combine/ Compare/ ApiToExcel/ FakeData/ TableSource/
+│   ├── Mcp/                    # Serveur MCP vers un fichier ou une base
+│   ├── ExcelToMcp/ McpServer/ Automations/
 │   ├── Reshape/                # Structure JSON
 │   ├── ApiTester/              # Test d’API, envoi par élément, requêtes enregistrées
 │   ├── Account/                # Compte
@@ -183,10 +220,14 @@ Autres scripts :
 | `JWT_SECRET` | Clé de signature des sessions (obligatoire) |
 | `JWT_EXPIRES_IN` | Durée de la session (`1d` par défaut) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Connexion avec Google (le bouton est masqué si elles sont vides) |
-| `APP_URL` | Adresse publique de l’application, derrière un proxy qui ne transmet pas l’hôte |
+| `APP_URL` | Adresse publique de l’application, derrière un proxy qui ne transmet pas l’hôte (sert aussi à la connexion OAuth aux serveurs MCP) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Compte SMTP qui envoie les e-mails (facultatif ; port 587 par défaut, 465 pour TLS direct) |
 | `CONTACT_EMAIL_TO` | Adresses prévenues à chaque message de contact, séparées par des virgules |
+| `AUTOMATION_KEY` | Clé de 32 octets (hexadécimal) qui chiffre les accès des mises à jour automatiques ; désactivées si elle est vide |
+| `AUTOMATION_KEY_VERSION`, `AUTOMATION_OLD_KEYS` | Changement de clé : nouvelle version, et anciennes clés (`1:<clé>`) |
+| `AUTOMATION_TIMER`, `CRON_SECRET` | `off` pour ne lancer les mises à jour que par `POST /api/automations/run`, protégé par `CRON_SECRET` |
 | `COOKIE_SECURE` | `false` pour servir l’application en http hors localhost (le cookie est `Secure` en production par défaut) |
+| `TRUSTED_PROXIES` | Nombre de reverse proxies devant l’application (souvent `1`). À définir en production : sinon un visiteur peut inventer son adresse et contourner les limites par adresse |
 
 ### Connexion avec Google
 

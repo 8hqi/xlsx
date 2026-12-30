@@ -31,7 +31,11 @@
 		"apiToExcel": "API vers Excel",
 		"menu": "Menu",
 		"fakeData": "Données fictives",
-		"blog": "Blog"
+		"blog": "Blog",
+		"mcp": "Serveurs MCP",
+		"excelToMcp": "Excel vers MCP",
+		"automations": "Mises à jour automatiques",
+		"mcpServer": "XLSX dans Claude"
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -574,6 +578,10 @@
 			"tooManyRequests": {
 				"title": "Trop de requêtes via le serveur XLSX",
 				"text": "Patientez une minute avant d’en envoyer d’autres, ou envoyez depuis ce navigateur."
+			},
+			"requestTooLarge": {
+				"title": "Cette requête est trop volumineuse",
+				"text": "Le serveur XLSX accepte 10 Mo au maximum. Envoyez moins de données, ou envoyez depuis ce navigateur."
 			}
 		},
 		"batch": {
@@ -614,7 +622,8 @@
 				"invalidUrl": "URL invalide",
 				"invalidRequest": "requête invalide",
 				"tooManyRequests": "trop de requêtes",
-				"unauthorized": "déconnecté"
+				"unauthorized": "déconnecté",
+				"requestTooLarge": "requête trop volumineuse"
 			}
 		},
 		"scene": {
@@ -674,7 +683,8 @@
 		"help": {
 			"sheet": "Enregistrez les clés construites pour les appliquer au fichier du mois prochain. Les colonnes sont retrouvées par leur en-tête.",
 			"json": "Enregistrez les clés construites pour les appliquer à d’autres JSON ayant les mêmes clés.",
-			"fake": "Enregistrez cette structure pour recréer le même type de données plus tard."
+			"fake": "Enregistrez cette structure pour recréer le même type de données plus tard.",
+			"table": "Enregistrez ces colonnes et l’origine de leurs valeurs pour la prochaine extraction. Ni les données ni le serveur ne sont enregistrés."
 		},
 		"name": "Nom de la structure",
 		"save": "Enregistrer",
@@ -895,7 +905,8 @@
 			"remove": "Supprimer {{column}}",
 			"add": "Ajouter une colonne",
 			"issue_one": "{{count}} valeur non convertible (NULL)",
-			"issue_other": "{{count}} valeurs non convertibles (NULL)"
+			"issue_other": "{{count}} valeurs non convertibles (NULL)",
+			"unsure": "À vérifier : les noms se ressemblent seulement"
 		},
 		"source": {
 			"inRow": "Dans la ligne",
@@ -1857,6 +1868,1026 @@
 				"invalid": "Cette valeur ne peut pas être utilisée.",
 				"taken": "Un autre article a déjà cette adresse."
 			}
+		}
+	},
+	"mcp": {
+		"title": "MCP vers un fichier ou une base",
+		"text": "Connectez-vous à un serveur MCP, lancez un de ses outils et mettez les données dans votre fichier Excel, CSV ou JSON, ou dans votre base SQLite, avec exactement les colonnes voulues.",
+		"url": "Adresse du serveur MCP",
+		"connect": "Se connecter",
+		"reconnect": "Se reconnecter",
+		"hint": "Serveurs en ligne seulement, en général une adresse https qui finit par /mcp. Si le serveur demande une clé, saisissez-la ci-dessous.",
+		"httpsOnly": "Utilisez une adresse https, pour que personne ne puisse lire votre clé en chemin.",
+		"connected": "Connecté à {{name}}.",
+		"sharedReady": "La structure {{name}} est prête. Elle sera utilisée pour les données extraites.",
+		"empty": {
+			"title": "Comment ça marche",
+			"server": "Saisissez l’adresse du serveur, et connectez-vous s’il le demande.",
+			"data": "Choisissez un outil et lancez-le. Ses pages peuvent être lues l’une après l’autre.",
+			"place": "Choisissez où vont les données : un fichier de votre ordinateur, une base SQLite, ou un script SQL pour PostgreSQL, MySQL et d’autres.",
+			"structure": "Vérifiez les colonnes, puis écrivez."
+		},
+		"steps": {
+			"source": "Données à extraire",
+			"destination": "Destination",
+			"structure": "Structure"
+		},
+		"busy": {
+			"connect": "Connexion à {{host}}…",
+			"signIn": "Terminez la connexion à {{host}} dans la fenêtre ouverte.",
+			"run": "{{host}} exécute l’outil…",
+			"pages": "Lecture des pages de {{host}}…"
+		},
+		"source": {
+			"search": "Rechercher un outil",
+			"resource": "Document",
+			"readOnly": "Lecture seule",
+			"mayWrite": "Peut modifier",
+			"none": "Aucun outil ne correspond à cette recherche.",
+			"empty": "Ce serveur ne propose ni outil ni document à ce compte.",
+			"choose": "Choisissez un outil dans la liste pour voir ce qu’il demande."
+		},
+		"args": {
+			"title": "Valeurs pour l’outil",
+			"required": "(obligatoire)",
+			"unset": "Non précisé",
+			"true": "Oui",
+			"false": "Non",
+			"run": "Lancer et récupérer les données",
+			"agreeWrites": "Cet outil peut modifier ou supprimer des données sur le serveur. Je veux le lancer.",
+			"agreeUnknown": "Le serveur ne dit pas si cet outil fait seulement de la lecture. Il peut modifier des données. Je veux le lancer.",
+			"errors": {
+				"required": "Saisissez une valeur.",
+				"number": "Saisissez un nombre.",
+				"integer": "Saisissez un nombre entier.",
+				"json": "Saisissez un JSON valide, par exemple [\"a\", \"b\"]."
+			}
+		},
+		"found": {
+			"items_one": "{{count}} ligne trouvée.",
+			"items_other": "{{count}} lignes trouvées.",
+			"pages_one": "{{count}} page lue.",
+			"pages_other": "{{count}} pages lues.",
+			"whole": "Toute la réponse, en une ligne",
+			"param": "Valeur qui change avec la page",
+			"paramNeeded": "Choisissez la valeur à changer.",
+			"readAll": "Lire toutes les pages",
+			"repeated": "Le serveur a renvoyé la même page, la lecture s’est arrêtée. S’il manque des lignes, choisissez une autre valeur à changer.",
+			"aborted": "Vous avez arrêté avant la fin. Les lignes déjà lues sont gardées.",
+			"kept": "Les pages déjà lues sont gardées."
+		},
+		"dest": {
+			"file": "Un fichier",
+			"fileHint": "Excel, CSV ou JSON de votre ordinateur",
+			"sqlite": "Une base SQLite",
+			"sqliteHint": "Un seul fichier, rien à installer",
+			"script": "Un script SQL",
+			"scriptHint": "PostgreSQL, MySQL, SQL Server, Oracle…",
+			"pick": {
+				"file": "Choisir un fichier",
+				"sqlite": "Choisir une base"
+			},
+			"make": {
+				"file": "Nouveau fichier",
+				"sqlite": "Nouvelle base"
+			},
+			"other": "En choisir un autre",
+			"isNew": "Nouveau",
+			"tables_one": "{{count}} table",
+			"tables_other": "{{count}} tables",
+			"format": "Format du nouveau fichier",
+			"formats": {
+				"xlsx": "Excel (.xlsx)",
+				"csv": "CSV",
+				"json": "JSON",
+				"jsonl": "JSON Lines"
+			},
+			"sheet": "Feuille",
+			"table": "Table",
+			"newTable": "Nouvelle table",
+			"mode": "Comment écrire",
+			"modes": {
+				"append": "Ajouter toutes les lignes",
+				"new": "Ajouter seulement les nouvelles (par clé)",
+				"replace": "Remplacer les lignes du fichier"
+			},
+			"copyOnly": "Ce navigateur ne peut pas modifier un fichier de votre ordinateur : la copie à jour sera téléchargée. Chrome et Edge sur ordinateur écrivent dans le fichier lui-même.",
+			"google": "Une feuille Google",
+			"googleHint": "Dans votre Google Drive",
+			"postgres": "Une base PostgreSQL",
+			"postgresHint": "Accessible en ligne"
+		},
+		"structure": {
+			"like": "Reprendre les colonnes d’un fichier",
+			"reset": "Annuler mes modifications",
+			"fixed": "Ce sont les colonnes de {{name}}. Choisissez d’où vient chaque valeur.",
+			"free": "Nommez, ordonnez et typez les colonnes comme vous le voulez. Vous pouvez aussi reprendre celles d’un fichier Excel, CSV, JSON, SQL ou SQLite."
+		},
+		"write": {
+			"label": "Écrire les données",
+			"writing": "Écriture…",
+			"actions": {
+				"append": "Ajouter les lignes à {{name}}",
+				"new": "Ajouter les nouvelles lignes à {{name}}",
+				"replace": "Remplacer les lignes de {{name}}",
+				"newFile": "Créer {{name}}",
+				"create": "Créer la table {{table}} dans {{name}}",
+				"insert": "Ajouter les lignes à {{table}} dans {{name}}",
+				"upsert": "Ajouter ou mettre à jour les lignes de {{table}} dans {{name}}",
+				"skip": "Ajouter les nouvelles lignes à {{table}} dans {{name}}"
+			},
+			"done": "{{name}} est à jour.",
+			"downloaded": "{{name}} a été téléchargé.",
+			"added_one": "{{count}} ligne ajoutée.",
+			"added_other": "{{count}} lignes ajoutées.",
+			"updated_one": "{{count}} ligne mise à jour.",
+			"updated_other": "{{count}} lignes mises à jour.",
+			"left_one": "{{count}} ligne était déjà là.",
+			"left_other": "{{count}} lignes étaient déjà là.",
+			"removed_one": "{{count}} ancienne ligne retirée.",
+			"removed_other": "{{count}} anciennes lignes retirées.",
+			"cut_one": "{{count}} texte dépassait la limite d’une cellule Excel et a été coupé.",
+			"cut_other": "{{count}} textes dépassaient la limite d’une cellule Excel et ont été coupés.",
+			"converted": "Le fichier avait un ancien encodage : il est maintenant en UTF-8.",
+			"undo": "Remettre le fichier d’avant",
+			"undone": "{{name}} est redevenu comme avant.",
+			"missing": "La base exige une valeur pour : {{columns}}. Choisissez d’où elle vient.",
+			"problems": {
+				"noTarget": "Choisissez d’abord où écrire.",
+				"empty": "Ajoutez au moins une colonne.",
+				"blank": "Une colonne n’a pas de nom.",
+				"repeated": "Deux colonnes s’appellent {{name}}.",
+				"tableName": "Donnez un nom à la table.",
+				"noSource": "Aucune colonne ne reçoit de valeur. Choisissez l’origine d’au moins une.",
+				"noKey": "Pour reconnaître les lignes déjà présentes, cochez une colonne clé qui reçoit une valeur."
+			},
+			"errors": {
+				"format": "Ce format ne peut pas être modifié ici. Enregistrez le fichier en .xlsx, .csv ou .json, puis choisissez-le à nouveau.",
+				"unreadable": "Le fichier n’a pas pu être lu. Il est peut-être abîmé ou protégé par un mot de passe.",
+				"noList": "Ce JSON ne contient pas de liste d’objets à compléter.",
+				"longNumbers": "Ce fichier contient des nombres de plus de 15 chiffres, dont les derniers seraient perdus. Mettez-les d’abord entre guillemets.",
+				"noSheet": "Cette feuille ne peut pas être modifiée. Choisissez-en une autre.",
+				"layout": "Une ligne de total ou un autre tableau se trouve sous ces lignes, et l’écriture l’abîmerait. Déplacez-le d’abord sur une autre feuille.",
+				"excelRows": "Une feuille Excel ne peut pas contenir autant de lignes. Utilisez CSV ou SQLite.",
+				"changed": "Les colonnes du fichier ont changé depuis que vous l’avez choisi. Choisissez-le à nouveau.",
+				"notSqlite": "Ce n’est pas une base SQLite, ou elle est chiffrée.",
+				"wal": "Cette base garde ses derniers changements dans un fichier à part (mode WAL), ils seraient perdus. Fermez les programmes qui l’utilisent, exécutez-y PRAGMA journal_mode=DELETE; puis choisissez-la à nouveau.",
+				"tableTaken": "Une table de ce nom existe déjà dans la base. Changez le nom, ou choisissez cette table.",
+				"tableGone": "Cette table n’est plus dans la base. Choisissez à nouveau le fichier.",
+				"sql": "La base a refusé la ligne {{row}}. Rien n’a été écrit.",
+				"denied": "Le navigateur n’a pas eu le droit de modifier ce fichier. Cliquez à nouveau et acceptez.",
+				"locked": "Le fichier n’a pas pu être écrit. S’il est ouvert dans Excel ou un autre programme, fermez-le et réessayez.",
+				"full": "Il n’y a pas assez de place sur le disque.",
+				"gone": "Le fichier ne peut plus être lu. Il a été déplacé, supprimé ou modifié : choisissez-le à nouveau.",
+				"library": "SQLite n’a pas pu être chargé. Vérifiez votre connexion et réessayez.",
+				"changedSince": "Le fichier a été modifié après cette écriture : il est resté tel quel.",
+				"noColumns": "Aucune colonne n’a été trouvée dans ce fichier.",
+				"failed": "Les données n’ont pas pu être écrites. Votre fichier n’a pas été modifié."
+			},
+			"partial_one": "Remplacer tout le contenu par cette {{count}} ligne, même si la liste n’a pas été lue jusqu’au bout.",
+			"partial_many": "Remplacer tout le contenu par ces {{count}} lignes, même si la liste n’a pas été lue jusqu’au bout.",
+			"partial_other": "Remplacer tout le contenu par ces {{count}} lignes, même si la liste n’a pas été lue jusqu’au bout."
+		},
+		"oauth": {
+			"title": "{{host}} demande une connexion",
+			"text": "Vous vous connectez sur le site du service, dans une nouvelle fenêtre. XLSX ne voit jamais votre mot de passe et oublie l’accès quand vous quittez cette page.",
+			"signIn": "Se connecter à {{host}}",
+			"orToken": "Si le service vous a donné une clé, saisissez-la plutôt dans Authentification et en-têtes, puis reconnectez-vous.",
+			"clientText": "Ce service n’accepte pas de nouvelle application automatiquement. Créez une application OAuth dans ses réglages avec l’adresse de retour ci-dessous, puis saisissez son ID client.",
+			"clientId": "ID client",
+			"clientSecret": "Secret client (s’il y en a un)",
+			"blocked": "Pas de fenêtre ?",
+			"open": "Ouvrir la page de connexion",
+			"returnTitle": "Vous pouvez fermer cette fenêtre",
+			"returnText": "La suite se passe dans la page d’où vous venez."
+		},
+		"failure": {
+			"forbidden": {
+				"title": "{{host}} a refusé l’accès ({{status}})",
+				"text": "Vérifiez la clé et ses droits. Certains serveurs refusent aussi les requêtes d’une page web : envoyez alors depuis le serveur XLSX."
+			},
+			"status": {
+				"title": "{{host}} a refusé la requête ({{status}})",
+				"text": "Vérifiez l’adresse. Elle finit souvent par /mcp ; les anciennes adresses en /sse ne sont pas prises en charge."
+			},
+			"notMcp": {
+				"title": "{{host}} n’a pas répondu comme un serveur MCP",
+				"text": "L’adresse mène peut-être à une page web. Cherchez l’adresse MCP dans la documentation du service."
+			},
+			"version": {
+				"title": "{{host}} utilise une autre version de MCP",
+				"text": "Cette page ne connaît pas la version du protocole de ce serveur."
+			},
+			"sessionHidden": {
+				"title": "{{host}} ne fonctionne pas depuis une page web",
+				"text": "Le serveur cache son numéro de session aux navigateurs. Envoyez plutôt depuis le serveur XLSX."
+			},
+			"rpc": {
+				"title": "{{host}} a refusé cette demande",
+				"text": "Sa réponse est ci-dessous. Vérifiez les valeurs saisies."
+			},
+			"toolError": {
+				"title": "L’outil a échoué",
+				"text": "Ce que dit {{host}} est ci-dessous. Vérifiez les valeurs saisies."
+			},
+			"inputRequired": {
+				"title": "Cet outil pose des questions pendant son exécution",
+				"text": "Cette page ne peut pas y répondre. Choisissez un autre outil."
+			},
+			"truncated": {
+				"title": "La réponse est trop grande",
+				"text": "Le serveur XLSX lit 5 Mo au plus. Demandez moins de lignes à la fois, ou envoyez depuis ce navigateur."
+			},
+			"noData": {
+				"title": "Pas de lignes dans la réponse",
+				"text": "L’outil a fonctionné, mais a répondu par un texte et non par des données. Essayez un autre outil ou d’autres valeurs."
+			},
+			"lost": {
+				"title": "La connexion à {{host}} a été perdue",
+				"text": "L’outil a peut-être fonctionné quand même, il n’a donc pas été relancé. Réessayez quand vous le voulez."
+			},
+			"noOauth": {
+				"title": "{{host}} ne dit pas où se connecter",
+				"text": "Cherchez une clé dans les réglages du service et saisissez-la dans Authentification et en-têtes."
+			},
+			"noPkce": {
+				"title": "La connexion à {{host}} n’est pas assez sûre",
+				"text": "Il lui manque une protection (PKCE) exigée par MCP. Utilisez une clé si le service en donne une."
+			},
+			"wrongResource": {
+				"title": "Les informations de connexion sont celles d’un autre serveur",
+				"text": "{{host}} décrit une autre adresse que celle saisie. Vérifiez l’adresse."
+			},
+			"wrongIssuer": {
+				"title": "La réponse de connexion vient d’un autre service",
+				"text": "Elle a été refusée, pour protéger votre compte. Réessayez, et prévenez le service si cela se reproduit."
+			},
+			"foreignSignIn": {
+				"title": "La page de connexion de {{host}} appartient à un autre site",
+				"text": "Il peut s’agir d’une tentative d’obtenir votre accès à cet autre site : la connexion a été arrêtée. Utilisez une clé si le service en donne une."
+			},
+			"unsafe": {
+				"title": "La page de connexion de {{host}} n’est pas protégée",
+				"text": "Son adresse n’est pas en https, la connexion a donc été arrêtée."
+			},
+			"wrongState": {
+				"title": "Cette réponse de connexion n’est pas celle attendue",
+				"text": "Recommencez la connexion."
+			},
+			"denied": {
+				"title": "La connexion a été refusée",
+				"text": "Vous ou le service avez refusé. Vous pouvez réessayer."
+			},
+			"tokenRefused": {
+				"title": "{{host}} n’a pas donné l’accès",
+				"text": "La connexion a fonctionné, mais la dernière étape a été refusée. Si vous avez saisi un ID client, vérifiez-le."
+			}
+		},
+		"join": {
+			"label": "Colonnes d’une autre source",
+			"open": "Ajouter les colonnes d’une autre source",
+			"another": "Ajouter encore une source",
+			"title": "Ajouter les colonnes d’une autre source",
+			"text": "Complétez vos lignes avec des données venues d’ailleurs, par exemple les clients d’un outil avec les factures d’un autre. Si vos lignes arrivent par pages, lisez-les toutes d’abord : les relire enlève les colonnes ajoutées.",
+			"cancel": "Fermer",
+			"where": "Où se trouvent les autres données",
+			"from": {
+				"same": "Le même serveur",
+				"sameHint": "Un autre outil ou document de {{name}}",
+				"other": "Un autre serveur MCP",
+				"otherHint": "Se connecter à un second service",
+				"file": "Un fichier",
+				"fileHint": "Excel, CSV ou JSON de votre ordinateur"
+			},
+			"signInAgain": "{{host}} vous demande de vous reconnecter. Faites-le en haut de la page.",
+			"firstPage": "Seule la première page a été lue. Lisez toutes les pages pour ne manquer aucune correspondance.",
+			"noRows": "Ce fichier n’a aucune ligne sous ses en-têtes.",
+			"key": "La valeur qu’elles ont en commun",
+			"keyHint": "Choisissez, de chaque côté, la colonne qui désigne la même chose : un numéro de client, un e-mail, un code. Les majuscules et les espaces autour de la valeur ne comptent pas.",
+			"keyIn": "Colonne dans {{name}}",
+			"chooseColumn": "Choisir une colonne",
+			"noKey": "Choisissez une colonne de chaque côté pour voir quelles lignes correspondent.",
+			"noMatch": "Aucune ligne ne correspond. Choisissez d’autres colonnes.",
+			"report": {
+				"matched_one": "{{count}} ligne sur {{total}} a une correspondance.",
+				"matched_other": "{{count}} lignes sur {{total}} ont une correspondance.",
+				"unmatched_one": "{{count}} ligne n’a pas de correspondance.",
+				"unmatched_other": "{{count}} lignes n’ont pas de correspondance.",
+				"examples": "Par exemple :",
+				"blank_one": "{{count}} ligne n’a rien dans cette colonne.",
+				"blank_other": "{{count}} lignes n’ont rien dans cette colonne.",
+				"several_one": "{{count}} ligne a plusieurs correspondances.",
+				"several_other": "{{count}} lignes ont plusieurs correspondances.",
+				"unused_one": "{{count}} ligne de {{name}} n’est pas utilisée.",
+				"unused_other": "{{count}} lignes de {{name}} ne sont pas utilisées."
+			},
+			"several": {
+				"title": "Quand une ligne a plusieurs correspondances",
+				"first": "Garder seulement la première",
+				"rows": "Faire une ligne par correspondance",
+				"list": "Les garder ensemble, en liste dans une colonne"
+			},
+			"listName": "Nom de la colonne qui contient la liste",
+			"columns": "Colonnes à ajouter",
+			"nameOf": "Nom de la colonne {{name}}",
+			"manyColumns": "Seules les {{max}} premières colonnes sont affichées.",
+			"names": {
+				"blank": "Entrez un nom.",
+				"taken": "Ce nom est déjà utilisé."
+			},
+			"keep": "Garder les lignes sans correspondance, avec des valeurs vides",
+			"noColumns": "Cochez au moins une colonne à ajouter.",
+			"over": {
+				"rows": "Cela ferait {{found}} lignes, et la limite est de {{max}}. Gardez seulement la première correspondance, ou choisissez une colonne plus précise.",
+				"list": "Les listes contiendraient {{found}} lignes en tout, et la limite est de {{max}}. Gardez seulement la première correspondance, ou choisissez une colonne plus précise."
+			},
+			"result_one": "Vous obtiendrez {{count}} ligne.",
+			"result_other": "Vous obtiendrez {{count}} lignes.",
+			"apply": "Ajouter ces colonnes",
+			"added_one": "{{count}} colonne ajoutée.",
+			"added_other": "{{count}} colonnes ajoutées.",
+			"now_one": "Vos données ont maintenant {{count}} ligne.",
+			"now_other": "Vos données ont maintenant {{count}} lignes.",
+			"remove": "Enlever",
+			"removeNamed": "Enlever les colonnes de {{name}}",
+			"dropped": "Les colonnes de {{name}} ont été enlevées aussi : elles ne pouvaient plus être ajoutées sans celles que vous avez enlevées."
+		},
+		"recipes": {
+			"title": "Mes recettes",
+			"help": "Mettre à jour se connecte au serveur et relit toutes les pages. Rien n’est écrit avant votre clic sur le bouton d’écriture.",
+			"update": "Mettre à jour",
+			"updateNamed": "Mettre à jour {{name}}",
+			"deleted": "{{name}} a été supprimée.",
+			"retry": "Réessayer",
+			"run": "Lancer l’outil",
+			"openFile": "Ouvrir {{file}}",
+			"toWriting": "Aller au bouton d’écriture",
+			"save": "Enregistrer cette recette",
+			"name": "Nom de la recette",
+			"saveText": "La prochaine fois, un clic sur Mettre à jour relira les mêmes données et les préparera pour le même endroit. L’adresse, l’outil, les valeurs saisies, les colonnes et la destination sont enregistrés dans votre compte. Les lignes, vos clés et votre connexion ne le sont pas.",
+			"saved": "Enregistrée sous le nom {{name}}. Vous la trouverez en haut de cette page.",
+			"chooseAgain": "Ce navigateur ne peut pas retenir le fichier : vous le choisirez à nouveau à chaque fois.",
+			"replaceQuestion": "Une recette nommée {{name}} existe déjà. La remplacer ?",
+			"signIn": "Vous aurez encore besoin de ces données ? Avec un compte, vous pouvez enregistrer ces choix comme recette et tout mettre à jour en un clic. La connexion quitte cette page : écrivez d’abord vos données.",
+			"onePage": "Seule la première page a été lue, donc la recette ne lira que celle-là. Pour tout obtenir, cliquez d’abord sur « Lire toutes les pages ».",
+			"steps": {
+				"connect": "{{name}} : connexion à {{host}}…",
+				"waiting": "{{name}} continuera toute seule dès que vous serez connecté à {{host}}.",
+				"agree": "{{name}} utilise l’outil {{tool}}, qui peut modifier des données sur le serveur. Vérifiez ses valeurs ci-dessous. Le lancer à nouveau ?",
+				"read": "{{name}} : lecture des lignes…",
+				"access": "Les lignes sont prêtes. Si le navigateur vous interroge sur {{file}}, autorisez-le.",
+				"open": "Les lignes sont prêtes. Cliquez pour ouvrir {{file}} : le navigateur peut vous demander votre accord.",
+				"choose": "Les lignes sont prêtes. Ce navigateur n’a pas, ou n’a plus, le fichier {{file}} de cette recette : choisissez-le à nouveau dans Destination.",
+				"stopped": "La mise à jour de {{name}} a été arrêtée. Rien n’a été écrit.",
+				"ready": "{{name}} est prête à être écrite. Rien n’a encore été écrit : vérifiez le résultat, puis cliquez sur le bouton d’écriture.",
+				"nothing": "{{host}} n’a aucune ligne pour {{name}} en ce moment. Il n’y a rien à écrire.",
+				"failed": "{{name}} n’a pas pu être mise à jour. Rien n’a été écrit."
+			},
+			"notes": {
+				"sheetGone": "La feuille {{name}} n’est plus dans le fichier. Une autre est sélectionnée.",
+				"tableNew": "La table {{name}} n’est pas dans cette base. Elle sera créée.",
+				"kindGone": "La destination de cette recette n’est pas disponible ici. Choisissez-en une autre.",
+				"missing": "La colonne {{column}} ne trouve rien : {{path}} n’est plus dans les données.",
+				"columnsGone": "Colonnes de la recette qui ne sont plus dans la destination : {{names}}.",
+				"keys": "Cette recette reconnaît les lignes grâce à {{names}}. Vérifiez les colonnes clés dans la structure avant d’écrire.",
+				"partial_one": "Seule {{count}} ligne a été lue : la liste continue après la limite de cette recette.",
+				"partial_many": "Seules {{count}} lignes ont été lues : la liste continue après la limite de cette recette.",
+				"partial_other": "Seules {{count}} lignes ont été lues : la liste continue après la limite de cette recette.",
+				"partialReplace_one": "Seule {{count}} ligne a été lue : la liste continue après la limite de cette recette. Écrire mettrait cette partie à la place de tout ce qui existe déjà.",
+				"partialReplace_many": "Seules {{count}} lignes ont été lues : la liste continue après la limite de cette recette. Écrire mettrait cette partie à la place de tout ce qui existe déjà.",
+				"partialReplace_other": "Seules {{count}} lignes ont été lues : la liste continue après la limite de cette recette. Écrire mettrait cette partie à la place de tout ce qui existe déjà."
+			},
+			"problems": {
+				"toolGone": "{{host}} ne propose plus {{names}}, ou pas à ce compte. Choisissez un autre outil, puis enregistrez à nouveau la recette.",
+				"argsGone": "L’outil n’a plus ces valeurs : {{names}}. Vérifiez le formulaire ci-dessous, lancez l’outil, puis enregistrez à nouveau la recette.",
+				"argsRefused": "L’outil n’accepte plus ce qui était enregistré pour : {{names}}. Corrigez ci-dessous, lancez l’outil, puis enregistrez à nouveau la recette.",
+				"listGone": "La réponse ne contient plus la liste {{names}}. Choisissez-en une autre ci-dessous s’il y en a une, puis enregistrez à nouveau la recette.",
+				"damaged": "La recette {{name}} est illisible. Supprimez-la et enregistrez-la à nouveau."
+			},
+			"obstacles": {
+				"joined": "Les lignes réunies avec une autre source ne peuvent pas encore être enregistrées dans une recette. Retirez cette réunion pour enregistrer le reste.",
+				"secretUrl": "L’adresse du serveur contient une clé, et les recettes ne gardent jamais les clés. Connectez-vous avec l’adresse sans la clé, et saisissez la clé dans Authentification et en-têtes.",
+				"secretValue": "La valeur {{name}} ressemble à une clé ou à un mot de passe, et les recettes ne les gardent jamais. Videz-la et relancez l’outil pour enregistrer la recette.",
+				"noTarget": "Choisissez d’abord où vont les données : la recette s’en souvient.",
+				"invalid": "Ces choix ne peuvent pas être enregistrés comme recette. Vérifiez les colonnes et les valeurs de l’outil."
+			},
+			"errors": {
+				"load": "Vos recettes n’ont pas pu être chargées.",
+				"name": "Donnez un nom à la recette.",
+				"delete": "La recette n’a pas pu être supprimée. Réessayez.",
+				"save": "La recette n’a pas pu être enregistrée. Réessayez.",
+				"tooLarge": "Cette recette est trop volumineuse pour être enregistrée.",
+				"tooMany": "Vous avez 200 éléments enregistrés, le maximum. Supprimez-en d’abord."
+			}
+		},
+		"preview": {
+			"title": "Ce qui va changer",
+			"busy": "Calcul de ce qui va changer…",
+			"nothing": "Rien ne va changer : tout y est déjà.",
+			"added_one": "{{count}} nouvelle ligne",
+			"added_other": "{{count}} nouvelles lignes",
+			"changed_one": "{{count}} ligne modifiée",
+			"changed_other": "{{count}} lignes modifiées",
+			"removed_one": "{{count}} ligne supprimée",
+			"removed_other": "{{count}} lignes supprimées",
+			"unchanged_one": "{{count}} ligne reste identique",
+			"unchanged_other": "{{count}} lignes restent identiques",
+			"left_one": "{{count}} ligne laissée de côté : déjà présente, ou en double dans vos données",
+			"left_other": "{{count}} lignes laissées de côté : déjà présentes, ou en double dans vos données",
+			"repeated_one": "{{count}} ligne répète une clé de vos données : la dernière l’emporte",
+			"repeated_other": "{{count}} lignes répètent une clé de vos données : la dernière l’emporte",
+			"reordered": "Les lignes sont les mêmes, mais dans un autre ordre.",
+			"heavy": "{{percent}} % des lignes déjà présentes seront modifiées ou supprimées. Vérifiez-les avant d’écrire.",
+			"emptied": "Ces colonnes ne reçoivent aucune valeur, leur contenu actuel sera donc perdu : {{columns}}.",
+			"refused": "La base refuserait la ligne {{row}} : rien ne pourrait être écrit. Sa réponse :",
+			"refusedTable": "La base refuserait cette écriture. Sa réponse :",
+			"failed": "Les changements ne peuvent pas être montrés à l’avance pour ce fichier.",
+			"stale": "Le fichier a changé depuis cet aperçu, rien n’a donc été écrit. Vérifiez le nouvel aperçu, puis cliquez à nouveau.",
+			"filter": "Lignes à afficher",
+			"show": {
+				"all": "Toutes",
+				"added": "Nouvelles",
+				"changed": "Modifiées",
+				"removed": "Supprimées"
+			},
+			"tags": {
+				"added": "Nouvelle",
+				"changed": "Modifiée",
+				"removed": "Supprimée"
+			},
+			"table": "Premières lignes qui vont changer",
+			"what": "Changement",
+			"old": "Avant :",
+			"new": "Après :",
+			"empty": "vide",
+			"first": "Seules les {{shown}} premières lignes sur {{total}} sont affichées.",
+			"columns": "Seules {{shown}} colonnes sur {{total}} sont affichées."
+		},
+		"catalog": {
+			"title": "Choisir un service connu",
+			"comma": ", ",
+			"search": "Rechercher un service",
+			"none": "Aucun service ne correspond à cette recherche. Saisissez son adresse ci-dessus.",
+			"docs": "Documentation",
+			"note": "Ce sont les serveurs des services eux-mêmes, indiqués dans leur documentation. XLSX n’est pas lié à eux.",
+			"some_one": "{{names}} et {{count}} autre",
+			"some_other": "{{names}} et {{count}} autres",
+			"region": {
+				"eu": "(Europe)"
+			},
+			"needs": {
+				"none": "Aucun compte nécessaire.",
+				"oauth": "Vous vous y connectez.",
+				"key": "Demande une clé créée dans ses réglages.",
+				"ownApp": "Vous créez d’abord une application dans ses réglages.",
+				"account": "Demande aussi un compte XLSX."
+			},
+			"categories": {
+				"projects": "Projets et tâches",
+				"content": "Documents et contenus",
+				"customers": "Clients et marketing",
+				"money": "Paiements et banque",
+				"analytics": "Statistiques",
+				"development": "Code et bases de données"
+			},
+			"about": {
+				"linear": "Tickets, projets et cycles.",
+				"asana": "Tâches, projets et portefeuilles.",
+				"monday": "Tableaux et leurs éléments.",
+				"clickup": "Tâches, listes et temps passé.",
+				"atlassian": "Tickets Jira et pages Confluence.",
+				"todoist": "Tâches et projets.",
+				"notion": "Pages et bases de données.",
+				"airtable": "Bases, tables et enregistrements.",
+				"webflow": "Sites et leurs collections.",
+				"mslearn": "Résultats de recherche dans la documentation Microsoft.",
+				"hubspot": "Contacts, entreprises et transactions.",
+				"attio": "Personnes, entreprises et affaires.",
+				"close": "Prospects, contacts et opportunités.",
+				"intercom": "Conversations et contacts.",
+				"klaviyo": "Campagnes, profils et leurs résultats.",
+				"brevo": "Contacts, campagnes et affaires.",
+				"calendly": "Types d’événements et rendez-vous.",
+				"stripe": "Clients, factures et paiements.",
+				"mercury": "Comptes bancaires et opérations.",
+				"posthog": "Événements, analyses et feature flags.",
+				"amplitude": "Graphiques, événements et tableaux de bord.",
+				"mixpanel": "Événements, rapports et entonnoirs.",
+				"github": "Dépôts, issues et pull requests.",
+				"gitlab": "Projets, tickets et merge requests.",
+				"sentry": "Erreurs, projets et versions.",
+				"supabase": "Projets, tables et résultats de requêtes.",
+				"neon": "Projets, tables et résultats de requêtes.",
+				"planetscale": "Bases, tables et résultats de requêtes."
+			}
+		},
+		"online": {
+			"sent_one": "{{count}} ligne écrite.",
+			"sent_other": "{{count}} lignes écrites.",
+			"google": {
+				"why": "Google demandera l’accès aux feuilles de calcul créées ici, et à aucun autre fichier de votre Drive. Les lignes vont directement de cette page à Google, et rien de votre compte Google n’est conservé.",
+				"connect": "Se connecter à Google",
+				"waiting": "Terminez dans la fenêtre Google qui s’est ouverte.",
+				"spreadsheet": "Feuille de calcul",
+				"new": "Nouvelle feuille de calcul",
+				"mine": "Créées ici",
+				"name": "Nom de la feuille de calcul",
+				"only": "Seules les feuilles de calcul créées ici peuvent être choisies. Pour compléter une autre, téléchargez un fichier CSV et importez-le dans Google Sheets.",
+				"refresh": "Actualiser la liste",
+				"again": "Se reconnecter",
+				"reading": "Lecture depuis Google…",
+				"modes": {
+					"append": "Ajouter toutes les lignes",
+					"replace": "Remplacer les lignes de la feuille"
+				},
+				"history": "Google garde le contenu précédent : Fichier, puis Historique des versions.",
+				"open": "Ouvrir la feuille de calcul",
+				"continue": "Écrire les lignes restantes",
+				"signInWrite": "Se connecter à Google et continuer",
+				"half": "{{count}} lignes sur {{total}} sont dans la feuille de calcul avec certitude.",
+				"halfReplaced": "{{count}} lignes sur {{total}} ont été remplacées. Celles du dessous sont encore les anciennes : cliquez à nouveau pour recommencer.",
+				"madeEmpty": "La feuille de calcul a été créée, elle est encore vide.",
+				"cut_one": "{{count}} texte dépassait la taille d’une cellule et a été coupé.",
+				"cut_other": "{{count}} textes dépassaient la taille d’une cellule et ont été coupés.",
+				"empty_one": "{{count}} ligne vide a été laissée de côté.",
+				"empty_other": "{{count}} lignes vides ont été laissées de côté."
+			},
+			"pg": {
+				"account": "L’écriture dans une base passe par le serveur de XLSX : il faut donc un compte.",
+				"why": "Vos lignes et cette connexion passent par le serveur de XLSX, qui les utilise une fois et ne garde ni les unes ni l’autre. Le mot de passe sera à saisir à nouveau la prochaine fois.",
+				"local": "Une base sur votre ordinateur ou le réseau de votre bureau n’est pas accessible d’ici. Choisissez « Un script SQL » et exécutez-le là-bas.",
+				"url": "Adresse de connexion",
+				"urlHint": "Collez-la ici pour remplir les champs ci-dessous, ou remplissez-les vous-même.",
+				"notUrl": "Ce n’est pas une adresse PostgreSQL. Elle ressemble à postgresql://utilisateur:motdepasse@serveur:5432/base.",
+				"host": "Serveur",
+				"port": "Port",
+				"database": "Base",
+				"user": "Utilisateur",
+				"password": "Mot de passe",
+				"security": "Vérification du serveur",
+				"securities": {
+					"verify": "Vérifier son certificat (recommandé)",
+					"ca": "Vérifier avec un certificat que je fournis",
+					"none": "Ne pas vérifier"
+				},
+				"securityHints": {
+					"verify": "La connexion est chiffrée et le serveur doit prouver son identité.",
+					"ca": "Pour les serveurs qui ont leur propre certificat, comme Supabase ou Amazon RDS. Votre hébergeur permet de le télécharger.",
+					"none": "La connexion est chiffrée, mais quelqu’un sur le trajet pourrait se faire passer pour votre serveur et lire le mot de passe et les lignes. À réserver à un essai."
+				},
+				"ca": "Certificat de l’hébergeur",
+				"caFile": "Ou choisissez son fichier (.crt, .pem)",
+				"connect": "Se connecter et lister les tables",
+				"connecting": "Connexion à la base…",
+				"refresh": "Relire les tables",
+				"change": "Changer la connexion",
+				"keep": "Garder la connexion actuelle",
+				"schema": "Schéma",
+				"cut_one": "Seule la première table est affichée.",
+				"cut_other": "Seules les {{count}} premières tables sont affichées.",
+				"either_one": "{{count}} ligne ajoutée ou mise à jour.",
+				"either_other": "{{count}} lignes ajoutées ou mises à jour."
+			},
+			"fields": {
+				"host": "Saisissez le nom du serveur, par exemple db.example.com.",
+				"port": "Saisissez le port, un nombre qui est souvent 5432.",
+				"database": "Saisissez le nom de la base.",
+				"user": "Saisissez l’utilisateur.",
+				"password": "Saisissez le mot de passe.",
+				"ca": "Ce n’est pas un certificat. Il commence par -----BEGIN CERTIFICATE-----."
+			},
+			"errors": {
+				"cancelled": "La connexion a été annulée.",
+				"scope": "Google n’a pas donné l’accès aux feuilles de calcul. Reconnectez-vous et cochez la case sur les fichiers.",
+				"signIn": "La connexion à Google n’a pas fonctionné. Réessayez.",
+				"network": "Aucune réponse. Vérifiez votre connexion et réessayez.",
+				"tooManyRequests": "Beaucoup d’essais en peu de temps. Attendez quelques minutes.",
+				"expired": "L’accès à Google est terminé, ce qui arrive au bout d’une heure. Reconnectez-vous pour continuer.",
+				"apiOff": "Google Sheets n’est pas encore entièrement configuré sur ce site. Demandez à la personne qui le gère d’activer les API Google Sheets et Google Drive.",
+				"refused": "Google a refusé. Ce compte n’a peut-être plus accès à la feuille de calcul.",
+				"gone": "Cette feuille de calcul ou cet onglet est introuvable. Il a peut-être été supprimé, ou créé avec un autre compte.",
+				"google": "Google a refusé la demande.",
+				"busy": "Google demande de ralentir. Attendez une minute, puis continuez.",
+				"unsure": "Google n’a pas confirmé les dernières lignes. Ouvrez la feuille de calcul pour voir où l’écriture s’est arrêtée, ou continuez : elles sont cherchées avant d’être renvoyées.",
+				"unsureCreate": "Google n’a pas confirmé la nouvelle feuille de calcul. Cherchez-la dans votre Drive avant de réessayer.",
+				"changed": "Les colonnes de la feuille ont changé depuis que vous l’avez choisie. Choisissez-la à nouveau.",
+				"sheetFull": "Une feuille de calcul Google ne peut pas contenir autant de cellules. Utilisez-en une nouvelle, ou un fichier.",
+				"layout": "Autre chose est écrit sous les lignes de cette feuille. Déplacez-le d’abord sur une autre feuille.",
+				"privateAddress": "Cette adresse est sur un réseau privé ou sur votre ordinateur, que ce site ne peut pas atteindre. Choisissez « Un script SQL » et exécutez-le là-bas.",
+				"dnsFailed": "Aucun serveur ne porte ce nom. Vérifiez-le.",
+				"unreachable": "Le serveur ne répond pas. Vérifiez le nom et le port, et qu’il accepte les connexions depuis Internet.",
+				"noTls": "Ce serveur ne propose pas de connexion chiffrée : rien ne lui a été envoyé. Activez SSL sur le serveur, ou utilisez un script SQL.",
+				"certificate": "Le certificat du serveur n’a pas pu être vérifié. Si votre hébergeur en fournit un à télécharger, choisissez « Vérifier avec un certificat que je fournis ».",
+				"login": "La base a refusé cet utilisateur ou ce mot de passe.",
+				"noDatabase": "Aucune base ne porte ce nom sur le serveur.",
+				"timeout": "La base a mis trop de temps. Rien n’a été écrit.",
+				"lost": "La connexion a été perdue. Rien n’a été écrit.",
+				"tooOld": "Cette version de PostgreSQL est trop ancienne. Il faut la version 10 ou une plus récente.",
+				"sql": "La base a refusé. Rien n’a été écrit.",
+				"tableTaken": "Une table de ce nom existe déjà dans la base. Changez le nom, ou relisez les tables et choisissez-la.",
+				"tableGone": "Cette table n’existe plus ou ses colonnes ont changé. Relisez les tables.",
+				"tableBusy": "Un autre programme utilise cette table. Rien n’a été écrit. Réessayez dans un instant.",
+				"unknown": "La connexion a été perdue avant la confirmation de la base. Regardez la table avant de réessayer : toutes les lignes y sont, ou aucune.",
+				"invalidData": "Les lignes n’ont pas pu être utilisées. Rien n’a été écrit.",
+				"nameTooLong": "PostgreSQL n’accepte que des noms de 63 caractères, moins avec des accents. Raccourcissez le nom de la table ou d’une colonne.",
+				"tooManyRows": "{{rows}} lignes au plus peuvent être écrites à la fois. Au-delà, utilisez un script SQL.",
+				"tooLarge": "{{size}} Mo au plus peuvent être envoyés à la fois. Au-delà, utilisez un script SQL.",
+				"unauthorized": "Vous êtes déconnecté. Reconnectez-vous pour utiliser une base.",
+				"noTables": "Cet utilisateur ne peut ajouter de lignes à aucune table de cette base, ni en créer.",
+				"failed": "Un problème est survenu. Rien n’a été écrit."
+			}
+		}
+	},
+	"excelToMcp": {
+		"title": "Excel vers un serveur MCP",
+		"text": "Chaque ligne de votre fichier devient un appel d’un outil : créer des tickets, des contacts, des tâches… Vous essayez d’abord une ligne, puis vous envoyez les autres.",
+		"leave": "Des lignes ont été envoyées et leur rapport n’est pas téléchargé. Si vous quittez cette page, vous ne saurez plus lesquelles. Quitter quand même ?",
+		"destructive": "Le serveur dit que cet outil peut supprimer ou remplacer des données.",
+		"chooseTool": "Choisissez l’outil que chaque ligne va lancer.",
+		"locked": "Des lignes ont déjà été envoyées avec cet outil et ce fichier. Pour en utiliser d’autres, recommencez.",
+		"noTools": "Ce serveur ne propose aucun outil à ce compte.",
+		"row": "Ligne {{row}}",
+		"empty": {
+			"server": "Saisissez l’adresse du serveur, et connectez-vous s’il le demande.",
+			"file": "Choisissez l’outil à lancer et votre fichier : Excel, CSV, ODS ou JSON.",
+			"match": "Indiquez quelle colonne remplit chaque valeur de l’outil.",
+			"try": "Essayez une ligne, lisez la réponse, puis envoyez les autres et téléchargez le rapport."
+		},
+		"steps": {
+			"tool": "Outil à lancer",
+			"file": "Fichier",
+			"match": "D’où vient chaque valeur",
+			"send": "Vérifier, essayer et envoyer"
+		},
+		"startOver": {
+			"label": "Recommencer",
+			"confirm": "Cette page oubliera quelles lignes ont été envoyées. Si vous reprenez le même fichier, elles pourraient partir deux fois. Recommencer ?"
+		},
+		"file": {
+			"text": "Un appel par ligne, {{max}} lignes au maximum. Le fichier est lu dans votre navigateur.",
+			"list": "Liste",
+			"tooMany_one": "Ce fichier a {{count}} ligne, et le maximum est de {{max}}.",
+			"tooMany_other": "Ce fichier a {{count}} lignes, et le maximum est de {{max}}. Découpez-le en plusieurs fichiers.",
+			"noRows": "Il n’y a aucune ligne sous les en-têtes.",
+			"errors": {
+				"badJson": "Ce n’est pas du JSON valide.",
+				"noList": "Ce JSON ne contient aucune liste d’objets.",
+				"longNumbers": "Ce fichier contient des nombres de plus de 15 chiffres, qui perdraient leurs derniers chiffres. Mettez-les d’abord entre guillemets."
+			}
+		},
+		"match": {
+			"text": "Une cellule vide laisse la valeur de côté. Une ligne avec une valeur fausse ou manquante n’est pas envoyée du tout.",
+			"none": "Rien",
+			"fixed": "La même valeur pour toutes les lignes",
+			"fixedFor": "Valeur de {{name}} pour toutes les lignes",
+			"columns": "Colonnes du fichier",
+			"separator": "Dans une cellule, les valeurs sont séparées par",
+			"required": "L’outil exige cette valeur.",
+			"doubtful": "Cette colonne est une supposition : vérifiez-la.",
+			"json": "Les cellules doivent contenir du JSON.",
+			"noArguments": "Cet outil ne prend aucune valeur, on ne peut donc pas lui envoyer de lignes. Choisissez un autre outil.",
+			"noColumn": "Choisissez au moins une colonne du fichier.",
+			"unfinished": "Complétez d’abord ces valeurs : {{names}}."
+		},
+		"separators": {
+			"comma": "une virgule",
+			"semicolon": "un point-virgule",
+			"line": "un retour à la ligne",
+			"bar": "une barre verticale",
+			"json": "rien, la cellule est une liste JSON"
+		},
+		"kinds": {
+			"text": "Texte",
+			"number": "Nombre",
+			"integer": "Nombre entier",
+			"boolean": "Oui ou non",
+			"choice": "Un choix dans une liste",
+			"list": "Liste",
+			"object": "Objet JSON",
+			"any": "N’importe quelle valeur"
+		},
+		"problems": {
+			"required": "Il manque une valeur obligatoire.",
+			"empty": "Les colonnes utilisées sont vides dans cette ligne.",
+			"number": "Ce n’est pas un nombre.",
+			"integer": "Ce n’est pas un nombre entier.",
+			"boolean": "Ce n’est ni un oui ni un non.",
+			"choice": "L’outil n’accepte pas cette valeur.",
+			"ambiguous": "La virgule peut séparer les décimales ou les milliers. Écrivez le nombre sans elle.",
+			"tooLong": "Ce nombre est trop long pour être envoyé sans perdre de chiffres.",
+			"list": "Ce n’est pas une liste en JSON.",
+			"object": "Ce n’est pas un objet en JSON."
+		},
+		"check": {
+			"ready_one": "{{count}} ligne peut être envoyée.",
+			"ready_other": "{{count}} lignes peuvent être envoyées.",
+			"left_one": "{{count}} ligne est laissée de côté : la raison est plus bas.",
+			"left_other": "{{count}} lignes sont laissées de côté : la raison est plus bas.",
+			"repeated_one": "{{count}} ligne dit la même chose qu’une autre plus haut, et partirait aussi.",
+			"repeated_other": "{{count}} lignes disent la même chose qu’une autre plus haut, et partiraient aussi."
+		},
+		"try": {
+			"title": "Essayer une ligne",
+			"text": "C’est un vrai appel : {{host}} fera ce que fait l’outil. Choisissez une ligne que vous pourrez vérifier.",
+			"row": "Ligne à essayer (1 à {{total}})",
+			"exact": "Voici exactement ce qui sera envoyé :",
+			"noRow": "Cette ligne n’existe pas.",
+			"nothing": "Il ne reste aucune ligne à envoyer.",
+			"left": "Cette ligne ne peut pas être envoyée. La raison est plus bas.",
+			"already": "Cette ligne a déjà été envoyée. Choisissez-en une autre.",
+			"go": "Envoyer la ligne {{row}} maintenant",
+			"done": "La ligne {{row}} a été acceptée.",
+			"answer": "Voici la réponse de {{host}}. Vérifiez dans le service que le résultat est celui que vous voulez.",
+			"noText": "(acceptée sans un mot)",
+			"uncertain": "Pas de réponse claire pour la ligne {{row}}. Elle a peut-être été reçue : vérifiez dans le service, puis dites plus bas ce qu’il en est.",
+			"refused": "La ligne {{row}} a été refusée. Vérifiez les valeurs, puis réessayez.",
+			"sending": "Envoi d’une ligne à {{host}}…"
+		},
+		"send": {
+			"agree_one": "Je veux lancer « {{tool}} » encore {{count}} fois sur {{host}}. J’ai vérifié la ligne essayée.",
+			"agree_other": "Je veux lancer « {{tool}} » encore {{count}} fois sur {{host}}, une fois par ligne. J’ai vérifié la ligne essayée.",
+			"progress": "{{done}} lignes envoyées sur {{total}}",
+			"stopping": "Arrêt dès la réponse pour la ligne en cours…",
+			"reconnect": "Reconnectez-vous à {{host}} pour envoyer des lignes avec {{tool}}.",
+			"others_one": "Envoyer l’autre ligne",
+			"others_other": "Envoyer les {{count}} autres",
+			"continue_one": "Continuer avec la dernière ligne",
+			"continue_other": "Continuer avec les {{count}} autres",
+			"gate": "Les autres pourront partir quand une ligne essayée aura été acceptée.",
+			"all": "Il ne reste rien à envoyer.",
+			"sending": "Envoi des lignes à {{host}}…",
+			"browser": "Si la connexion est coupée pendant un appel, le navigateur peut renvoyer cette ligne tout seul, sans que cette page le voie. Si un doublon serait grave, connectez-vous et choisissez l’envoi depuis le serveur XLSX, en haut de la page."
+		},
+		"stopped": {
+			"stopped": "Arrêté. Les lignes déjà envoyées ne repartiront pas.",
+			"failures": "Plusieurs lignes ont échoué de suite, l’envoi s’est donc arrêté. Lisez les réponses plus bas avant de continuer.",
+			"slowDown": "Le serveur reçoit trop de demandes. Attendez un peu, puis continuez.",
+			"wait_one": "Il demande d’attendre {{count}} minute.",
+			"wait_other": "Il demande d’attendre {{count}} minutes."
+		},
+		"reasons": {
+			"said": "Le serveur a refusé, sans dire pourquoi.",
+			"status": "Le serveur a refusé la demande ({{status}}).",
+			"inputRequired": "L’outil pose des questions pendant qu’il tourne, et cette page ne peut pas y répondre.",
+			"server": "Le serveur a eu un problème ({{status}}). La ligne a peut-être été reçue.",
+			"unreadable": "La réponse n’a pas pu être lue. La ligne a probablement été reçue.",
+			"lost": "La connexion a été perdue avant la réponse. La ligne a peut-être été reçue, même plusieurs fois."
+		},
+		"status": {
+			"all": "Toutes",
+			"done": "Faite",
+			"refused": "Refusée",
+			"uncertain": "Incertaine",
+			"left": "Laissée de côté",
+			"waiting": "Pas envoyée"
+		},
+		"report": {
+			"title": "Lignes et réponses",
+			"excel": "Rapport Excel",
+			"filter": "Afficher",
+			"uncertain": "Les lignes incertaines ne repartent jamais toutes seules. Cherchez-les dans le service, puis dites ce qu’il en est.",
+			"refused": "Les lignes refusées peuvent repartir une fois les valeurs corrigées.",
+			"retryRefused_one": "Remettre {{count}} ligne refusée dans la liste",
+			"retryRefused_other": "Remettre {{count}} lignes refusées dans la liste",
+			"wasDone": "Elle a été reçue",
+			"sendAgain": "Elle ne l’a pas été : la renvoyer",
+			"status": "Statut",
+			"message": "Réponse",
+			"result": "Résultat : {{name}}",
+			"sheet": "Rapport",
+			"byUser": "Reçue, d’après vous."
+		}
+	},
+	"automations": {
+		"title": "Mises à jour automatiques",
+		"text": "XLSX relit vos données les jours que vous choisissez et vous envoie le fichier par e-mail. Votre ordinateur peut être éteint.",
+		"off": "Les mises à jour automatiques ne sont pas disponibles sur ce site.",
+		"missing": "Pour les activer, définissez ces variables sur le serveur : {{names}}.",
+		"loadError": "Vos mises à jour automatiques n’ont pas pu être chargées. Rechargez la page.",
+		"failed": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+		"notConfirmed": {
+			"title": "Confirmez votre adresse e-mail",
+			"text": "Les fichiers ne sont envoyés à {{email}} qu’une fois l’adresse confirmée. Ouvrez le lien de l’e-mail que nous vous envoyons.",
+			"send": "Envoyer le lien",
+			"again": "Renvoyer le lien",
+			"sent": "Le lien est en route vers {{email}}. Il fonctionne pendant 24 heures. Regardez aussi dans les indésirables."
+		},
+		"list": {
+			"title": "Vos mises à jour",
+			"empty": "Rien n’est encore programmé.",
+			"add": "Nouvelle mise à jour",
+			"next": "Prochaine : {{date}}",
+			"paused": "En pause",
+			"stopped": "Arrêtée après plusieurs échecs de suite",
+			"waiting": "Attend que vous confirmiez votre adresse",
+			"running": "En cours…",
+			"never": "Pas encore exécutée",
+			"ok_one": "{{date}} : {{count}} ligne envoyée",
+			"ok_other": "{{date}} : {{count}} lignes envoyées",
+			"failedOn": "{{date}} : {{reason}}",
+			"said": "Réponse du serveur : {{detail}}",
+			"run": "Exécuter",
+			"runNamed": "Exécuter {{name}} maintenant",
+			"pause": "Mettre en pause",
+			"pauseNamed": "Mettre {{name}} en pause",
+			"resume": "Reprendre",
+			"resumeNamed": "Reprendre {{name}}",
+			"edit": "Modifier",
+			"editNamed": "Modifier {{name}}",
+			"deleteText": "Supprimer cette mise à jour et l’accès enregistré avec elle ?",
+			"started": "C’est parti. Le fichier sera dans votre boîte dans quelques minutes."
+		},
+		"schedule": {
+			"everyDay": "Tous les jours à {{time}}",
+			"someDays": "{{days}} à {{time}}"
+		},
+		"form": {
+			"title": "Programmer une recette",
+			"editTitle": "Modifier {{name}}",
+			"recipe": "Recette",
+			"noRecipe": "Une mise à jour part d’une recette enregistrée : le serveur, l’outil, les valeurs et les colonnes. Extrayez vos données une fois dans Serveurs MCP, puis enregistrez la recette sur cette page.",
+			"goMcp": "Ouvrir Serveurs MCP",
+			"format": "Fichier",
+			"hour": "Heure",
+			"days": "Jours",
+			"zone": "À l’heure de {{zone}}.",
+			"submit": "Programmer",
+			"save": "Enregistrer",
+			"checking": "Vérification de l’accès à {{host}}…",
+			"readOnly": "Seuls les outils qui déclarent ne rien modifier peuvent être programmés.",
+			"full": "Vous avez {{max}} mises à jour, le maximum. Supprimez-en une pour en ajouter une autre."
+		},
+		"access": {
+			"title": "Accès à {{host}}",
+			"keep": "Garder l’accès actuel",
+			"none": "Aucune clé nécessaire",
+			"key": "Une clé ou un jeton",
+			"header": "Une clé dans un en-tête",
+			"signIn": "Se connecter",
+			"keyLabel": "Clé",
+			"headerName": "Nom de l’en-tête",
+			"headerValue": "Valeur",
+			"signInButton": "Se connecter à {{host}}",
+			"signedIn": "Vous êtes connecté. L’accès est enregistré quand vous appuyez sur le bouton ci-dessous.",
+			"signingIn": "Terminez la connexion dans l’autre fenêtre…",
+			"noRefresh": "{{host}} ne donne qu’un accès court, qui finirait avant la prochaine mise à jour. Utilisez plutôt une clé.",
+			"note": "Ce que nous gardons : cet accès, chiffré, uniquement pour lire ces données aux heures choisies. Il n’est plus jamais affiché, et il est effacé quand vous supprimez la mise à jour ou votre compte. Choisissez une clé qui peut seulement lire, si le service en propose une."
+		},
+		"problems": {
+			"invalidData": "Vérifiez l’heure et choisissez au moins un jour.",
+			"invalidAccess": "Entrez la clé, ou choisissez un autre type d’accès.",
+			"noRecipe": "Cette recette n’est plus dans votre compte. Choisissez-en une autre.",
+			"tooMany": "Vous avez déjà le nombre maximum de mises à jour.",
+			"tooManyAttempts": "Trop d’essais. Attendez un moment avant le prochain.",
+			"notAvailable": "Les mises à jour automatiques ne sont pas disponibles sur ce site.",
+			"notFound": "Cette mise à jour n’existe plus.",
+			"running": "Elle est déjà en cours.",
+			"notConfirmed": "Confirmez d’abord votre adresse e-mail.",
+			"mailFailed": "L’e-mail n’a pas pu être envoyé. Réessayez plus tard."
+		},
+		"errors": {
+			"auth": "{{host}} a refusé l’accès. Donnez une nouvelle clé ou connectez-vous.",
+			"signInAgain": "L’accès à {{host}} a pris fin. Connectez-vous à nouveau.",
+			"forbidden": "{{host}} refuse l’accès avec cette clé. Vérifiez ses droits.",
+			"status": "{{host}} a répondu par une erreur.",
+			"notMcp": "{{host}} n’a pas répondu comme un serveur MCP. Vérifiez que son adresse n’a pas changé.",
+			"rpc": "{{host}} a refusé la demande.",
+			"toolError": "L’outil a échoué sur {{host}}.",
+			"inputRequired": "L’outil pose des questions pendant son exécution, et personne n’est là pour répondre.",
+			"noTool": "{{host}} n’a plus l’outil de cette recette.",
+			"notReadOnly": "{{host}} ne dit pas que cet outil se contente de lire. Un outil qui peut modifier des données ne peut pas être programmé.",
+			"argsGone": "L’outil n’accepte plus les mêmes valeurs. Enregistrez à nouveau la recette.",
+			"noData": "{{host}} a répondu sans aucune donnée.",
+			"noList": "La réponse de {{host}} a changé : la liste n’est plus au même endroit. Enregistrez à nouveau la recette.",
+			"structure": "Les colonnes de la recette sont inutilisables. Enregistrez à nouveau la recette.",
+			"truncated": "Une réponse de {{host}} dépasse 5 Mo. Demandez moins de lignes à la fois dans la recette.",
+			"tooMuchData": "Il y a trop de données pour une mise à jour automatique. Limitez la recette avec un filtre.",
+			"fileTooBig": "Le fichier dépasse 10 Mo, trop pour un e-mail. Limitez la recette avec un filtre ou gardez moins de colonnes.",
+			"timeLimit": "C’était trop long, la lecture a été arrêtée. Limitez la recette avec un filtre.",
+			"unreachable": "{{host}} est injoignable.",
+			"privateAddress": "{{host}} n’est pas une adresse publique : notre serveur ne peut pas l’atteindre.",
+			"sealed": "L’accès enregistré n’est plus lisible. Donnez-le à nouveau.",
+			"mailFailed": "Les données ont été lues, mais l’e-mail n’a pas pu être envoyé.",
+			"crashed": "La mise à jour s’est arrêtée plusieurs fois avant la fin.",
+			"failed": "Un problème inattendu est survenu."
+		},
+		"mail": {
+			"fileSubject": "{{name}} : votre fichier",
+			"file_one": "Voici « {{name}} », lu sur {{host}} : {{count}} ligne.",
+			"file_other": "Voici « {{name}} », lu sur {{host}} : {{count}} lignes.",
+			"noRows": "« {{name}} » a été lu sur {{host}}, mais il n’y avait aucune ligne cette fois. Aucun fichier n’est joint.",
+			"partial": "La liste est plus longue que ce qu’une mise à jour automatique peut lire : seul son début est dans le fichier.",
+			"unread_one": "{{count}} valeur ne correspondait pas au type de sa colonne et a été laissée vide.",
+			"unread_other": "{{count}} valeurs ne correspondaient pas au type de leur colonne et ont été laissées vides.",
+			"cut_one": "{{count}} texte était trop long pour une cellule Excel et a été coupé.",
+			"cut_other": "{{count}} textes étaient trop longs pour une cellule Excel et ont été coupés.",
+			"failedSubject": "{{name}} : la mise à jour a échoué",
+			"failed": "La mise à jour automatique « {{name}} » n’a pas fonctionné cette fois.",
+			"detail": "Réponse de {{host}} :",
+			"again": "Un nouvel essai aura lieu à la prochaine heure prévue. Nous ne vous écrirons pas à chaque échec.",
+			"stoppedSubject": "{{name}} : les mises à jour sont arrêtées",
+			"stopped_one": "La mise à jour automatique « {{name}} » a échoué {{count}} fois de suite, elle est donc arrêtée. La dernière raison :",
+			"stopped_other": "La mise à jour automatique « {{name}} » a échoué {{count}} fois de suite, elle est donc arrêtée. La dernière raison :",
+			"footer": "Vos mises à jour automatiques : {{link}}",
+			"stop": "Ne plus recevoir celle-ci : {{link}}",
+			"confirmSubject": "Confirmez votre adresse e-mail",
+			"confirm": "Pour recevoir les fichiers de vos mises à jour automatiques à cette adresse, ouvrez ce lien et appuyez sur le bouton. Il fonctionne pendant 24 heures.",
+			"confirmOther": "Si vous n’avez rien demandé, ne faites rien : vous ne recevrez aucun fichier."
+		},
+		"links": {
+			"back": "Vos mises à jour automatiques",
+			"stop": {
+				"title": "Arrêter ces e-mails ?",
+				"text": "« {{name}} » ne sera plus envoyé. Vous pourrez le relancer depuis votre compte.",
+				"button": "Arrêter"
+			},
+			"stopped": {
+				"title": "Ces e-mails sont arrêtés",
+				"text": "Vous ne recevrez plus ce fichier."
+			},
+			"confirm": {
+				"title": "Recevoir des fichiers à cette adresse ?",
+				"text": "Les fichiers de vos mises à jour automatiques seront envoyés à {{email}}.",
+				"button": "Confirmer cette adresse"
+			},
+			"confirmed": {
+				"title": "Votre adresse est confirmée",
+				"text": "Vos mises à jour automatiques seront envoyées ici."
+			},
+			"invalid": {
+				"title": "Ce lien ne fonctionne plus",
+				"text": "Il est trop ancien, incomplet, ou destiné à une autre adresse. Vous pouvez en demander un nouveau sur la page de vos mises à jour."
+			},
+			"busy": {
+				"title": "Trop de demandes",
+				"text": "Attendez une minute, puis ouvrez à nouveau le lien."
+			}
+		}
+	},
+	"mcpServer": {
+		"title": "Utilisez XLSX depuis votre assistant",
+		"text": "Ajoutez ce site à Claude ou à un autre assistant compatible MCP. Il pourra lire vos tableaux, créer des fichiers et comparer des listes pendant une conversation.",
+		"address": "Adresse du serveur",
+		"free": "Gratuit, sans compte et sans clé.",
+		"copyFailed": "Le navigateur n’a pas permis la copie. Sélectionnez le texte et copiez-le.",
+		"local": "Cette adresse ne fonctionne que sur cet ordinateur. Claude Code et les autres applications installées ici peuvent l’utiliser. Un assistant en ligne comme claude.ai ne peut joindre le site qu’une fois celui-ci sur internet, avec une adresse https.",
+		"claude": {
+			"title": "Dans Claude, sur le web ou sur votre ordinateur",
+			"open": "Ouvrez la page des connecteurs dans Claude",
+			"add": "Choisissez Ajouter, puis Ajouter un connecteur personnalisé. Collez l’adresse ci-dessus et continuez.",
+			"signIn": "Quand Claude demande comment se connecter, gardez l’option sans connexion (No sign-in), puis ajoutez le connecteur.",
+			"use": "Dans une conversation, ouvrez le bouton +, puis Connecteurs, et activez celui-ci. Posez ensuite votre question.",
+			"plans": "L’offre gratuite de Claude permet un seul connecteur personnalisé. Avec une offre Team ou Enterprise, un propriétaire l’ajoute d’abord dans les paramètres de l’organisation."
+		},
+		"code": {
+			"title": "Dans Claude Code",
+			"run": "Lancez cette commande dans le dossier de votre projet :",
+			"command": "Commande pour Claude Code",
+			"scope": "Ajoutez --scope user avant xlsx pour l’avoir dans tous vos projets. Tapez /mcp dans Claude Code pour vérifier la connexion."
+		},
+		"other": {
+			"title": "Dans un autre assistant",
+			"text": "Cherchez les serveurs MCP dans ses paramètres et ajoutez l’adresse ci-dessus, avec le type HTTP ou Streamable HTTP. Beaucoup d’applications utilisent un fichier comme celui-ci :",
+			"config": "Configuration pour les autres assistants",
+			"note": "Les noms de ce fichier peuvent changer d’une application à l’autre : consultez sa documentation."
+		},
+		"tools": {
+			"title": "Ce que l’assistant peut faire",
+			"text": "L’assistant choisit lui-même le bon outil. Il suffit de demander.",
+			"example": "Par exemple :",
+			"excel_to_json": {
+				"title": "Lire un tableau",
+				"text": "Trouve les en-têtes d’un fichier Excel ou CSV et renvoie ses lignes, avec le type de chaque colonne.",
+				"ask": "Lis ce fichier de commandes et dis-moi quels clients n’ont pas payé."
+			},
+			"json_to_excel": {
+				"title": "Créer un fichier",
+				"text": "Transforme une liste de la conversation en fichier Excel ou CSV.",
+				"ask": "Mets ces dix fournisseurs dans un fichier Excel avec leur ville et leur téléphone."
+			},
+			"compare_tables": {
+				"title": "Comparer deux listes",
+				"text": "Montre les lignes ajoutées, supprimées et modifiées entre deux versions d’une liste, valeur par valeur.",
+				"ask": "Qu’est-ce qui a changé entre la liste de prix du mois dernier et celle-ci ?"
+			},
+			"fake_data": {
+				"title": "Inventer des données de test",
+				"text": "Crée des personnes, des adresses, des produits ou des commandes réalistes qui n’existent pas.",
+				"ask": "Donne-moi 50 clients fictifs avec un nom, une ville et une date d’inscription en 2026."
+			},
+			"sql_script": {
+				"title": "Préparer une base de données",
+				"text": "Conçoit les tables pour vos données et écrit le script SQL qui les crée et les remplit. Le script n’est pas exécuté.",
+				"ask": "Écris le script PostgreSQL pour enregistrer cette liste de commandes."
+			}
+		},
+		"limits": {
+			"title": "Vos fichiers et les limites",
+			"kept": "Les fichiers ne sont pas conservés : ils sont lus en mémoire, la réponse est envoyée, et rien n’est enregistré sur le site.",
+			"assistant": "L’assistant lit le contenu du fichier et l’envoie ici : ses propres règles sur vos données s’appliquent donc aussi. Cela convient surtout aux petits fichiers : pour un grand, utilisez directement les outils du site.",
+			"file": "Fichiers Excel .xlsx ou .xlsm et fichiers CSV, jusqu’à {{size}} Mo.",
+			"rows": "Jusqu’à {{rows}} lignes et {{cells}} valeurs à la fois, et {{fake}} lignes de données de test.",
+			"calls": "Le nombre de requêtes par minute est limité. Si l’assistant doit attendre, réessayez une minute plus tard."
 		}
 	}
 }

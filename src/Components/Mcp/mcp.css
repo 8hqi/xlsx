@@ -1,0 +1,290 @@
+/* MCP servers. The address line comes from api-tester.css and api-to-excel.css, the steps from dbload.css. */
+
+.mc-steps {
+	overflow: hidden;
+}
+
+.mc-go {
+	justify-self: start;
+}
+
+.mc-auth {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1.25rem;
+}
+
+.mc-auth code {
+	overflow-wrap: anywhere;
+}
+
+.mc-how {
+	display: grid;
+	gap: 0.5rem;
+	max-width: 46rem;
+	margin: 0;
+	padding-inline-start: 1.25rem;
+}
+
+.mc-how li::marker {
+	font-weight: 700;
+	color: var(--cobalt);
+}
+
+/* what the server says, in its own words */
+.mc-words {
+	width: 100%;
+	max-height: 14rem;
+	margin: 0.25rem 0 0;
+	padding: 0.625rem 0.75rem;
+	overflow: auto;
+	font: 0.8125rem/1.5 var(--font-code);
+	color: var(--ink);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: #ffffff;
+	border-radius: 0.5rem;
+}
+
+/* ------------------------------------------------------------ tools */
+
+.mc-choose {
+	display: grid;
+	grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: start;
+}
+
+.cv .mc-search {
+	width: 100%;
+	height: 2.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.mc-sources {
+	display: grid;
+	gap: 0.375rem;
+	max-height: 26rem;
+	margin: 0;
+	padding: 3px;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.mc-source {
+	display: grid;
+	gap: 0.25rem;
+	width: 100%;
+	padding: 0.625rem 0.75rem;
+	font: inherit;
+	color: var(--ink);
+	text-align: start;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.mc-source:hover:not(:disabled) {
+	border-color: var(--ink);
+}
+
+.mc-source.is-on {
+	background: #eef1ff;
+	border-color: var(--cobalt);
+	box-shadow: inset 0 0 0 1px var(--cobalt);
+}
+
+.mc-source:focus-visible {
+	outline: 2px solid var(--cobalt);
+	outline-offset: 1px;
+}
+
+.mc-source__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5rem;
+	align-items: baseline;
+	justify-content: space-between;
+	overflow-wrap: anywhere;
+}
+
+.mc-source__kind {
+	font-size: 0.75rem;
+	color: var(--muted);
+}
+
+.mc-source__text {
+	display: -webkit-box;
+	overflow: hidden;
+	font-size: 0.8125rem;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.mc-detail {
+	display: grid;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.cv .mc-detail__title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.mc-detail__text {
+	max-width: 46rem;
+	max-height: 9rem;
+	overflow-y: auto;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.mc-args,
+.mc-paging,
+.mc-dest,
+.mc-found {
+	display: grid;
+	gap: 0.875rem;
+	min-width: 0;
+}
+
+.mc-found {
+	padding-top: 1rem;
+	border-top: 1px solid var(--cell-line);
+}
+
+.mc-fields {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.mc-fields:empty {
+	display: none;
+}
+
+.mc-field label {
+	margin: 0;
+	font-weight: 600;
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.mc-field--wide {
+	grid-column: 1 / -1;
+}
+
+.mc-required {
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.cv .mc-fields .mc-json {
+	width: 100%;
+	height: auto;
+	min-height: 3.5rem;
+	padding: 0.5rem 0.75rem;
+	font-family: var(--font-code);
+	resize: vertical;
+}
+
+.mc-help {
+	display: block;
+	max-height: 5rem;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.mc-agree {
+	display: flex;
+	gap: 0.625rem;
+	align-items: flex-start;
+	max-width: 46rem;
+	margin: 0;
+	padding: 0.75rem;
+	font-size: 0.875rem;
+	background: #fdf5e7;
+	border-radius: 0.625rem;
+}
+
+.mc-agree .cv-check {
+	flex: none;
+	margin-top: 0.1875rem;
+}
+
+/* ------------------------------------------------------ destination */
+
+.mc .mc-kinds {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mc .mc-kinds label {
+	align-content: start;
+}
+
+/* one or two choices don't need the whole width */
+.mc-dest .mc-fields {
+	max-width: 44rem;
+}
+
+.mc-pick,
+.mc-new,
+.mc-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.mc-chosen {
+	display: grid;
+	min-width: 0;
+	margin-inline-end: 0.5rem;
+}
+
+.mc-chosen bdi {
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.mc-chosen span {
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+
+.mc-write .cv-btn--primary {
+	max-width: 100%;
+	height: auto;
+	min-height: 2.5rem;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.mc-write .cv-banner {
+	margin: 0;
+}
+
+.mc-done span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+	.mc-choose,
+	.mc .mc-kinds {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mc-sources {
+		max-height: 18rem;
+	}
+}

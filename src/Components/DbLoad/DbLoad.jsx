@@ -136,7 +136,11 @@ const SourceSelect = ({ column, sources, onChange, label }) => {
   )
 }
 
-const TableEditor = ({ table, items, lists, built, onChange, onRemove }) => {
+/**
+ * locked: the columns are those of an existing file or table, only their values are chosen ("all": its keys too).
+ * showName: false when the name of the table means nothing (a file). A column with `unsure` was matched by a guess.
+ */
+export const TableEditor = ({ table, items, lists, built, onChange, onRemove, locked = false, showName = true }) => {
   const { t } = useTranslation()
   const id = useId()
   const parentList = parentListOf(table.rowsFrom, lists)
@@ -178,11 +182,13 @@ const TableEditor = ({ table, items, lists, built, onChange, onRemove }) => {
   return (
     <div className="db-editor">
       <div className="db-editor__head">
-        <label className="db-editor__name">
-          <span>{t('dbLoad.table.name')}</span>
-          <input className="cv-input cv-input--key" value={table.name} dir="ltr" spellCheck="false"
-            onChange={(e) => onChange({ ...table, name: e.target.value })} />
-        </label>
+        {showName && (
+          <label className="db-editor__name">
+            <span>{t('dbLoad.table.name')}</span>
+            <input className="cv-input cv-input--key" value={table.name} dir="ltr" spellCheck="false" readOnly={Boolean(locked)}
+              onChange={(e) => onChange({ ...table, name: e.target.value })} />
+          </label>
+        )}
         <label className="db-editor__rows">
           <span>{t('dbLoad.table.rowsFrom')}</span>
           <select className="cv-select" value={table.rowsFrom} onChange={(e) => onChange({ ...table, rowsFrom: e.target.value })}>
@@ -190,7 +196,7 @@ const TableEditor = ({ table, items, lists, built, onChange, onRemove }) => {
             {lists.map((p) => <option key={p} value={p}>{t('dbLoad.table.eachOf', { list: p })}</option>)}
           </select>
         </label>
-        <button type="button" className="cv-btn cv-btn--quiet cv-btn--small db-editor__remove" onClick={onRemove}>{t('dbLoad.table.remove')}</button>
+        {onRemove && <button type="button" className="cv-btn cv-btn--quiet cv-btn--small db-editor__remove" onClick={onRemove}>{t('dbLoad.table.remove')}</button>}
       </div>
 
       <table className="db-cols">
@@ -209,13 +215,14 @@ const TableEditor = ({ table, items, lists, built, onChange, onRemove }) => {
             return (
               <tr key={col.id} className={issue ? 'has-issue' : undefined}>
                 <td className="db-cols__key">
-                  <input type="checkbox" className="cv-check" checked={col.key} aria-label={t('dbLoad.column.keyOf', { column: col.name })}
+                  <input type="checkbox" className="cv-check" checked={col.key} disabled={locked === 'all'} aria-label={t('dbLoad.column.keyOf', { column: col.name })}
                     onChange={(e) => setColumn(col.id, { key: e.target.checked })} />
                 </td>
                 <td>
-                  <input className="cv-input cv-input--key db-cols__name" value={col.name} dir="ltr" spellCheck="false"
+                  <input className="cv-input cv-input--key db-cols__name" value={col.name} dir="ltr" spellCheck="false" readOnly={Boolean(locked)}
                     aria-label={t('dbLoad.column.name')} onChange={(e) => setColumn(col.id, { name: e.target.value })} />
                   {issue && <span className="db-cols__issue">{t('dbLoad.column.issue', { count: issue })}</span>}
+                  {col.unsure && <span className="db-cols__issue">{t('dbLoad.column.unsure')}</span>}
                 </td>
                 <td>
                   <select className="cv-select db-cols__type" value={col.type} aria-label={t('dbLoad.column.typeOf', { column: col.name })}
@@ -225,22 +232,22 @@ const TableEditor = ({ table, items, lists, built, onChange, onRemove }) => {
                 </td>
                 <td>
                   <SourceSelect column={col} sources={sources} label={t('dbLoad.column.sourceOf', { column: col.name })}
-                    onChange={(source) => setColumn(col.id, { source })} />
+                    onChange={(source) => setColumn(col.id, { source, unsure: undefined })} />
                 </td>
-                <td className="db-cols__tools">
+                <td className="db-cols__tools">{!locked && <>
                   <button type="button" className="cv-icon-btn" disabled={i === 0} aria-label={t('converter.keys.moveUp')} onClick={() => move(i, -1)}><UpIcon /></button>
                   <button type="button" className="cv-icon-btn" disabled={i === table.columns.length - 1} aria-label={t('converter.keys.moveDown')} onClick={() => move(i, 1)}><DownIcon /></button>
                   <button type="button" className="cv-icon-btn" aria-label={t('dbLoad.column.remove', { column: col.name })}
                     onClick={() => onChange({ ...table, columns: table.columns.filter((c) => c.id !== col.id) })}><CloseIcon /></button>
-                </td>
+                </>}</td>
               </tr>
             )
           })}
         </tbody>
       </table>
-      <button type="button" className="cv-btn cv-btn--small" onClick={() => onChange({ ...table, columns: [...table.columns, newColumn(`column_${table.columns.length + 1}`)] })}>
+      {!locked && <button type="button" className="cv-btn cv-btn--small" onClick={() => onChange({ ...table, columns: [...table.columns, newColumn(`column_${table.columns.length + 1}`)] })}>
         {t('dbLoad.column.add')}
-      </button>
+      </button>}
 
       {previewRows.length > 0 && table.columns.length > 0 && (
         <div className="db-rows" aria-labelledby={`${id}-rows`}>

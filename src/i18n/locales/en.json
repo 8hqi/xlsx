@@ -31,7 +31,11 @@
 		"apiToExcel": "API to Excel",
 		"menu": "Menu",
 		"fakeData": "Fake data",
-		"blog": "Blog"
+		"blog": "Blog",
+		"mcp": "MCP servers",
+		"excelToMcp": "Excel to MCP",
+		"automations": "Automatic updates",
+		"mcpServer": "XLSX in Claude"
 	},
 	"home": {
 		"title": "Excel → JSON",
@@ -574,6 +578,10 @@
 			"tooManyRequests": {
 				"title": "Too many requests through the XLSX server",
 				"text": "Wait a minute before sending more, or send from this browser."
+			},
+			"requestTooLarge": {
+				"title": "This request is too large",
+				"text": "The XLSX server takes 10 MB at most. Send less data, or send from this browser."
 			}
 		},
 		"batch": {
@@ -614,7 +622,8 @@
 				"invalidUrl": "invalid URL",
 				"invalidRequest": "invalid request",
 				"tooManyRequests": "too many requests",
-				"unauthorized": "signed out"
+				"unauthorized": "signed out",
+				"requestTooLarge": "request too large"
 			}
 		},
 		"scene": {
@@ -674,7 +683,8 @@
 		"help": {
 			"sheet": "Save the keys you built to apply them to next month's file. Columns are matched by their header.",
 			"json": "Save the keys you built to apply them to other JSON with the same keys.",
-			"fake": "Save this structure to create the same kind of data again later."
+			"fake": "Save this structure to create the same kind of data again later.",
+			"table": "Save these columns and where their values come from, to use them for the next extraction. Neither the data nor the server is saved."
 		},
 		"name": "Name of the structure",
 		"save": "Save",
@@ -895,7 +905,8 @@
 			"remove": "Remove {{column}}",
 			"add": "Add a column",
 			"issue_one": "{{count}} value can't be converted (NULL)",
-			"issue_other": "{{count}} values can't be converted (NULL)"
+			"issue_other": "{{count}} values can't be converted (NULL)",
+			"unsure": "To check: the names are only alike"
 		},
 		"source": {
 			"inRow": "In the row",
@@ -1857,6 +1868,1023 @@
 				"invalid": "This value cannot be used.",
 				"taken": "Another article already has this address."
 			}
+		}
+	},
+	"mcp": {
+		"title": "MCP to a file or a database",
+		"text": "Connect to an MCP server, run one of its tools, and put the data in your Excel, CSV or JSON file or your SQLite database, with exactly the columns you want.",
+		"url": "Address of the MCP server",
+		"connect": "Connect",
+		"reconnect": "Reconnect",
+		"hint": "Online servers only, usually an https address ending in /mcp. If the server asks for a key, enter it below.",
+		"httpsOnly": "Use an https address, so that nobody can read your key on the way.",
+		"connected": "Connected to {{name}}.",
+		"sharedReady": "The structure {{name}} is ready. It will be used for the data you extract.",
+		"empty": {
+			"title": "How it works",
+			"server": "Enter the address of the server, and sign in if it asks you to.",
+			"data": "Choose a tool and run it. Its pages can be read one after the other.",
+			"place": "Choose where the data goes: a file on your computer, a SQLite database, or a SQL script for PostgreSQL, MySQL and others.",
+			"structure": "Check the columns, then write."
+		},
+		"steps": {
+			"source": "Data to extract",
+			"destination": "Destination",
+			"structure": "Structure"
+		},
+		"busy": {
+			"connect": "Connecting to {{host}}…",
+			"signIn": "Finish signing in to {{host}} in the window that opened.",
+			"run": "{{host}} is running the tool…",
+			"pages": "Reading the pages from {{host}}…"
+		},
+		"source": {
+			"search": "Search the tools",
+			"resource": "Document",
+			"readOnly": "Read only",
+			"mayWrite": "May change data",
+			"none": "No tool matches this search.",
+			"empty": "This server offers no tools or documents to this account.",
+			"choose": "Choose a tool from the list to see what it needs."
+		},
+		"args": {
+			"title": "Values for the tool",
+			"required": "(required)",
+			"unset": "Not set",
+			"true": "Yes",
+			"false": "No",
+			"run": "Run and get the data",
+			"agreeWrites": "This tool can change or delete data on the server. I want to run it.",
+			"agreeUnknown": "The server doesn’t say whether this tool only reads. It may change data. I want to run it.",
+			"errors": {
+				"required": "Enter a value.",
+				"number": "Enter a number.",
+				"integer": "Enter a whole number.",
+				"json": "Enter valid JSON, for example [\"a\", \"b\"]."
+			}
+		},
+		"found": {
+			"items_one": "{{count}} row found.",
+			"items_other": "{{count}} rows found.",
+			"pages_one": "{{count}} page read.",
+			"pages_other": "{{count}} pages read.",
+			"whole": "The whole reply, as one row",
+			"param": "Value that changes with the page",
+			"paramNeeded": "Choose which value to change.",
+			"readAll": "Read all the pages",
+			"repeated": "The server sent the same page again, so reading stopped. If rows are missing, choose another value to change.",
+			"aborted": "You stopped before the end. The rows read so far are kept.",
+			"kept": "The pages read before are kept."
+		},
+		"dest": {
+			"file": "A file",
+			"fileHint": "Excel, CSV or JSON on your computer",
+			"sqlite": "A SQLite database",
+			"sqliteHint": "One file, nothing to install",
+			"script": "A SQL script",
+			"scriptHint": "PostgreSQL, MySQL, SQL Server, Oracle…",
+			"pick": {
+				"file": "Choose a file",
+				"sqlite": "Choose a database"
+			},
+			"make": {
+				"file": "New file",
+				"sqlite": "New database"
+			},
+			"other": "Choose another",
+			"isNew": "New",
+			"tables_one": "{{count}} table",
+			"tables_other": "{{count}} tables",
+			"format": "Format of the new file",
+			"formats": {
+				"xlsx": "Excel (.xlsx)",
+				"csv": "CSV",
+				"json": "JSON",
+				"jsonl": "JSON Lines"
+			},
+			"sheet": "Sheet",
+			"table": "Table",
+			"newTable": "New table",
+			"mode": "How to write",
+			"modes": {
+				"append": "Add all the rows",
+				"new": "Add only the new ones (by key)",
+				"replace": "Replace the rows of the file"
+			},
+			"copyOnly": "This browser can’t change a file on your computer: the updated copy will be downloaded. Chrome and Edge on a computer write in the file itself.",
+			"google": "A Google sheet",
+			"googleHint": "In your Google Drive",
+			"postgres": "A PostgreSQL database",
+			"postgresHint": "One that is reachable online"
+		},
+		"structure": {
+			"like": "Use the columns of a file",
+			"reset": "Undo my changes",
+			"fixed": "These are the columns of {{name}}. Choose where each value comes from.",
+			"free": "Name, order and type the columns as you want them. You can also copy the columns of an Excel, CSV, JSON, SQL or SQLite file."
+		},
+		"write": {
+			"label": "Write the data",
+			"writing": "Writing…",
+			"actions": {
+				"append": "Add the rows to {{name}}",
+				"new": "Add the new rows to {{name}}",
+				"replace": "Replace the rows of {{name}}",
+				"newFile": "Create {{name}}",
+				"create": "Create the table {{table}} in {{name}}",
+				"insert": "Add the rows to {{table}} in {{name}}",
+				"upsert": "Add or update the rows of {{table}} in {{name}}",
+				"skip": "Add the new rows to {{table}} in {{name}}"
+			},
+			"done": "{{name}} is up to date.",
+			"downloaded": "{{name}} was downloaded.",
+			"added_one": "{{count}} row added.",
+			"added_other": "{{count}} rows added.",
+			"updated_one": "{{count}} row updated.",
+			"updated_other": "{{count}} rows updated.",
+			"left_one": "{{count}} row was already there.",
+			"left_other": "{{count}} rows were already there.",
+			"removed_one": "{{count}} old row removed.",
+			"removed_other": "{{count}} old rows removed.",
+			"cut_one": "{{count}} text was longer than an Excel cell allows and was cut.",
+			"cut_other": "{{count}} texts were longer than an Excel cell allows and were cut.",
+			"converted": "The file was in an old encoding: it is now in UTF-8.",
+			"undo": "Put the previous file back",
+			"undone": "{{name}} is back as it was.",
+			"missing": "The database requires a value for: {{columns}}. Choose where it comes from.",
+			"problems": {
+				"noTarget": "Choose where to write first.",
+				"empty": "Add at least one column.",
+				"blank": "One column has no name.",
+				"repeated": "Two columns are called {{name}}.",
+				"tableName": "Give the table a name.",
+				"noSource": "No column gets a value yet. Choose where at least one comes from.",
+				"noKey": "To recognize the rows that are already there, tick a key column that receives a value."
+			},
+			"errors": {
+				"format": "This format can’t be changed here. Save the file as .xlsx, .csv or .json, then choose it again.",
+				"unreadable": "The file couldn’t be read. It may be damaged or protected by a password.",
+				"noList": "This JSON holds no list of objects to add to.",
+				"longNumbers": "This file holds numbers of more than 15 digits, which would lose their last digits. Put them in quotes first.",
+				"noSheet": "This sheet can’t be written to. Choose another one.",
+				"layout": "There is a total row or another table under these rows, and writing would break it. Move it to another sheet first.",
+				"excelRows": "An Excel sheet can’t hold that many rows. Use CSV or SQLite.",
+				"changed": "The columns of the file changed since you chose it. Choose it again.",
+				"notSqlite": "This isn’t a SQLite database, or it is encrypted.",
+				"wal": "This database keeps its last changes in a separate file (WAL mode), which would be lost. Close the programs that use it, run PRAGMA journal_mode=DELETE; on it, then choose it again.",
+				"tableTaken": "A table with this name is already in the database. Change the name, or choose that table.",
+				"tableGone": "This table is no longer in the database. Choose the file again.",
+				"sql": "The database refused row {{row}}. Nothing was written.",
+				"denied": "The browser wasn’t allowed to change this file. Click again and accept.",
+				"locked": "The file couldn’t be written. If it is open in Excel or another program, close it and try again.",
+				"full": "There isn’t enough space on the disk.",
+				"gone": "The file can no longer be read. It was moved, deleted or changed: choose it again.",
+				"library": "SQLite couldn’t be loaded. Check your connection and try again.",
+				"changedSince": "The file was changed after this writing, so it was left as it is.",
+				"noColumns": "No columns were found in this file.",
+				"failed": "The data couldn’t be written. Your file was not changed."
+			},
+			"partial_one": "Replace everything there with this {{count}} row, although the list was not read to its end.",
+			"partial_other": "Replace everything there with these {{count}} rows, although the list was not read to its end."
+		},
+		"oauth": {
+			"title": "{{host}} asks you to sign in",
+			"text": "You sign in on the site of the service, in a new window. XLSX never sees your password, and forgets the access when you leave this page.",
+			"signIn": "Sign in to {{host}}",
+			"orToken": "If the service gave you a key, enter it instead under Authentication and headers, then connect again.",
+			"clientText": "This service doesn’t accept new applications by itself. Create an OAuth application in its settings with the return address below, then enter its client ID.",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret (if there is one)",
+			"blocked": "No window?",
+			"open": "Open the sign in page",
+			"returnTitle": "You can close this window",
+			"returnText": "The rest happens in the page you came from."
+		},
+		"failure": {
+			"forbidden": {
+				"title": "{{host}} refused access ({{status}})",
+				"text": "Check the key and its rights. Some servers also refuse requests sent from a web page: send from the XLSX server instead."
+			},
+			"status": {
+				"title": "{{host}} refused the request ({{status}})",
+				"text": "Check the address. It often ends in /mcp; the older addresses ending in /sse are not supported."
+			},
+			"notMcp": {
+				"title": "{{host}} didn’t answer like an MCP server",
+				"text": "The address may lead to a web page. Look for the MCP address in the documentation of the service."
+			},
+			"version": {
+				"title": "{{host}} speaks another version of MCP",
+				"text": "This page doesn’t know the version of the protocol this server uses."
+			},
+			"sessionHidden": {
+				"title": "{{host}} doesn’t work from a web page",
+				"text": "The server hides its session number from browsers. Send from the XLSX server instead."
+			},
+			"rpc": {
+				"title": "{{host}} refused this request",
+				"text": "Its answer is below. Check the values you entered."
+			},
+			"toolError": {
+				"title": "The tool failed",
+				"text": "What {{host}} says is below. Check the values you entered."
+			},
+			"inputRequired": {
+				"title": "This tool asks questions while it runs",
+				"text": "This page can’t answer them. Choose another tool."
+			},
+			"truncated": {
+				"title": "The reply is too big",
+				"text": "The XLSX server reads 5 MB at most. Ask for fewer rows at a time, or send from this browser."
+			},
+			"noData": {
+				"title": "No rows in the reply",
+				"text": "The tool ran, but answered with a text and not with data. Try another tool or other values."
+			},
+			"lost": {
+				"title": "The connection to {{host}} was lost",
+				"text": "The tool may have run all the same, so it was not run again. Try again when you want to."
+			},
+			"noOauth": {
+				"title": "{{host}} doesn’t say where to sign in",
+				"text": "Look for a key in the settings of the service, and enter it under Authentication and headers."
+			},
+			"noPkce": {
+				"title": "Signing in to {{host}} isn’t safe enough",
+				"text": "Its sign in lacks a protection (PKCE) that MCP requires. Use a key if the service gives one."
+			},
+			"wrongResource": {
+				"title": "The sign in information is for another server",
+				"text": "{{host}} describes another address than the one you entered. Check the address."
+			},
+			"wrongIssuer": {
+				"title": "The sign in answer came from another service",
+				"text": "It was refused, to protect your account. Try again, and tell the service if it happens again."
+			},
+			"foreignSignIn": {
+				"title": "The sign in page of {{host}} belongs to another site",
+				"text": "This could be an attempt to get your access to that site, so signing in was stopped. Use a key if the service gives one."
+			},
+			"unsafe": {
+				"title": "The sign in page of {{host}} isn’t protected",
+				"text": "Its address isn’t https, so signing in was stopped."
+			},
+			"wrongState": {
+				"title": "This sign in answer isn’t the expected one",
+				"text": "Start signing in again."
+			},
+			"denied": {
+				"title": "Signing in was refused",
+				"text": "You or the service said no. You can try again."
+			},
+			"tokenRefused": {
+				"title": "{{host}} didn’t give access",
+				"text": "Signing in worked, but the last step was refused. If you entered a client ID, check it."
+			}
+		},
+		"join": {
+			"label": "Columns of another source",
+			"open": "Add the columns of another source",
+			"another": "Add yet another source",
+			"title": "Add the columns of another source",
+			"text": "Complete your rows with data from elsewhere, for example the customers of one tool with the invoices of another. If your rows come in pages, read them all first: reading them again removes the added columns.",
+			"cancel": "Close",
+			"where": "Where the other data is",
+			"from": {
+				"same": "The same server",
+				"sameHint": "Another tool or document of {{name}}",
+				"other": "Another MCP server",
+				"otherHint": "Connect to a second service",
+				"file": "A file",
+				"fileHint": "Excel, CSV or JSON on your computer"
+			},
+			"signInAgain": "{{host}} asks you to sign in again. Do it at the top of the page.",
+			"firstPage": "Only the first page was read. Read all the pages so that no match is missed.",
+			"noRows": "This file has no rows under its headers.",
+			"key": "The value they have in common",
+			"keyHint": "Choose, on each side, the column that identifies the same thing: a customer number, an email, a code. Capital letters and spaces around the value don’t matter.",
+			"keyIn": "Column in {{name}}",
+			"chooseColumn": "Choose a column",
+			"noKey": "Choose a column on each side to see which rows match.",
+			"noMatch": "No row matches. Choose other columns.",
+			"report": {
+				"matched_one": "{{count}} of the {{total}} rows has a match.",
+				"matched_other": "{{count}} of the {{total}} rows have a match.",
+				"unmatched_one": "{{count}} row has no match.",
+				"unmatched_other": "{{count}} rows have no match.",
+				"examples": "For example:",
+				"blank_one": "{{count}} row has nothing in this column.",
+				"blank_other": "{{count}} rows have nothing in this column.",
+				"several_one": "{{count}} row has several matches.",
+				"several_other": "{{count}} rows have several matches.",
+				"unused_one": "{{count}} row of {{name}} is not used.",
+				"unused_other": "{{count}} rows of {{name}} are not used."
+			},
+			"several": {
+				"title": "When a row has several matches",
+				"first": "Keep the first one only",
+				"rows": "Make one row for each match",
+				"list": "Keep them together, as a list in one column"
+			},
+			"listName": "Name of the column that holds the list",
+			"columns": "Columns to add",
+			"nameOf": "Name of the column {{name}}",
+			"manyColumns": "Only the first {{max}} columns are shown.",
+			"names": {
+				"blank": "Enter a name.",
+				"taken": "This name is already used."
+			},
+			"keep": "Keep the rows without a match, with empty values",
+			"noColumns": "Tick at least one column to add.",
+			"over": {
+				"rows": "This would make {{found}} rows, and the limit is {{max}}. Keep only the first match, or choose a more precise column.",
+				"list": "The lists would hold {{found}} rows in all, and the limit is {{max}}. Keep only the first match, or choose a more precise column."
+			},
+			"result_one": "You will get {{count}} row.",
+			"result_other": "You will get {{count}} rows.",
+			"apply": "Add these columns",
+			"added_one": "{{count}} column added.",
+			"added_other": "{{count}} columns added.",
+			"now_one": "Your data now has {{count}} row.",
+			"now_other": "Your data now has {{count}} rows.",
+			"remove": "Remove",
+			"removeNamed": "Remove the columns of {{name}}",
+			"dropped": "The columns of {{name}} were removed too: they could no longer be added without the ones you removed."
+		},
+		"recipes": {
+			"title": "My recipes",
+			"help": "Update connects to the server and reads all the pages again. Nothing is written until you click the write button.",
+			"update": "Update",
+			"updateNamed": "Update {{name}}",
+			"deleted": "{{name}} deleted.",
+			"retry": "Try again",
+			"run": "Run the tool",
+			"openFile": "Open {{file}}",
+			"toWriting": "Go to the write button",
+			"save": "Save this recipe",
+			"name": "Name of the recipe",
+			"saveText": "Next time, one click on Update will read the same data and prepare it for the same place. The address, the tool, the values you entered, the columns and the destination are saved in your account. The rows, your keys and your sign in are not.",
+			"saved": "Saved as {{name}}. You will find it at the top of this page.",
+			"chooseAgain": "This browser can’t remember the file: you will choose it again each time.",
+			"replaceQuestion": "A recipe named {{name}} exists. Replace it?",
+			"signIn": "Do you need this data again later? With an account, you can save these choices as a recipe and update in one click. Signing in leaves this page, so write your data first.",
+			"onePage": "Only the first page was read, so the recipe will read only that one. To get everything, click “Read all the pages” first.",
+			"steps": {
+				"connect": "{{name}}: connecting to {{host}}…",
+				"waiting": "{{name}} continues by itself once you are connected to {{host}}.",
+				"agree": "{{name}} uses the tool {{tool}}, which may change data on the server. Check its values below. Run it again?",
+				"read": "{{name}}: reading the rows…",
+				"access": "The rows are ready. If the browser asks about {{file}}, allow it.",
+				"open": "The rows are ready. Click to open {{file}}: the browser may ask you to allow it.",
+				"choose": "The rows are ready. This browser doesn’t have the file {{file}} of this recipe any more, or never had it: choose it again under Destination.",
+				"stopped": "The update of {{name}} was stopped. Nothing was written.",
+				"ready": "{{name}} is ready to be written. Nothing has been written yet: check the result, then click the write button.",
+				"nothing": "{{host}} has no rows for {{name}} at the moment. There is nothing to write.",
+				"failed": "{{name}} couldn’t be updated. Nothing was written."
+			},
+			"notes": {
+				"sheetGone": "The sheet {{name}} is no longer in the file. Another one is selected.",
+				"tableNew": "The table {{name}} isn’t in this database. It will be created.",
+				"kindGone": "The destination of this recipe isn’t available here. Choose another one.",
+				"missing": "The column {{column}} finds nothing: {{path}} is not in the data any more.",
+				"columnsGone": "Columns of the recipe that are not in the destination any more: {{names}}.",
+				"keys": "This recipe recognizes the rows by {{names}}. Check the key columns in the structure before you write.",
+				"partial_one": "Only {{count}} row was read: the list goes on after the limit of this recipe.",
+				"partial_other": "Only {{count}} rows were read: the list goes on after the limit of this recipe.",
+				"partialReplace_one": "Only {{count}} row was read: the list goes on after the limit of this recipe. Writing would put this part in place of everything already there.",
+				"partialReplace_other": "Only {{count}} rows were read: the list goes on after the limit of this recipe. Writing would put this part in place of everything already there."
+			},
+			"problems": {
+				"toolGone": "{{host}} no longer offers {{names}}, or not to this account. Choose another tool, then save the recipe again.",
+				"argsGone": "The tool no longer has these values: {{names}}. Check the form below, run the tool, then save the recipe again.",
+				"argsRefused": "The tool no longer accepts what was saved for: {{names}}. Correct it below, run the tool, then save the recipe again.",
+				"listGone": "The reply no longer holds the list {{names}}. Choose another list below if there is one, then save the recipe again.",
+				"damaged": "The recipe {{name}} can’t be read. Delete it and save it again."
+			},
+			"obstacles": {
+				"joined": "Rows joined with another source can’t be saved in a recipe yet. Remove the join to save the rest.",
+				"secretUrl": "The address of the server contains a key, and recipes never keep keys. Connect with the address without the key, and enter the key under Authentication and headers.",
+				"secretValue": "The value {{name}} looks like a key or a password, and recipes never keep those. Empty it and run the tool again to save the recipe.",
+				"noTarget": "Choose where the data goes first: the recipe remembers it.",
+				"invalid": "These choices can’t be saved as a recipe. Check the columns and the values of the tool."
+			},
+			"errors": {
+				"load": "Your recipes couldn’t be loaded.",
+				"name": "Give the recipe a name.",
+				"delete": "The recipe couldn’t be deleted. Try again.",
+				"save": "The recipe couldn’t be saved. Try again.",
+				"tooLarge": "This recipe is too large to be saved.",
+				"tooMany": "You have 200 saved items, the maximum. Delete some first."
+			}
+		},
+		"preview": {
+			"title": "What will change",
+			"busy": "Working out what will change…",
+			"nothing": "Nothing will change: everything is already there.",
+			"added_one": "{{count}} new row",
+			"added_other": "{{count}} new rows",
+			"changed_one": "{{count}} row changed",
+			"changed_other": "{{count}} rows changed",
+			"removed_one": "{{count}} row removed",
+			"removed_other": "{{count}} rows removed",
+			"unchanged_one": "{{count}} row stays the same",
+			"unchanged_other": "{{count}} rows stay the same",
+			"left_one": "{{count}} row left out: already there, or twice in your data",
+			"left_other": "{{count}} rows left out: already there, or twice in your data",
+			"repeated_one": "{{count}} row repeats a key of your data: the last one wins",
+			"repeated_other": "{{count}} rows repeat a key of your data: the last one wins",
+			"reordered": "The rows are the same, but in another order.",
+			"heavy": "{{percent}}% of the rows already there will be changed or removed. Check them before you write.",
+			"emptied": "These columns get no value, so what they hold now will be lost: {{columns}}.",
+			"refused": "The database would refuse row {{row}}, so nothing could be written. Its answer:",
+			"refusedTable": "The database would refuse this writing. Its answer:",
+			"failed": "The changes can’t be shown in advance for this file.",
+			"stale": "The file changed since this preview, so nothing was written. Check the new preview, then click again.",
+			"filter": "Rows to show",
+			"show": {
+				"all": "All",
+				"added": "New",
+				"changed": "Changed",
+				"removed": "Removed"
+			},
+			"tags": {
+				"added": "New",
+				"changed": "Changed",
+				"removed": "Removed"
+			},
+			"table": "First rows that will change",
+			"what": "Change",
+			"old": "Before:",
+			"new": "After:",
+			"empty": "empty",
+			"first": "Only the first {{shown}} of {{total}} rows are shown.",
+			"columns": "Only {{shown}} of {{total}} columns are shown."
+		},
+		"catalog": {
+			"title": "Choose a known service",
+			"comma": ", ",
+			"search": "Search the services",
+			"none": "No service matches this search. Enter its address above.",
+			"docs": "Documentation",
+			"note": "These are the services’ own servers, listed in their documentation. XLSX is not linked to them.",
+			"some_one": "{{names}} and {{count}} other",
+			"some_other": "{{names}} and {{count}} others",
+			"region": {
+				"eu": "(Europe)"
+			},
+			"needs": {
+				"none": "No account needed.",
+				"oauth": "You sign in to it.",
+				"key": "Needs a key from its settings.",
+				"ownApp": "You first create an application in its settings.",
+				"account": "It also needs an XLSX account."
+			},
+			"categories": {
+				"projects": "Projects and tasks",
+				"content": "Documents and content",
+				"customers": "Customers and marketing",
+				"money": "Payments and banking",
+				"analytics": "Analytics",
+				"development": "Code and databases"
+			},
+			"about": {
+				"linear": "Issues, projects and cycles.",
+				"asana": "Tasks, projects and portfolios.",
+				"monday": "Boards and their items.",
+				"clickup": "Tasks, lists and time entries.",
+				"atlassian": "Jira issues and Confluence pages.",
+				"todoist": "Tasks and projects.",
+				"notion": "Pages and databases.",
+				"airtable": "Bases, tables and records.",
+				"webflow": "Sites and their collections.",
+				"mslearn": "Search results in the Microsoft documentation.",
+				"hubspot": "Contacts, companies and deals.",
+				"attio": "People, companies and deals.",
+				"close": "Leads, contacts and opportunities.",
+				"intercom": "Conversations and contacts.",
+				"klaviyo": "Campaigns, profiles and their results.",
+				"brevo": "Contacts, campaigns and deals.",
+				"calendly": "Event types and meetings.",
+				"stripe": "Customers, invoices and payments.",
+				"mercury": "Bank accounts and transactions.",
+				"posthog": "Events, insights and feature flags.",
+				"amplitude": "Charts, events and dashboards.",
+				"mixpanel": "Events, reports and funnels.",
+				"github": "Repositories, issues and pull requests.",
+				"gitlab": "Projects, issues and merge requests.",
+				"sentry": "Errors, projects and releases.",
+				"supabase": "Projects, tables and query results.",
+				"neon": "Projects, tables and query results.",
+				"planetscale": "Databases, tables and query results."
+			}
+		},
+		"online": {
+			"sent_one": "{{count}} row written.",
+			"sent_other": "{{count}} rows written.",
+			"google": {
+				"why": "Google will ask for access to the spreadsheets made here, and to no other file of your Drive. The rows go from this page straight to Google, and nothing about your Google account is kept.",
+				"connect": "Sign in to Google",
+				"waiting": "Finish in the Google window that opened.",
+				"spreadsheet": "Spreadsheet",
+				"new": "New spreadsheet",
+				"mine": "Made here",
+				"name": "Name of the spreadsheet",
+				"only": "Only the spreadsheets made here can be chosen. To add to another one, download a CSV file and import it in Google Sheets.",
+				"refresh": "Refresh the list",
+				"again": "Sign in again",
+				"reading": "Reading from Google…",
+				"modes": {
+					"append": "Add all the rows",
+					"replace": "Replace the rows of the sheet"
+				},
+				"history": "Google keeps the previous content: File, then Version history.",
+				"open": "Open the spreadsheet",
+				"continue": "Write the remaining rows",
+				"signInWrite": "Sign in to Google and continue",
+				"half": "{{count}} of {{total}} rows are in the spreadsheet for sure.",
+				"halfReplaced": "{{count}} of {{total}} rows were replaced. The rows below them are still the old ones: click again to start over.",
+				"madeEmpty": "The spreadsheet was created and is still empty.",
+				"cut_one": "{{count}} text was longer than a cell allows and was cut.",
+				"cut_other": "{{count}} texts were longer than a cell allows and were cut.",
+				"empty_one": "{{count}} empty row was left out.",
+				"empty_other": "{{count}} empty rows were left out."
+			},
+			"pg": {
+				"account": "Writing in a database goes through the XLSX server, so it needs an account.",
+				"why": "Your rows and this connection go through the XLSX server, which uses them once and keeps neither. You will type the password again next time.",
+				"local": "A database on your own computer or office network can’t be reached from here. Choose “A SQL script” and run it there.",
+				"url": "Connection address",
+				"urlHint": "Paste it here to fill in the fields below, or fill them in yourself.",
+				"notUrl": "This isn’t a PostgreSQL address. It looks like postgresql://user:password@server:5432/database.",
+				"host": "Server",
+				"port": "Port",
+				"database": "Database",
+				"user": "User",
+				"password": "Password",
+				"security": "Check of the server",
+				"securities": {
+					"verify": "Check its certificate (recommended)",
+					"ca": "Check with a certificate I provide",
+					"none": "Don’t check"
+				},
+				"securityHints": {
+					"verify": "The connection is encrypted, and the server has to prove who it is.",
+					"ca": "For servers with a certificate of their own, such as Supabase or Amazon RDS. Your provider lets you download it.",
+					"none": "The connection is encrypted, but someone on the way could pretend to be your server and read the password and the rows. Use this only for a test."
+				},
+				"ca": "Certificate of the provider",
+				"caFile": "Or choose its file (.crt, .pem)",
+				"connect": "Connect and list the tables",
+				"connecting": "Connecting to the database…",
+				"refresh": "Read the tables again",
+				"change": "Change the connection",
+				"keep": "Keep the current connection",
+				"schema": "Schema",
+				"cut_one": "Only the first table is listed.",
+				"cut_other": "Only the first {{count}} tables are listed.",
+				"either_one": "{{count}} row added or updated.",
+				"either_other": "{{count}} rows added or updated."
+			},
+			"fields": {
+				"host": "Enter the name of the server, for example db.example.com.",
+				"port": "Enter the port, a number that is often 5432.",
+				"database": "Enter the name of the database.",
+				"user": "Enter the user.",
+				"password": "Enter the password.",
+				"ca": "This isn’t a certificate. It starts with -----BEGIN CERTIFICATE-----."
+			},
+			"errors": {
+				"cancelled": "The sign in was cancelled.",
+				"scope": "Google didn’t give access to the spreadsheets. Sign in again and tick the box about the files.",
+				"signIn": "The sign in to Google didn’t work. Try again.",
+				"network": "There was no answer. Check your connection and try again.",
+				"tooManyRequests": "That was a lot of tries in a short time. Wait a few minutes.",
+				"expired": "The access to Google has ended, which happens after an hour. Sign in again to continue.",
+				"apiOff": "Google Sheets isn’t fully set up on this site yet. Tell the person who runs it to turn on the Google Sheets and Google Drive APIs.",
+				"refused": "Google refused. This account may no longer have access to the spreadsheet.",
+				"gone": "This spreadsheet or sheet can’t be found. It may have been deleted, or made with another account.",
+				"google": "Google refused the request.",
+				"busy": "Google asks to slow down. Wait a minute, then continue.",
+				"unsure": "Google didn’t confirm the last rows. Open the spreadsheet to see where it stopped, or continue: they are looked for before being sent again.",
+				"unsureCreate": "Google didn’t confirm the new spreadsheet. Look for it in your Drive before trying again.",
+				"changed": "The columns of the sheet changed since you chose it. Choose it again.",
+				"sheetFull": "A Google spreadsheet can’t hold that many cells. Use a new spreadsheet or a file.",
+				"layout": "Something else is written under the rows of this sheet. Move it to another sheet first.",
+				"privateAddress": "This address is on a private network or on your own computer, which this site can’t reach. Choose “A SQL script” and run it there.",
+				"dnsFailed": "No server has this name. Check it.",
+				"unreachable": "The server doesn’t answer. Check the name and the port, and that it accepts connections from the internet.",
+				"noTls": "This server doesn’t offer an encrypted connection, so nothing was sent to it. Turn on SSL on the server, or use a SQL script.",
+				"certificate": "The certificate of the server could not be checked. If your provider gives you one to download, choose “Check with a certificate I provide”.",
+				"login": "The database refused this user or password.",
+				"noDatabase": "There is no database with this name on the server.",
+				"timeout": "The database took too long. Nothing was written.",
+				"lost": "The connection was lost. Nothing was written.",
+				"tooOld": "This version of PostgreSQL is too old. Version 10 or later is needed.",
+				"sql": "The database refused. Nothing was written.",
+				"tableTaken": "A table with this name is already in the database. Change the name, or read the tables again and choose it.",
+				"tableGone": "This table is gone or its columns changed. Read the tables again.",
+				"tableBusy": "Another program is using this table. Nothing was written. Try again in a moment.",
+				"unknown": "The connection was lost before the database confirmed. Look at the table before trying again: either all the rows are there, or none.",
+				"invalidData": "The rows could not be used. Nothing was written.",
+				"nameTooLong": "PostgreSQL only accepts names of up to 63 characters, fewer with accents. Shorten the name of the table or of a column.",
+				"tooManyRows": "At most {{rows}} rows can be written at a time. Use a SQL script for more.",
+				"tooLarge": "At most {{size}} MB can be sent at a time. Use a SQL script for more.",
+				"unauthorized": "You are signed out. Sign in again to use a database.",
+				"noTables": "This user can’t add rows to any table of this database, or create one.",
+				"failed": "Something went wrong. Nothing was written."
+			}
+		}
+	},
+	"excelToMcp": {
+		"title": "Excel to an MCP server",
+		"text": "Each row of your file becomes one call of a tool: create tickets, contacts, tasks… You try one row first, then send the others.",
+		"leave": "Rows were sent and their report isn’t downloaded. If you leave this page, you won’t know which ones. Leave anyway?",
+		"destructive": "The server says this tool can delete or replace data.",
+		"chooseTool": "Choose the tool that each row will run.",
+		"locked": "Rows were already sent with this tool and this file. To use others, start over.",
+		"noTools": "This server offers no tools to this account.",
+		"row": "Row {{row}}",
+		"empty": {
+			"server": "Enter the address of the server, and sign in if it asks you to.",
+			"file": "Choose the tool to run and your file: Excel, CSV, ODS or JSON.",
+			"match": "Say which column fills each value of the tool.",
+			"try": "Try one row, read the answer, then send the others and download the report."
+		},
+		"steps": {
+			"tool": "Tool to run",
+			"file": "File",
+			"match": "Where each value comes from",
+			"send": "Check, try and send"
+		},
+		"startOver": {
+			"label": "Start over",
+			"confirm": "This page will forget which rows were sent. If you choose the same file again, they could be sent twice. Start over?"
+		},
+		"file": {
+			"text": "One call per row, {{max}} rows at most. The file is read in your browser.",
+			"list": "List",
+			"tooMany_one": "This file has {{count}} row, and {{max}} is the maximum.",
+			"tooMany_other": "This file has {{count}} rows, and {{max}} is the maximum. Split it into several files.",
+			"noRows": "There are no rows under the headers.",
+			"errors": {
+				"badJson": "This isn’t valid JSON.",
+				"noList": "This JSON holds no list of objects.",
+				"longNumbers": "This file holds numbers of more than 15 digits, which would lose their last digits. Put them in quotes first."
+			}
+		},
+		"match": {
+			"text": "An empty cell leaves the value out. A row with a wrong or missing value is not sent at all.",
+			"none": "Nothing",
+			"fixed": "The same value for all the rows",
+			"fixedFor": "Value of {{name}} for all the rows",
+			"columns": "Columns of the file",
+			"separator": "In a cell, the values are separated by",
+			"required": "The tool requires this value.",
+			"doubtful": "This column is a guess: check it.",
+			"json": "The cells must hold JSON.",
+			"noArguments": "This tool takes no values, so rows can’t be sent to it. Choose another tool.",
+			"noColumn": "Choose at least one column of the file.",
+			"unfinished": "Complete these values first: {{names}}."
+		},
+		"separators": {
+			"comma": "a comma",
+			"semicolon": "a semicolon",
+			"line": "a line break",
+			"bar": "a vertical bar",
+			"json": "nothing, the cell is a JSON list"
+		},
+		"kinds": {
+			"text": "Text",
+			"number": "Number",
+			"integer": "Whole number",
+			"boolean": "Yes or no",
+			"choice": "One of a list",
+			"list": "List",
+			"object": "JSON object",
+			"any": "Any value"
+		},
+		"problems": {
+			"required": "A required value is missing.",
+			"empty": "The columns used are empty in this row.",
+			"number": "This isn’t a number.",
+			"integer": "This isn’t a whole number.",
+			"boolean": "This isn’t a yes or a no.",
+			"choice": "This isn’t one of the values the tool accepts.",
+			"ambiguous": "The comma may mark decimals or thousands. Write the number without it.",
+			"tooLong": "This number is too long to be sent without losing digits.",
+			"list": "This isn’t a list in JSON.",
+			"object": "This isn’t an object in JSON."
+		},
+		"check": {
+			"ready_one": "{{count}} row can be sent.",
+			"ready_other": "{{count}} rows can be sent.",
+			"left_one": "{{count}} row is left out: see why below.",
+			"left_other": "{{count}} rows are left out: see why below.",
+			"repeated_one": "{{count}} row says the same as another one above it, and would be sent too.",
+			"repeated_other": "{{count}} rows say the same as another one above them, and would be sent too."
+		},
+		"try": {
+			"title": "Try one row",
+			"text": "This is a real call: {{host}} will do what the tool does. Choose a row you can check.",
+			"row": "Row to try (1 to {{total}})",
+			"exact": "This is exactly what will be sent:",
+			"noRow": "There is no such row.",
+			"nothing": "There is no row left to send.",
+			"left": "This row can’t be sent. See why below.",
+			"already": "This row was already sent. Choose another one.",
+			"go": "Send row {{row}} now",
+			"done": "Row {{row}} was accepted.",
+			"answer": "Here is the answer of {{host}}. Check in the service that the result is what you want.",
+			"noText": "(accepted without a word)",
+			"uncertain": "No clear answer for row {{row}}. It may have been received: check in the service, then say below what happened.",
+			"refused": "Row {{row}} was refused. Check the values, then try again.",
+			"sending": "Sending one row to {{host}}…"
+		},
+		"send": {
+			"agree_one": "I want to run “{{tool}}” {{count}} more time on {{host}}. I checked the row I tried.",
+			"agree_other": "I want to run “{{tool}}” {{count}} more times on {{host}}, once per row. I checked the row I tried.",
+			"progress": "{{done}} of {{total}} rows sent",
+			"stopping": "Stopping once the current row is answered…",
+			"reconnect": "Connect to {{host}} again to send rows with {{tool}}.",
+			"others_one": "Send the other row",
+			"others_other": "Send the {{count}} others",
+			"continue_one": "Go on with the last row",
+			"continue_other": "Go on with the {{count}} others",
+			"gate": "The others can be sent once a row you tried is accepted.",
+			"all": "There is nothing left to send.",
+			"sending": "Sending the rows to {{host}}…",
+			"browser": "If the connection is cut during a call, the browser may send that row again by itself, and this page can’t see it. If a duplicate would be serious, sign in and choose to send from the XLSX server, at the top of the page."
+		},
+		"stopped": {
+			"stopped": "Stopped. The rows already sent won’t be sent again.",
+			"failures": "Several rows failed one after the other, so sending stopped. Read the answers below before you go on.",
+			"slowDown": "The server is receiving too many requests. Wait a little, then go on.",
+			"wait_one": "It asks to wait {{count}} minute.",
+			"wait_other": "It asks to wait {{count}} minutes."
+		},
+		"reasons": {
+			"said": "The server refused, without saying why.",
+			"status": "The server refused the request ({{status}}).",
+			"inputRequired": "The tool asks questions while it runs, which this page can’t answer.",
+			"server": "The server had a problem ({{status}}). The row may have been received.",
+			"unreadable": "The answer couldn’t be read. The row was probably received.",
+			"lost": "The connection was lost before the answer. The row may have been received, even more than once."
+		},
+		"status": {
+			"all": "All",
+			"done": "Done",
+			"refused": "Refused",
+			"uncertain": "Uncertain",
+			"left": "Left out",
+			"waiting": "Not sent"
+		},
+		"report": {
+			"title": "Rows and answers",
+			"excel": "Excel report",
+			"filter": "Show",
+			"uncertain": "Uncertain rows are never sent again by themselves. Look for them in the service, then say what happened.",
+			"refused": "The refused rows can be sent again once the values are right.",
+			"retryRefused_one": "Put {{count}} refused row back in the list",
+			"retryRefused_other": "Put {{count}} refused rows back in the list",
+			"wasDone": "It was received",
+			"sendAgain": "It wasn’t: send it again",
+			"status": "Status",
+			"message": "Answer",
+			"result": "Result: {{name}}",
+			"sheet": "Report",
+			"byUser": "Received, according to you."
+		}
+	},
+	"automations": {
+		"title": "Automatic updates",
+		"text": "XLSX reads your data again on the days you choose, and sends you the file by e-mail. Your computer can be off.",
+		"off": "Automatic updates are not available on this site.",
+		"missing": "To turn them on, set these variables on the server: {{names}}.",
+		"loadError": "Your automatic updates couldn’t be loaded. Reload the page.",
+		"failed": "That didn’t work. Try again in a moment.",
+		"notConfirmed": {
+			"title": "Confirm your e-mail address",
+			"text": "The files are only sent to {{email}} once you have confirmed it. Open the link in the e-mail we send you.",
+			"send": "Send the link",
+			"again": "Send it again",
+			"sent": "The link is on its way to {{email}}. It works for 24 hours. Check the spam folder too."
+		},
+		"list": {
+			"title": "Your updates",
+			"empty": "Nothing is scheduled yet.",
+			"add": "New update",
+			"next": "Next: {{date}}",
+			"paused": "Paused",
+			"stopped": "Stopped after several failures in a row",
+			"waiting": "Waits until you confirm your address",
+			"running": "Running now…",
+			"never": "Not run yet",
+			"ok_one": "{{date}}: {{count}} row sent",
+			"ok_other": "{{date}}: {{count}} rows sent",
+			"failedOn": "{{date}}: {{reason}}",
+			"said": "What the server said: {{detail}}",
+			"run": "Run now",
+			"runNamed": "Run {{name}} now",
+			"pause": "Pause",
+			"pauseNamed": "Pause {{name}}",
+			"resume": "Resume",
+			"resumeNamed": "Resume {{name}}",
+			"edit": "Change",
+			"editNamed": "Change {{name}}",
+			"deleteText": "Delete this update and the access saved with it?",
+			"started": "Running. The file will be in your mailbox in a few minutes."
+		},
+		"schedule": {
+			"everyDay": "Every day at {{time}}",
+			"someDays": "{{days}} at {{time}}"
+		},
+		"form": {
+			"title": "Schedule a recipe",
+			"editTitle": "Change {{name}}",
+			"recipe": "Recipe",
+			"noRecipe": "An update starts from a saved recipe: the server, the tool, the values and the columns. Extract your data once in MCP servers, then save the recipe there.",
+			"goMcp": "Open MCP servers",
+			"format": "File",
+			"hour": "Hour",
+			"days": "Days",
+			"zone": "On the clock of {{zone}}.",
+			"submit": "Schedule",
+			"save": "Save",
+			"checking": "Checking the access to {{host}}…",
+			"readOnly": "Only tools that say they change nothing can be scheduled.",
+			"full": "You have {{max}} updates, the most allowed. Delete one to add another."
+		},
+		"access": {
+			"title": "Access to {{host}}",
+			"keep": "Keep the current access",
+			"none": "No key needed",
+			"key": "A key or token",
+			"header": "A key in a header",
+			"signIn": "Sign in",
+			"keyLabel": "Key",
+			"headerName": "Name of the header",
+			"headerValue": "Value",
+			"signInButton": "Sign in to {{host}}",
+			"signedIn": "You are signed in. The access is saved when you press the button below.",
+			"signingIn": "Finish signing in, in the other window…",
+			"noRefresh": "{{host}} only gives a short access, which would end before the next update. Use a key instead.",
+			"note": "What we keep: this access, encrypted, only to read this data at the hours you chose. It is never shown again, and it is erased when you delete the update or your account. Choose a key that can only read, if the service offers one."
+		},
+		"problems": {
+			"invalidData": "Check the hour and choose at least one day.",
+			"invalidAccess": "Enter the key, or choose another kind of access.",
+			"noRecipe": "This recipe is no longer in your account. Choose another one.",
+			"tooMany": "You already have the most updates allowed.",
+			"tooManyAttempts": "Too many tries. Wait a while before the next one.",
+			"notAvailable": "Automatic updates are not available on this site.",
+			"notFound": "This update no longer exists.",
+			"running": "It is already running.",
+			"notConfirmed": "Confirm your e-mail address first.",
+			"mailFailed": "The e-mail couldn’t be sent. Try again later."
+		},
+		"errors": {
+			"auth": "{{host}} refused the access. Give a new key, or sign in.",
+			"signInAgain": "The access to {{host}} has ended. Sign in again.",
+			"forbidden": "{{host}} refused access with this key. Check its rights.",
+			"status": "{{host}} answered with an error.",
+			"notMcp": "{{host}} didn’t answer like an MCP server. Check that its address is still the same.",
+			"rpc": "{{host}} refused the request.",
+			"toolError": "The tool failed on {{host}}.",
+			"inputRequired": "The tool asks questions while it runs, and nobody is there to answer.",
+			"noTool": "{{host}} no longer has the tool of this recipe.",
+			"notReadOnly": "{{host}} doesn’t say that this tool only reads. A tool that may change data can’t be scheduled.",
+			"argsGone": "The tool no longer takes the same values. Save the recipe again.",
+			"noData": "{{host}} answered without any data.",
+			"noList": "The reply of {{host}} has changed: the list is no longer in the same place. Save the recipe again.",
+			"structure": "The columns of the recipe can’t be used. Save the recipe again.",
+			"truncated": "A reply of {{host}} is over 5 MB. Ask for fewer rows at a time in the recipe.",
+			"tooMuchData": "There is too much data for an automatic update. Narrow the recipe with a filter.",
+			"fileTooBig": "The file is over 10 MB, too big for an e-mail. Narrow the recipe with a filter, or keep fewer columns.",
+			"timeLimit": "It took too long and was stopped. Narrow the recipe with a filter.",
+			"unreachable": "{{host}} couldn’t be reached.",
+			"privateAddress": "{{host}} isn’t a public address: our server can’t reach it.",
+			"sealed": "The saved access can’t be read any more. Give it again.",
+			"mailFailed": "The data was read, but the e-mail couldn’t be sent.",
+			"crashed": "The update stopped before its end several times.",
+			"failed": "Something unexpected went wrong."
+		},
+		"mail": {
+			"fileSubject": "{{name}}: your file",
+			"file_one": "Here is “{{name}}”, read from {{host}}: {{count}} row.",
+			"file_other": "Here is “{{name}}”, read from {{host}}: {{count}} rows.",
+			"noRows": "“{{name}}” was read from {{host}}, but there were no rows this time. No file is attached.",
+			"partial": "The list is longer than an automatic update can read: only its beginning is in the file.",
+			"unread_one": "{{count}} value didn’t fit the type of its column and was left empty.",
+			"unread_other": "{{count}} values didn’t fit the type of their column and were left empty.",
+			"cut_one": "{{count}} text was too long for an Excel cell and was cut.",
+			"cut_other": "{{count}} texts were too long for an Excel cell and were cut.",
+			"failedSubject": "{{name}}: the update failed",
+			"failed": "The automatic update “{{name}}” didn’t work this time.",
+			"detail": "What {{host}} said:",
+			"again": "It will be tried again at the next scheduled time. We won’t write to you each time it fails.",
+			"stoppedSubject": "{{name}}: the updates are stopped",
+			"stopped_one": "The automatic update “{{name}}” failed {{count}} time in a row, so it is stopped. The last reason:",
+			"stopped_other": "The automatic update “{{name}}” failed {{count}} times in a row, so it is stopped. The last reason:",
+			"footer": "Your automatic updates: {{link}}",
+			"stop": "Stop receiving this one: {{link}}",
+			"confirmSubject": "Confirm your e-mail address",
+			"confirm": "To receive the files of your automatic updates at this address, open this link and press the button. It works for 24 hours.",
+			"confirmOther": "If you didn’t ask for this, do nothing: you will receive no files."
+		},
+		"links": {
+			"back": "Your automatic updates",
+			"stop": {
+				"title": "Stop these e-mails?",
+				"text": "“{{name}}” will no longer be sent. You can start it again from your account.",
+				"button": "Stop"
+			},
+			"stopped": {
+				"title": "These e-mails are stopped",
+				"text": "You will no longer receive this file."
+			},
+			"confirm": {
+				"title": "Receive files at this address?",
+				"text": "The files of your automatic updates will be sent to {{email}}.",
+				"button": "Confirm this address"
+			},
+			"confirmed": {
+				"title": "Your address is confirmed",
+				"text": "Your automatic updates will be sent here."
+			},
+			"invalid": {
+				"title": "This link doesn’t work any more",
+				"text": "It is too old, incomplete, or for another address. You can ask for a new one on the page of your updates."
+			},
+			"busy": {
+				"title": "Too many requests",
+				"text": "Wait a minute, then open the link again."
+			}
+		}
+	},
+	"mcpServer": {
+		"title": "Use XLSX from your assistant",
+		"text": "Add this site to Claude or another assistant that supports MCP. It can then read your spreadsheets, make files and compare lists during a conversation.",
+		"address": "Address of the server",
+		"free": "Free, with no account and no key.",
+		"copyFailed": "The browser did not allow copying. Select the text and copy it.",
+		"local": "This address only works on this computer. Claude Code and other apps installed here can use it. An online assistant such as claude.ai can only reach the site once it is on the internet, with an https address.",
+		"claude": {
+			"title": "In Claude, on the web or on your computer",
+			"open": "Open the connectors page in Claude",
+			"add": "Choose Add, then Add custom connector. Paste the address above and choose Continue.",
+			"signIn": "When Claude asks how to sign in, keep No sign-in, then choose Add.",
+			"use": "In a conversation, open the + button, then Connectors, and turn on this one. Then ask your question.",
+			"plans": "The free plan of Claude allows one custom connector. On a Team or Enterprise plan, an owner adds it in the organization settings first."
+		},
+		"code": {
+			"title": "In Claude Code",
+			"run": "Run this command in the folder of your project:",
+			"command": "Command for Claude Code",
+			"scope": "Add --scope user before xlsx to have it in all your projects. Type /mcp in Claude Code to check the connection."
+		},
+		"other": {
+			"title": "In another assistant",
+			"text": "Look for MCP servers in its settings and add the address above, with the type HTTP or Streamable HTTP. Many apps use a file like this one:",
+			"config": "Configuration for other assistants",
+			"note": "The names in this file can differ from one app to another: check its documentation."
+		},
+		"tools": {
+			"title": "What the assistant can do",
+			"text": "The assistant chooses the right tool by itself. You only need to ask.",
+			"example": "For example:",
+			"excel_to_json": {
+				"title": "Read a spreadsheet",
+				"text": "Finds the headers of an Excel or CSV file and returns its rows, with the type of each column.",
+				"ask": "Read this order file and tell me which customers have not paid."
+			},
+			"json_to_excel": {
+				"title": "Make a file",
+				"text": "Turns a list from the conversation into an Excel or CSV file.",
+				"ask": "Put these ten suppliers in an Excel file with their city and phone number."
+			},
+			"compare_tables": {
+				"title": "Compare two lists",
+				"text": "Shows the rows added, removed and changed between two versions of a list, value by value.",
+				"ask": "What changed between last month’s price list and this one?"
+			},
+			"fake_data": {
+				"title": "Make up test data",
+				"text": "Creates realistic people, addresses, products or orders that do not exist.",
+				"ask": "Give me 50 fake customers with a name, a city and a sign-up date in 2026."
+			},
+			"sql_script": {
+				"title": "Prepare a database",
+				"text": "Designs the tables for your data and writes the SQL script that creates and fills them. The script is not run.",
+				"ask": "Write the PostgreSQL script to store this list of orders."
+			}
+		},
+		"limits": {
+			"title": "Your files and the limits",
+			"kept": "Files are not kept: they are read in memory, the answer is sent, and nothing is saved on the site.",
+			"assistant": "The assistant reads the content of the file and sends it here, so its own rules on your data apply too. This works best with small files: for a large one, use the tools of the site directly.",
+			"file": "Excel files in .xlsx or .xlsm, and CSV files, up to {{size}} MB.",
+			"rows": "Up to {{rows}} rows and {{cells}} values at a time, and {{fake}} rows of test data.",
+			"calls": "The number of requests per minute is limited. If the assistant is told to wait, try again a minute later."
 		}
 	}
 }

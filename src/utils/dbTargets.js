@@ -5,12 +5,29 @@ import { orderedTables } from "./dbMapping";
 const escapeString = (s) => `'${s.replace(/'/g, "''")}'`;
 const quoteWith = (open, close = open) => (name) => `${open}${String(name).split(close).join(close + close)}${close}`;
 
+/** A name inside a comment or a quoted identifier: on one line, or what follows would be read as SQL. */
+const oneLine = (name) => String(name).replace(/[\u0000-\u001f\u007f\u0085\u2028\u2029]+/g, " ");
+
+/**
+ * A text without line breaks inside its quotes. sqlcmd and SSMS end the batch at a line that says GO, and SQL*Plus the
+ * statement at an empty line, even within a text: the rest of it would run as commands.
+ */
+const inPieces = (quoted, { newline, returned, join, start = "" }) => (text) => {
+	if (!/[\r\n]/.test(text)) return quoted(text);
+	const pieces = text.split(/([\r\n])/).filter((p) => p !== "").map((p) => (p === "\n" ? newline : p === "\r" ? returned : quoted(p)));
+	return `(${start}${pieces.join(join)})`;
+};
+
 const SQL = {
 	postgres: { ...BASE.postgres, label: "PostgreSQL" },
 	mysql: { ...BASE.mysql, label: "MySQL" },
 	mariadb: { ...BASE.mysql, label: "MariaDB" },
 	sqlite: BASE.sqlite,
-	sqlserver: BASE.sqlserver,
+	sqlserver: {
+		...BASE.sqlserver,
+		// the first piece has no maximum length, so the whole text has none
+		string: inPieces(BASE.sqlserver.string, { newline: "NCHAR(10)", returned: "NCHAR(13)", join: " + ", start: "CAST(N'' AS NVARCHAR(MAX)) + " }),
+	},
 	oracle: {
 		label: "Oracle",
 		quote: quoteWith('"'),
@@ -27,7 +44,7 @@ const SQL = {
 			json: "CLOB",
 		},
 		boolean: (v) => (v ? "1" : "0"),
-		string: escapeString,
+		string: inPieces(escapeString, { newline: "CHR(10)", returned: "CHR(13)", join: " || " }),
 		tableSuffix: "",
 	},
 };
@@ -67,7 +84,7 @@ function sqlLiteral(value, column, d, target) {
 	if (typeof value === "object") return d.string(JSON.stringify(value));
 	const text = String(value);
 	if (target === "oracle" && column.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(text)) return `DATE '${text}'`;
-	if (target === "oracle" && column.type === "datetime") return `TIMESTAMP '${text.replace("T", " ").replace(/Z$/, "")}'`;
+	if (target === "oracle" && column.type === "datetime" && /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?( ?[+-]\d{2}:?\d{2}|Z)?$/.test(text)) return `TIMESTAMP '${text.replace("T", " ").replace(/Z$/, "")}'`;
 	return d.string(text);
 }
 
@@ -103,7 +120,7 @@ function insertStatements(table, rows, d, target, name, { mode, batchSize }) {
 	const values = (row) => `(${row.map((v, i) => sqlLiteral(v, table.columns[i], d, target)).join(", ")})`;
 	const effective = keys.length === 0 ? "insert" : mode;
 	const out = [];
-	if (effective !== mode) out.push(`-- ${table.name}: no key column, so rows are simply inserted`);
+	if (effective !== mode) out.push(`-- ${oneLine(table.name)}: no key column, so rows are simply inserted`);
 
 	// SQL Server accepts at most 1000 rows per VALUES list
 	const size = target === "sqlserver" ? Math.min(batchSize, 1000) : batchSize;
@@ -157,7 +174,7 @@ const TRANSACTION = {
 
 /** A SQL script creating the tables (optional) and loading the rows. */
 export function sqlScript(built, target, { createTables = true, mode = "insert", transaction = true, batchSize = 500, namespace = "" } = {}) {
-	const d = SQL[target];
+	const d = { ...SQL[target], quote: (name) => SQL[target].quote(oneLine(name)) };
 	const qualified = (table) => (namespace.trim() ? `${d.quote(namespace.trim())}.${d.quote(table.name)}` : d.quote(table.name));
 	const ordered = orderedTables({ tables: built.map((b) => b.table) }).map((t) => built.find((b) => b.table === t));
 	const parts = [`-- ${stamp(target, built)}`];
@@ -165,7 +182,7 @@ export function sqlScript(built, target, { createTables = true, mode = "insert",
 	const [begin, commit] = TRANSACTION[target];
 	if (transaction && begin) parts.push(begin);
 	ordered.forEach(({ table, rows }) => {
-		if (rows.length) parts.push(`-- ${table.name}: ${rows.length} row(s)`);
+		if (rows.length) parts.push(`-- ${oneLine(table.name)}: ${rows.length} row(s)`);
 		parts.push(...insertStatements(table, rows, d, target, qualified(table), { mode, batchSize }));
 	});
 	if (transaction || target === "oracle") parts.push(commit);

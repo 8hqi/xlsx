@@ -3,7 +3,7 @@ import { publishedPosts } from "@/lib/blog";
 import { siteOrigin } from "@/lib/origin";
 import { postPath } from "@/utils/blog";
 
-const PAGES = ["/", "/excel-to-json", "/json-structure", "/test-api", "/visualizer", "/combine", "/compare", "/api-to-excel", "/fake-data", "/blog", "/support"];
+const PAGES = ["/", "/excel-to-json", "/json-structure", "/test-api", "/visualizer", "/combine", "/compare", "/api-to-excel", "/mcp", "/excel-to-mcp", "/mcp-server", "/fake-data", "/blog", "/support"];
 
 // /sitemap.xml, for search engines
 export default async function sitemap() {

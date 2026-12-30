@@ -398,6 +398,9 @@ const Account = () => {
             <Link className="cv-btn cv-btn--primary" href="/admin/messages">{t('contact.admin.read')}</Link>
           </Section>
         )}
+        <Section id="automations" title={t('automations.title')} text={t('automations.text')}>
+          <Link className="cv-btn cv-btn--primary" href="/automations">{t('automations.list.title')}</Link>
+        </Section>
         <Section id="saved" title={t('account.saved.title')} text={t('account.saved.note')}>
           <SavedWork onCountsChange={setCount} />
         </Section>

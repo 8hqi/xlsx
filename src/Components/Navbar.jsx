@@ -24,12 +24,15 @@ const MORE = [
   ['/combine', 'nav.combine'],
   ['/compare', 'nav.compare'],
   ['/api-to-excel', 'nav.apiToExcel'],
+  ['/mcp', 'nav.mcp'],
+  ['/excel-to-mcp', 'nav.excelToMcp'],
+  ['/mcp-server', 'nav.mcpServer'],
   ['/visualizer', 'nav.visualizer'],
   ['/blog', 'nav.blog'],
 ]
 
 // app pages drawn on the periwinkle field (field.css)
-const FIELD_PAGES = ['/excel-to-json', '/json-structure', '/test-api', '/visualizer', '/combine', '/compare', '/api-to-excel', '/fake-data', '/account']
+const FIELD_PAGES = ['/excel-to-json', '/json-structure', '/test-api', '/visualizer', '/combine', '/compare', '/api-to-excel', '/mcp', '/excel-to-mcp', '/mcp-server', '/fake-data', '/account', '/automations']
 
 // on narrow screens (Navbar.css) this menu holds the main links too, and is called "Menu"
 const MoreTools = ({ pathname, children }) => {
@@ -96,6 +99,7 @@ const Navbar = ({ username, onField: field = false }) => {
           <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{t(key)}</Link>
         ))}
         <MoreTools pathname={pathname}>
+          {username && <Link href='/automations' aria-current={pathname === '/automations' ? 'page' : undefined}>{t('nav.automations')}</Link>}
           <InstallApp />
           {/* on phones, where the header has no room for it */}
           <span className='app-nav__menu-account'>

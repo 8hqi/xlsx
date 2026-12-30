@@ -2,7 +2,7 @@ import { GET } from "./route";
 import { prisma } from "@/lib/prisma";
 import { fetchGoogleProfile, openCookie } from "@/lib/google";
 
-jest.mock("@/lib/prisma", () => ({ prisma: { user: { findUnique: jest.fn(), create: jest.fn() } } }));
+jest.mock("@/lib/prisma", () => ({ prisma: { user: { findUnique: jest.fn(), create: jest.fn(), update: jest.fn() } } }));
 jest.mock("@/lib/session", () => ({
 	createToken: async (user) => `session-of-${user.id}`,
 	verifyToken: async () => ({ exp: Math.floor(Date.now() / 1000) + 3600 }),
@@ -35,18 +35,27 @@ beforeEach(() => {
 	openCookie.mockResolvedValue({ state: "s", next: "/test-api" });
 	fetchGoogleProfile.mockResolvedValue(profile);
 	prisma.user.create.mockImplementation(async ({ data }) => ({ id: 9, ...data }));
+	prisma.user.update.mockImplementation(async ({ where, data }) => ({ ...where, ...data }));
 	accounts();
 });
 
 test("creates the account the first time and goes back to the page", async () => {
 	expect(await call("state=s&code=c")).toMatchObject({ path: "/test-api", session: "session-of-9" });
-	expect(prisma.user.create).toHaveBeenCalledWith({ data: { username: "Amina", email: profile.email, googleId: "g-1" } });
+	expect(prisma.user.create).toHaveBeenCalledWith({ data: { username: "Amina", email: profile.email, googleId: "g-1", confirmedEmail: profile.email } });
+	expect(prisma.user.update).not.toHaveBeenCalled();
+});
+
+test("an account made before addresses were confirmed gets its address confirmed", async () => {
+	accounts({ id: 4, email: profile.email, googleId: "g-1", password: null, confirmedEmail: null });
+	expect(await call("state=s&code=c")).toMatchObject({ path: "/test-api", session: "session-of-4" });
+	expect(prisma.user.update).toHaveBeenCalledWith({ where: { id: 4 }, data: { confirmedEmail: profile.email } });
 });
 
 test("finds the account by its Google id, even after its email changed", async () => {
 	accounts({ id: 4, email: "other@example.com", googleId: "g-1", password: null });
 	expect(await call("state=s&code=c")).toMatchObject({ path: "/test-api", session: "session-of-4" });
 	expect(prisma.user.create).not.toHaveBeenCalled();
+	expect(prisma.user.update).not.toHaveBeenCalled(); // Google says nothing about the new address
 });
 
 test("an account with a password is not opened by its email alone", async () => {

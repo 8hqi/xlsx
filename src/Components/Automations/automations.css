@@ -1,0 +1,189 @@
+/* Automatic updates. The fields come from api-tester.css and api-to-excel.css, the panels from converter.css. */
+
+.cv.au {
+	max-width: 64rem;
+}
+
+.au-panel {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.au-panel p,
+.au-panel .cv-banner {
+	margin: 0;
+}
+
+.au-panel [role="status"]:empty,
+.au > [role]:empty {
+	display: none;
+}
+
+.au .cv-banner p + p {
+	margin-top: 0.375rem;
+}
+
+.au-panel > .cv-btn,
+.au-start .cv-btn,
+.au-sign > .cv-btn {
+	justify-self: start;
+}
+
+/* focused by the page, to tell where one is: nothing to press there */
+.au [tabindex="-1"]:focus {
+	outline: none;
+}
+
+.au-start,
+.au-sign,
+.au-access,
+.au-form {
+	display: grid;
+	gap: 0.875rem;
+	min-width: 0;
+}
+
+.au-ok {
+	font-size: 0.9375rem;
+	color: #0b5c40;
+}
+
+.au-said {
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ list */
+
+.au-list {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.au-item {
+	display: grid;
+	gap: 0.875rem;
+	padding: 1rem;
+	background: #f6f7ff;
+	border-radius: 0.75rem;
+}
+
+.au-item__text {
+	display: grid;
+	gap: 0.25rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.cv .au-item__name,
+.cv .au-form__title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.125rem;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.au-item__meta {
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+}
+
+/* "lundi et mardi à 8:00" */
+.au-when::first-letter {
+	text-transform: uppercase;
+}
+
+.au-state {
+	font-weight: 600;
+}
+
+.au-state.is-on {
+	color: var(--cobalt-deep);
+}
+
+.au-state.is-error,
+.au-last.is-error {
+	color: var(--danger);
+}
+
+.au-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.au-item__ask {
+	flex-basis: 100%;
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ form */
+
+.au-form {
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--cell-line);
+}
+
+.au-days,
+.au-access {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.au-days {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.cv .au-legend {
+	float: none;
+	margin: 0 0 0.375rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.au-day {
+	position: relative;
+	margin: 0;
+	cursor: pointer;
+}
+
+.au-day span {
+	display: grid;
+	place-items: center;
+	min-width: 3rem;
+	min-height: 2.5rem;
+	padding: 0 0.625rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--ink-soft);
+	background: #ffffff;
+	border: 2px solid #dbe2ff;
+	border-radius: 0.625rem;
+}
+
+.au-day input:checked + span {
+	color: #ffffff;
+	background: var(--cobalt);
+	border-color: var(--cobalt);
+}
+
+.au-day input:focus-visible + span {
+	outline: 3px solid var(--cobalt-deep);
+	outline-offset: 2px;
+}
+
+.au-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+}

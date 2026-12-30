@@ -1,0 +1,177 @@
+/* Joining another source (Join.jsx). The rest comes from mcp.css and dbload.css. */
+
+.jn-panel,
+.jn-reader,
+.jn-setup,
+.jn-group,
+.jn-report {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.875rem;
+	min-width: 0;
+}
+
+.jn-panel {
+	padding: 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+
+.jn-panel:focus {
+	outline: 0;
+}
+
+.jn-panel:focus-visible {
+	outline: 2px solid var(--cobalt);
+	outline-offset: 1px;
+}
+
+.jn-panel .cv-banner {
+	margin: 0;
+}
+
+.jn-setup {
+	padding-top: 1rem;
+	border-top: 1px solid var(--cell-line);
+}
+
+.jn-narrow {
+	max-width: 44rem;
+}
+
+.jn-group {
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.jn-group legend {
+	float: none;
+	margin: 0 0 0.25rem;
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.jn-said:empty {
+	display: none;
+}
+
+.jn-report {
+	gap: 0.25rem;
+	padding: 0.75rem;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+	background: #eef1ff;
+	border-radius: 0.625rem;
+}
+
+.jn-good {
+	font-weight: 700;
+}
+
+.jn-examples {
+	color: var(--ink-soft);
+}
+
+.jn-check {
+	display: flex;
+	gap: 0.625rem;
+	align-items: flex-start;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.jn-check bdi,
+.jn-check span {
+	min-width: 0;
+}
+
+.jn-check input {
+	flex: none;
+	margin-top: 0.1875rem;
+	accent-color: var(--cobalt);
+}
+
+.jn-columns,
+.jn-list {
+	display: grid;
+	gap: 0.375rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.jn-columns {
+	max-width: 44rem;
+	max-height: 22rem;
+	padding: 3px;
+	overflow-y: auto;
+}
+
+.jn-columns li {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.25rem 1rem;
+	align-items: center;
+	min-height: 2.25rem;
+}
+
+.jn-name {
+	display: grid;
+	gap: 0.125rem;
+}
+
+.cv .jn-name .cv-input {
+	width: 100%;
+}
+
+.jn-list li {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.jn-list__text {
+	display: grid;
+	min-width: 0;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.jn-list__text span {
+	font-size: 0.8125rem;
+	color: var(--muted);
+}
+
+.jn-list .cv-btn {
+	flex: none;
+}
+
+@media (max-width: 520px) {
+	.jn-panel {
+		padding: 0.75rem;
+	}
+
+	.jn-columns li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.jn-name {
+		padding-inline-start: 1.625rem;
+	}
+}
+
+/* the connection is made for the blue page: on the white panel its edges would not show */
+.mc .jn-panel .ax-line,
+.mc .jn-panel .cv-panel.ax-options {
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	box-shadow: none;
+}

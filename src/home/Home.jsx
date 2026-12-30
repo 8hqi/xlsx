@@ -19,6 +19,9 @@ const FILE_TOOLS = [
   ['/combine', 'nav.combine'],
   ['/compare', 'nav.compare'],
   ['/api-to-excel', 'nav.apiToExcel'],
+  ['/mcp', 'nav.mcp'],
+  ['/excel-to-mcp', 'nav.excelToMcp'],
+  ['/mcp-server', 'nav.mcpServer'],
 ]
 const DATA_TOOLS = [
   ['/fake-data', 'nav.fakeData'],

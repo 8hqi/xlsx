@@ -24,19 +24,49 @@ import { convertValue } from "./converter";
 export { COLUMN_TYPES };
 export const SOURCE_KINDS = ["field", "parent", "root", "index", "row", "parentRow", "const", "none"];
 
+// the types are told by the first items; a field that only comes later is typed by all the others
 const SAMPLE = 500;
 let counter = 0;
 const uid = (prefix) => `${prefix}${Date.now().toString(36)}${(counter++).toString(36)}`;
 
 export const splitPath = (path) => (path ? String(path).split(".") : []);
 
+/** The value at a path. A dot may also be part of a name: { "a.b": 1 } and { a: { b: 1 } } both have "a.b". */
 export function getPath(value, path) {
-	let v = value;
-	for (const key of splitPath(path)) {
-		if (!isPlainObject(v)) return undefined;
-		v = v[key];
+	if (!path) return value;
+	if (!isPlainObject(value)) return undefined;
+	const text = String(path);
+	if (Object.hasOwn(value, text)) return value[text];
+	for (let at = text.lastIndexOf("."); at > 0; at = text.lastIndexOf(".", at - 1)) {
+		const key = text.slice(0, at);
+		const found = Object.hasOwn(value, key) ? getPath(value[key], text.slice(at + 1)) : undefined;
+		if (found !== undefined) return found;
 	}
-	return v;
+	return undefined;
+}
+
+/** The names a path goes through in the items, which may have dots themselves; cut at each dot when it is in none of them. */
+export function namesOf(items, path) {
+	const parts = splitPath(path);
+	if (parts.length < 2) return parts;
+	const search = (value, from) => {
+		if (from === parts.length) return [];
+		if (Array.isArray(value)) {
+			for (const element of value) {
+				const found = search(element, from);
+				if (found) return found;
+			}
+			return null;
+		}
+		if (!isPlainObject(value)) return null;
+		for (let to = parts.length; to > from; to--) {
+			const key = parts.slice(from, to).join(".");
+			const rest = Object.hasOwn(value, key) ? search(value[key], to) : null;
+			if (rest) return [key, ...rest];
+		}
+		return null;
+	};
+	return search(items, 0) ?? parts;
 }
 
 /** "first_name", "firstName", "First Name" -> "firstname" (to match names loosely) */
@@ -52,7 +82,7 @@ export const looseName = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "
  */
 export function expandRows(items, rowsFrom) {
 	let level = items.map((item, i) => ({ value: item, base: item, root: item, parent: null, index: i + 1, row: i + 1 }));
-	for (const segment of splitPath(rowsFrom)) {
+	for (const segment of namesOf(items, rowsFrom)) {
 		const next = [];
 		let row = 0;
 		for (const ctx of level) {
@@ -83,14 +113,15 @@ export function listPaths(items) {
 			}
 		}
 	};
-	items.slice(0, SAMPLE).forEach((item) => visit(item, "", 0));
+	items.forEach((item) => visit(item, "", 0));
 	return [...found].sort();
 }
 
 /** Values that a column can read in the rows of `rowsFrom`: paths of the elements (objects are walked into). */
 export function fieldPaths(items, rowsFrom) {
 	const paths = new Map(); // path -> generic type
-	const add = (path, v) => paths.set(path, mergeTypes(paths.get(path), inferValueType(v)));
+	let known = new Set();
+	const add = (path, v) => { if (!known.has(path)) paths.set(path, mergeTypes(paths.get(path), inferValueType(v))) };
 	const visit = (value, prefix) => {
 		if (isPlainObject(value)) {
 			for (const [key, v] of Object.entries(value)) {
@@ -103,15 +134,21 @@ export function fieldPaths(items, rowsFrom) {
 		} else if (!prefix) add("", value);
 	};
 	expandRows(items.slice(0, SAMPLE), rowsFrom).forEach((ctx) => visit(ctx.value, ""));
+	known = new Set([...paths].flatMap(([path, type]) => (type ? [path] : [])));
+	if (items.length > SAMPLE) expandRows(items.slice(SAMPLE), rowsFrom).forEach((ctx) => visit(ctx.value, ""));
 	return [...paths].map(([path, type]) => ({ path, type: type ?? "string" }));
 }
 
 // value types of the columns, applied to every value
 const CONVERSIONS = { integer: "integer", bigint: "integer", float: "number", decimal: "number", boolean: "boolean", date: "date", string: "text", text: "text" };
 
+const NUMBERS = new Set(["integer", "bigint", "float", "decimal"]);
+
 /** A value converted for a column; ok is false when it could not be (it becomes null). */
 export function columnValue(raw, type) {
 	if (raw === undefined || raw === null) return { value: null, ok: true };
+	// a number would lose the last digits: the text is kept
+	if (NUMBERS.has(type) && typeof raw === "string" && /^\s*-?\d{16,}\s*$/.test(raw) && !Number.isSafeInteger(Number(raw))) return { value: raw.trim(), ok: true };
 	if (type === "json") return { value: raw, ok: true };
 	if (type === "datetime") {
 		if (raw instanceof Date) return { value: raw.toISOString(), ok: true };
@@ -168,7 +205,6 @@ const typeFor = (type, maxLength) => {
  * Document targets (flatten: false): one collection, documents kept as they are.
  */
 export function autoMapping(items, { rootName = "data", flatten = true } = {}) {
-	const sample = items.slice(0, SAMPLE);
 	const tables = [];
 	const usedTables = new Set();
 	const tableName = (base) => {
@@ -180,25 +216,35 @@ export function autoMapping(items, { rootName = "data", flatten = true } = {}) {
 
 	if (!flatten) {
 		const types = new Map();
-		sample.forEach((item) => Object.entries(item ?? {}).forEach(([k, v]) => types.set(k, mergeTypes(types.get(k), inferValueType(v)))));
+		let known = new Set();
+		items.forEach((item, i) => {
+			if (i === SAMPLE) known = new Set([...types].flatMap(([k, type]) => (type ? [k] : [])));
+			Object.entries(item ?? {}).forEach(([k, v]) => { if (!known.has(k)) types.set(k, mergeTypes(types.get(k), inferValueType(v))) });
+		});
 		const columns = [...types].map(([key, type]) => ({
 			id: uid("c"), name: key, type: type ?? "string", key: key === "_id" || key === "id", source: { kind: "field", path: key },
 		}));
 		return { tables: [{ id: uid("t"), name: tableName(rootName), rowsFrom: "", columns }] };
 	}
 
-	// rowsFrom: list path from the top; parent: { name, keyPath | null } of the table holding the list
-	const addTable = (name, rowsFrom, elements, parent) => {
+	// rowsFrom: list path from the top; sampled: how many of the elements tell the types;
+	// parent: { name, keyPath | null } of the table holding the list
+	const addTable = (name, rowsFrom, elements, sampled, parent) => {
 		const stats = new Map(); // path -> { type, max }
-		const lists = new Map(); // path -> elements
+		const lists = new Map(); // path -> { elements, sampled }
+		let known = new Set();
+		let late = false;
 		const visit = (value, prefix) => {
 			for (const [key, v] of Object.entries(value)) {
 				const path = prefix ? `${prefix}.${key}` : key;
 				if (isPlainObject(v)) visit(v, path);
 				else if (Array.isArray(v) && v.some(isPlainObject)) {
-					if (!lists.has(path)) lists.set(path, []);
-					lists.get(path).push(...v.filter(isPlainObject));
-				} else {
+					if (!lists.has(path)) lists.set(path, { elements: [], sampled: 0 });
+					const list = lists.get(path);
+					const isNew = list.sampled === list.elements.length;
+					for (const e of v) if (isPlainObject(e)) list.elements.push(e);
+					if (!late || (isNew && list.sampled < SAMPLE)) list.sampled = list.elements.length;
+				} else if (!known.has(path)) {
 					const s = stats.get(path) ?? { type: null, max: 0 };
 					s.type = mergeTypes(s.type, Array.isArray(v) ? "json" : inferValueType(v));
 					if (typeof v === "string") s.max = Math.max(s.max, v.length);
@@ -207,7 +253,13 @@ export function autoMapping(items, { rootName = "data", flatten = true } = {}) {
 			}
 		};
 		const primitives = elements.filter((e) => !isPlainObject(e));
-		elements.filter(isPlainObject).forEach((e) => visit(e, ""));
+		elements.forEach((e, i) => {
+			if (i === sampled) {
+				late = true;
+				known = new Set([...stats].flatMap(([path, s]) => (s.type ? [path] : [])));
+			}
+			if (isPlainObject(e)) visit(e, "");
+		});
 
 		const usedCols = new Set();
 		const colName = (base) => {
@@ -250,11 +302,11 @@ export function autoMapping(items, { rootName = "data", flatten = true } = {}) {
 		};
 		for (const [path, children] of lists) {
 			const childFrom = rowsFrom ? `${rowsFrom}.${path}` : path;
-			addTable(tableName(`${name}_${path.split(".").pop()}`), childFrom, children, me);
+			addTable(tableName(`${name}_${path.split(".").pop()}`), childFrom, children.elements, children.sampled, me);
 		}
 	};
 
-	addTable(tableName(rootName), "", sample, null);
+	addTable(tableName(rootName), "", items, SAMPLE, null);
 	return { tables };
 }
 

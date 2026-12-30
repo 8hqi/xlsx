@@ -7,7 +7,7 @@ import { SignInLink } from '../SignedIn'
 // problems of a reply (fetchPages.js); the others mean there was no reply and have their texts in apiTester.failure
 const REPLY_CODES = ['redirect', 'truncated', 'notJson', 'noList', 'otherOrigin', 'badNextUrl', 'badCursor']
 const SENDING_CODES = [
-  'network', 'timeout', 'privateAddress', 'dnsFailed', 'unreachable', 'invalidUrl', 'invalidRequest', 'unauthorized', 'tooManyRequests',
+  'network', 'timeout', 'privateAddress', 'dnsFailed', 'unreachable', 'invalidUrl', 'invalidRequest', 'requestTooLarge', 'unauthorized', 'tooManyRequests',
 ]
 
 const statusKey = (status) => {

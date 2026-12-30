@@ -38,7 +38,11 @@ export async function GET(request) {
 				return response;
 			}
 			if (sameEmail) return backToLogin("googleEmailTaken");
-			user = await prisma.user.create({ data: { username: name, email, googleId } });
+			user = await prisma.user.create({ data: { username: name, email, googleId, confirmedEmail: email } });
+		}
+		// Google vouches for this address, as long as the account still uses it
+		if (user.email === email && user.confirmedEmail !== email) {
+			user = await prisma.user.update({ where: { id: user.id }, data: { confirmedEmail: email } });
 		}
 
 		const token = await createToken(user);

@@ -30,12 +30,12 @@ export const tableToSheet = ({ columns, rows }, name) => ({
 	headerRow: 0,
 });
 
-const csvCell = (v) => {
+export const csvCell = (v) => {
 	if (v === null || v === undefined) return "";
 	if (typeof v === "boolean") return v ? "TRUE" : "FALSE"; // as Excel writes them
 	let text = String(v);
 	// Excel runs a cell starting like this as a formula, even one that came from an API or a shared structure
-	if (typeof v === "string" && /^\s*([=@]|[-+].*[(|!])/.test(text)) text = `'${text}`;
+	if (typeof v === "string" && /^\s*([=@]|[-+][\s\S]*[(|!])/.test(text)) text = `'${text}`;
 	return /[",;\r\n\t]|^\s|\s$/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 

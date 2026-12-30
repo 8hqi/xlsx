@@ -61,7 +61,7 @@ export const useSharedStructure = (kind, validators = VALIDATORS) => {
  * State of the shared structure, shown until a file is opened.
  * onApply: only when a file is already open, to apply the structure to it.
  */
-export const SharedBanner = ({ shared, onApply, applyLabel }) => {
+export const SharedBanner = ({ shared, onApply, applyLabel, readyText }) => {
   const { t } = useTranslation()
   const { status, name, error, dismiss, retry } = shared
   if (status === 'none') return null
@@ -71,7 +71,7 @@ export const SharedBanner = ({ shared, onApply, applyLabel }) => {
       <span className="sh-banner__text">
         {status === 'loading' && t('share.loading')}
         {failed && t(`share.errors.${error}`)}
-        {status === 'ready' && t(onApply ? 'share.readyOpenFile' : 'share.ready', { name })}
+        {status === 'ready' && (readyText ?? t(onApply ? 'share.readyOpenFile' : 'share.ready', { name }))}
       </span>
       <span className="sh-banner__actions">
         {status === 'ready' && onApply && <button type="button" className="cv-btn cv-btn--small" onClick={onApply}>{applyLabel ?? t('share.applyNow')}</button>}

@@ -6,6 +6,9 @@ import ar from "./locales/ar.json";
 import { CASES, DATE_ORDERS, MASKS, STEP_TYPES } from "../utils/clean";
 import { CHECK_TYPES } from "../utils/checks";
 import { TEMPLATES } from "../utils/templates";
+import { MCP_CODES } from "../Components/Mcp/Failure";
+import { CATALOG, CATEGORIES } from "../utils/mcp/catalog";
+import { AUTOMATION_ERRORS } from "../utils/automationErrors";
 import { FIELD_TYPES, PRESET_IDS, REGION_IDS, TYPE_GROUPS } from "../utils/fakeData";
 
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
@@ -91,7 +94,7 @@ describe("translations", () => {
 		["googleFailed", "googleLink", "googleEmailTaken"].forEach((code) => used.add(`login.errors.${code}`));
 		["text", "noneText", "save", "add", "changed", "added"].forEach((key) => used.add(`account.password.${key}`));
 		["weak", "fair", "good", "strong"].forEach((level) => used.add(`login.strength.${level}`));
-		["network", "aborted", "timeout", "privateAddress", "dnsFailed", "unreachable", "invalidUrl", "invalidRequest", "tooManyRequests", "unauthorized"].forEach(
+		["network", "aborted", "timeout", "privateAddress", "dnsFailed", "unreachable", "invalidUrl", "invalidRequest", "requestTooLarge", "tooManyRequests", "unauthorized"].forEach(
 			(code) => used.add(`apiTester.batch.errors.${code}`)
 		);
 		["json", "graph", "tables"].forEach((tab) => used.add(`converter.preview.tabs.${tab}`));
@@ -121,7 +124,7 @@ describe("translations", () => {
 		["none", "bearer", "basic"].forEach((type) => used.add(`apiTester.auth.${type}`));
 		["array", "object", "value"].forEach((kind) => used.add(`apiTester.body.${kind}`));
 		["emptyUrl", "invalidUrl", "invalidBody"].forEach((code) => used.add(`apiTester.errors.${code}`));
-		["network", "aborted", "timeout", "privateAddress", "dnsFailed", "unreachable", "invalidUrl", "invalidRequest", "unauthorized", "tooManyRequests"].forEach(
+		["network", "aborted", "timeout", "privateAddress", "dnsFailed", "unreachable", "invalidUrl", "invalidRequest", "requestTooLarge", "unauthorized", "tooManyRequests"].forEach(
 			(code) => {
 				used.add(`apiTester.failure.${code}.title`);
 				used.add(`apiTester.failure.${code}.text`);
@@ -149,7 +152,59 @@ describe("translations", () => {
 		["title", "bold", "italic", "list", "numbers", "quote", "code", "link", "image"].forEach((tool) => used.add(`blog.editor.tools.${tool}`));
 		["fields", "changed", "signedOut", "forbidden", "notFound", "failed", "tooLarge", "notImage", "upload"].forEach((code) => used.add(`blog.editor.errors.${code}`));
 		["required", "tooLong", "invalid", "taken"].forEach((code) => used.add(`blog.editor.fieldErrors.${code}`));
-		used.add("mappings.help.fake");
+		used.add("mappings.help.fake").add("mappings.help.table");
+		// catalogue of MCP servers
+		CATEGORIES.forEach((category) => used.add(`mcp.catalog.categories.${category}`));
+		CATALOG.forEach(({ service, region }) => {
+			used.add(`mcp.catalog.about.${service}`);
+			if (region) used.add(`mcp.catalog.region.${region}`);
+		});
+		["none", "oauth", "key", "ownApp"].forEach((need) => used.add(`mcp.catalog.needs.${need}`));
+		// MCP servers
+		MCP_CODES.forEach((code) => used.add(`mcp.failure.${code}.title`).add(`mcp.failure.${code}.text`));
+		["connect", "signIn", "run", "pages"].forEach((what) => used.add(`mcp.busy.${what}`));
+		["server", "data", "place", "structure"].forEach((step) => used.add(`mcp.empty.${step}`));
+		["true", "false", "errors.required", "errors.number", "errors.integer", "errors.json"].forEach((key) => used.add(`mcp.args.${key}`));
+		["file", "sqlite", "script"].forEach((kind) => used.add(`mcp.dest.${kind}`).add(`mcp.dest.${kind}Hint`));
+		["pick.file", "pick.sqlite", "make.file", "make.sqlite", "formats.xlsx", "formats.csv", "formats.json", "formats.jsonl", "modes.append", "modes.new", "modes.replace"].forEach((key) => used.add(`mcp.dest.${key}`));
+		["append", "new", "replace", "newFile", "create", "insert", "upsert", "skip"].forEach((action) => used.add(`mcp.write.actions.${action}`));
+		["noTarget", "empty", "blank", "repeated", "tableName", "noSource", "noKey"].forEach((code) => used.add(`mcp.write.problems.${code}`));
+		["format", "unreadable", "noList", "longNumbers", "noSheet", "layout", "excelRows", "changed", "notSqlite", "wal", "tableTaken", "tableGone", "sql", "denied", "locked", "full", "gone", "library", "changedSince", "noColumns", "failed"].forEach(
+			(code) => used.add(`mcp.write.errors.${code}`)
+		);
+		// MCP: join another source
+		["same", "other", "file"].forEach((from) => used.add(`mcp.join.from.${from}`).add(`mcp.join.from.${from}Hint`));
+		["several.first", "several.rows", "several.list", "names.blank", "names.taken", "over.rows", "over.list"].forEach((key) => used.add(`mcp.join.${key}`));
+		// saved MCP recipes
+		["steps.open", "steps.choose", "notes.sheetGone", "notes.tableNew", "notes.kindGone", "notes.partial", "notes.partialReplace", "errors.save", "errors.tooLarge", "errors.tooMany"].forEach((key) => used.add(`mcp.recipes.${key}`));
+		["toolGone", "argsGone", "argsRefused", "listGone", "damaged"].forEach((code) => used.add(`mcp.recipes.problems.${code}`));
+		["joined", "secretUrl", "secretValue", "noTarget", "invalid"].forEach((code) => used.add(`mcp.recipes.obstacles.${code}`));
+		// MCP: preview of the changes
+		["added", "changed", "removed", "unchanged", "left", "repeated", "refused", "refusedTable"].forEach((key) => used.add(`mcp.preview.${key}`));
+		["all", "added", "changed", "removed"].forEach((kind) => used.add(`mcp.preview.show.${kind}`));
+		["added", "changed", "removed"].forEach((kind) => used.add(`mcp.preview.tags.${kind}`));
+		// the site as an MCP server
+		["excel_to_json", "json_to_excel", "compare_tables", "fake_data", "sql_script"].forEach(
+			(name) => ["title", "text", "ask"].forEach((part) => used.add(`mcpServer.tools.${name}.${part}`))
+		);
+		// Excel to MCP
+		["server", "file", "match", "try"].forEach((step) => used.add(`excelToMcp.empty.${step}`));
+		["badJson", "noList", "longNumbers"].forEach((code) => used.add(`excelToMcp.file.errors.${code}`));
+		["comma", "semicolon", "line", "bar", "json"].forEach((separator) => used.add(`excelToMcp.separators.${separator}`));
+		["text", "number", "integer", "boolean", "choice", "list", "object", "any"].forEach((kind) => used.add(`excelToMcp.kinds.${kind}`));
+		["required", "empty", "number", "integer", "boolean", "choice", "ambiguous", "tooLong", "list", "object"].forEach((code) => used.add(`excelToMcp.problems.${code}`));
+		["noRow", "nothing", "left", "already"].forEach((why) => used.add(`excelToMcp.try.${why}`));
+		["stopped", "failures", "slowDown"].forEach((why) => used.add(`excelToMcp.stopped.${why}`));
+		["said", "status", "inputRequired", "server", "unreadable", "lost"].forEach((reason) => used.add(`excelToMcp.reasons.${reason}`));
+		["all", "done", "refused", "uncertain", "left", "waiting"].forEach((status) => used.add(`excelToMcp.status.${status}`));
+		// online destinations
+		["google", "postgres"].forEach((kind) => used.add(`mcp.dest.${kind}`).add(`mcp.dest.${kind}Hint`));
+		["cancelled", "scope", "signIn", "network", "tooManyRequests", "expired", "apiOff", "refused", "gone", "google", "busy", "unsure", "unsureCreate", "changed", "sheetFull", "layout",
+			"privateAddress", "dnsFailed", "unreachable", "noTls", "certificate", "login", "noDatabase", "timeout", "lost", "tooOld", "sql", "tableTaken", "tableGone", "tableBusy", "unknown",
+			"invalidData", "nameTooLong", "tooManyRows", "tooLarge", "unauthorized", "noTables", "failed"].forEach((code) => used.add(`mcp.online.errors.${code}`));
+		["host", "port", "database", "user", "password", "ca"].forEach((field) => used.add(`mcp.online.fields.${field}`).add(`mcp.online.pg.${field}`));
+		["verify", "ca", "none"].forEach((s) => used.add(`mcp.online.pg.securities.${s}`).add(`mcp.online.pg.securityHints.${s}`));
+		["google.modes.append", "google.modes.replace", "google.continue", "google.signInWrite", "google.half", "google.halfReplaced", "sent", "pg.urlHint", "pg.notUrl"].forEach((key) => used.add(`mcp.online.${key}`));
 		// fake data
 		FIELD_TYPES.forEach((type) => used.add(`fakeData.types.${type}`));
 		Object.keys(TYPE_GROUPS).forEach((group) => used.add(`fakeData.groups.${group}`));
@@ -158,6 +213,14 @@ describe("translations", () => {
 		["min", "max", "from", "to", "prefix", "start", "pattern", "values", "value", "empty"].forEach((option) => used.add(`fakeData.options.${option}`));
 		["key", "duplicate", "conflict", "empty", "number", "range", "date", "start", "pattern", "values"].forEach((code) => used.add(`fakeData.errors.${code}`));
 		["excelRows", "failed"].forEach((code) => used.add(`fakeData.result.${code}`));
+		// automatic updates
+		AUTOMATION_ERRORS.forEach((code) => used.add(`automations.errors.${code}`));
+		["invalidData", "invalidAccess", "noRecipe", "tooMany", "tooManyAttempts", "notAvailable", "notFound", "running", "notConfirmed", "mailFailed"].forEach(
+			(code) => used.add(`automations.problems.${code}`)
+		);
+		["keep", "none", "key", "header", "signIn"].forEach((type) => used.add(`automations.access.${type}`));
+		["stop", "stopped", "confirm", "confirmed", "invalid", "busy"].forEach((page) => used.add(`automations.links.${page}.title`).add(`automations.links.${page}.text`));
+		["stop", "confirm"].forEach((page) => used.add(`automations.links.${page}.button`));
 		// API to Excel
 		["none", "page", "offset", "cursor", "link"].forEach((type) => used.add(`apiToExcel.paging.types.${type}`).add(`apiToExcel.paging.help.${type}`));
 		["param", "start", "path", "maxPages"].forEach((code) => used.add(`apiToExcel.errors.${code}`));

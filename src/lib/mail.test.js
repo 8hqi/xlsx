@@ -1,5 +1,5 @@
 import { createTransport } from "nodemailer";
-import { contactEmail, notifyContact } from "./mail";
+import { contactEmail, notifyContact, sendToUser } from "./mail";
 
 jest.mock("nodemailer", () => ({ createTransport: jest.fn() }));
 
@@ -42,4 +42,15 @@ test("a mail server that is down throws nothing, and a flood is stopped", async 
 	for (let i = 0; i < 40; i++) await notifyContact(message, env);
 	expect(await notifyContact(message, env)).toBe(false);
 	expect(sendMail.mock.calls.length).toBeLessThanOrEqual(30);
+});
+
+test("an e-mail to a user goes to one address, and a failure says nothing of the mail account", async () => {
+	await sendToUser({ to: "a@example.com, b@example.com", subject: "Hi\r\nBcc: c@example.com", text: "x" }, env);
+	expect(sendMail.mock.calls[0][0]).toMatchObject({
+		from: "bot@example.com", to: { name: "", address: "a@example.com, b@example.com" }, subject: "Hi Bcc: c@example.com", disableFileAccess: true, disableUrlAccess: true,
+	});
+	const log = jest.spyOn(console, "error").mockImplementation(() => {});
+	sendMail.mockRejectedValueOnce(new Error("535 bot@example.com refused"));
+	await expect(sendToUser({ to: "a@example.com", subject: "x", text: "x" }, env)).rejects.toMatchObject({ code: "mailFailed", message: "mailFailed" });
+	log.mockRestore();
 });

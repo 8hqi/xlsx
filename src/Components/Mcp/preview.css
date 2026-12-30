@@ -1,0 +1,158 @@
+/* What a writing will change, above its button. */
+
+.mc-plan,
+.mc-plan__head {
+	display: grid;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.cv .mc-plan__title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.mc-plan__head p {
+	margin: 0;
+}
+
+.mc-plan__counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mc-plan__counts li,
+.mc-plan__tag {
+	font-weight: 600;
+	color: var(--ink-soft);
+	background: #eef0f7;
+	border-radius: 0.5rem;
+}
+
+.mc-plan__counts li {
+	padding: 0.375rem 0.75rem;
+	font-size: 0.875rem;
+}
+
+.mc-plan__tag {
+	display: inline-block;
+	padding: 0 0.5rem;
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.mc-plan .is-added {
+	color: #0b5c40;
+	background: #e2f5ec;
+}
+
+.mc-plan .is-changed {
+	color: var(--cobalt-deep);
+	background: #eef1ff;
+}
+
+.mc-plan .is-removed {
+	color: #8f1d1d;
+	background: #fdeaea;
+}
+
+.mc-plan__counts:empty {
+	display: none;
+}
+
+.mc-plan__warning {
+	padding: 0.625rem 0.875rem;
+	font-size: 0.875rem;
+	color: #4a3000;
+	overflow-wrap: anywhere;
+	background: #fdf0d5;
+	border-radius: 0.625rem;
+}
+
+.mc-plan__filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.cv .mc-plan__filter .is-on {
+	color: var(--cobalt-deep);
+	background: #eef1ff;
+	border-color: var(--cobalt);
+}
+
+.mc-plan__scroll {
+	/* holds the texts for screen readers, which would widen the page */
+	position: relative;
+	max-height: 22rem;
+	overflow: auto;
+	border: 1px solid var(--cell-line);
+	border-radius: 0.625rem;
+}
+
+.mc-plan__scroll:focus-visible {
+	outline: 2px solid var(--cobalt);
+	outline-offset: 1px;
+}
+
+.mc-plan__table {
+	min-width: 100%;
+	font-size: 0.8125rem;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.mc-plan__table th,
+.mc-plan__table td {
+	min-width: 5rem;
+	max-width: 18rem;
+	padding: 0.4375rem 0.75rem;
+	overflow-wrap: break-word;
+	text-align: start;
+	vertical-align: top;
+	border-bottom: 1px solid var(--cell-line);
+}
+
+.mc-plan__table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.mc-plan__table th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	font-weight: 600;
+	background: var(--head);
+}
+
+.mc-plan__table th.is-key {
+	color: var(--cobalt-deep);
+	background: var(--key-bg);
+}
+
+/* struck through and underlined: not told by color only */
+.mc-plan__table del {
+	color: var(--danger);
+	text-decoration: line-through;
+}
+
+.mc-plan__table ins {
+	font-weight: 700;
+	color: #0b5c40;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.mc-plan__empty {
+	color: var(--muted);
+}
+
+.mc-plan__table del .mc-plan__empty,
+.mc-plan__table ins .mc-plan__empty {
+	color: inherit;
+}

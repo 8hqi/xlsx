@@ -170,9 +170,9 @@ test("replace steps cannot fill the memory", () => {
 });
 
 test("a CSV cell never starts a formula, and other values are untouched", () => {
-	const values = ["=1+1", "@SUM(A1)", "-2+3+cmd|' /C calc'!A0", "+212 6 12", "-5", "- note", "a=b"];
+	const values = ["=1+1", "@SUM(A1)", "-2+3+cmd|' /C calc'!A0", "+212 6 12", "-5", "- note", "a=b", "+\nHYPERLINK(1)"];
 	const lines = tableToCsv({ columns: makeColumns(["=x"]), rows: values.map((v) => [v]) }).trim().split("\r\n");
-	expect(lines).toEqual(["'=x", "'=1+1", "'@SUM(A1)", "'-2+3+cmd|' /C calc'!A0", "+212 6 12", "-5", "- note", "a=b"]);
+	expect(lines).toEqual(["'=x", "'=1+1", "'@SUM(A1)", "'-2+3+cmd|' /C calc'!A0", "+212 6 12", "-5", "- note", "a=b", "\"'+\nHYPERLINK(1)\""]);
 });
 
 const splitOf = (column, into) => ({ ...newStep("split", [column]), separator: " ", into });
