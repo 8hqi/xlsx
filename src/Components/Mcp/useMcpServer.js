@@ -133,6 +133,10 @@ export function useMcpServer({ storageKey, onDrop = () => {} }) {
       return next
     } catch (e) {
       client.close()
+      // no answer the browser may read (often CORS): the MCP Data Kit server tries once, and keeps the choice
+      if (!signal.aborted && sentVia === 'browser' && signedIn && ['network', 'sessionHidden'].includes(e.code)) {
+        return connect('server', { justSignedIn, address: url })
+      }
       if (!signal.aborted) setFailure({ error: e, step: 'connect', url })
       return null
     } finally {

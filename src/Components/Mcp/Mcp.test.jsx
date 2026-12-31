@@ -14,7 +14,8 @@ jest.mock('../../utils/pickFile', () => ({
   readAgain: jest.fn(async ({ bytes }) => bytes), saveBytes: jest.fn(async () => {}), loadSqlite: jest.fn(),
 }))
 jest.mock('../Converter/MappingsMenu', () => () => null)
-jest.mock('../SignedIn', () => ({ useSignedIn: () => false, SignInLink: () => null }))
+let mockSignedIn = false
+jest.mock('../SignedIn', () => ({ useSignedIn: () => mockSignedIn, SignInLink: () => null }))
 Object.assign(globalThis, { TextDecoder, TextEncoder })
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -48,6 +49,7 @@ const connect = async () => {
 
 beforeEach(async () => {
   jest.clearAllMocks()
+  mockSignedIn = false
   sessionStorage.clear()
   globalThis.CSS ??= { escape: (s) => s }
   sendMessage.mockImplementation(async ({ message }) => ({
@@ -91,4 +93,29 @@ test('a new file', async () => {
   await click('mcp.dest.make.file')
   await write('mcp.write.actions.newFile')
   expect(box.textContent).toContain('mcp.write.downloaded list.xlsx')
+})
+
+test('a server the browser may not call is reached from the MCP Data Kit server, once signed in', async () => {
+  mockSignedIn = true
+  await act(async () => root.render(<Mcp />))
+  const answer = sendMessage.getMockImplementation()
+  sendMessage.mockImplementation(async (request) => {
+    if (request.via === 'browser') throw Object.assign(new Error('network'), { code: 'network' })
+    return answer(request)
+  })
+  sendMessage.mockClear()
+  await click('mcp.reconnect')
+  const vias = sendMessage.mock.calls.map(([{ via }]) => via)
+  expect(vias[0]).toBe('browser')
+  expect(vias.at(-1)).toBe('server')
+  expect(box.textContent).not.toContain('apiTester.failure.network')
+  expect(box.querySelector('.at-via .is-on').textContent).toBe('apiTester.via.server')
+})
+
+test('signed out, the failure offers to sign in instead', async () => {
+  sendMessage.mockImplementation(async () => { throw Object.assign(new Error('network'), { code: 'network' }) })
+  sendMessage.mockClear()
+  await click('mcp.reconnect')
+  expect(sendMessage.mock.calls.every(([{ via }]) => via === 'browser')).toBe(true)
+  expect(box.textContent).toContain('apiTester.failure.network')
 })
