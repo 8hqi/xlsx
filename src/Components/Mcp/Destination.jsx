@@ -28,6 +28,7 @@ const NEW_FILES = {
   csv: { 'text/csv': ['.csv'] },
   json: { 'application/json': ['.json'] },
   jsonl: { 'application/x-ndjson': ['.jsonl'] },
+  pdf: { 'application/pdf': ['.pdf'] },
 }
 const DB_ACCEPT = { 'application/vnd.sqlite3': ['.sqlite', '.sqlite3', '.db', '.db3'] }
 

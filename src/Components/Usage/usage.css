@@ -1,0 +1,65 @@
+/* What the AI costs, read by the admins */
+
+.cv .us-total {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 3rem;
+	margin: 0 0 1.25rem;
+	padding: 1.25rem;
+}
+
+.us-total dt {
+	color: var(--muted);
+}
+
+.us-total dd {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.cv .us-panel {
+	margin-bottom: 1.25rem;
+	padding: 1.25rem;
+}
+
+.cv .us-panel h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.us-scroll {
+	max-height: 32rem;
+	overflow: auto;
+}
+
+.us-table {
+	width: 100%;
+	font-size: 0.875rem;
+	border-collapse: collapse;
+}
+
+.us-table th,
+.us-table td {
+	padding: 0.5rem 0.75rem;
+	text-align: end;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	border-bottom: 1px solid var(--line);
+}
+
+.us-table th:first-child {
+	text-align: start;
+}
+
+.us-table thead th {
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.us-note {
+	max-width: 48rem;
+	color: var(--muted);
+}

@@ -6,9 +6,10 @@ import { valueAt } from '../../utils/fetchPages'
 import { cleanTable } from '../../utils/structure'
 import { buildArguments, detectToolPaging, resultData, rowSources } from '../../utils/mcp/extract'
 import { PAGE_DELAY, fieldsOf, runSource } from '../../utils/mcp/runSource'
-import { lostColumns, missingSources } from '../../utils/mcp/replay'
+import { lostColumns, missingSources, typed } from '../../utils/mcp/replay'
 import { SharedBanner, useSharedStructure } from '../Converter/SharedStructure'
 import Catalog from './Catalog'
+import Chat from './Chat'
 import Connection from './Connection'
 import Destination from './Destination'
 import Found from './Found'
@@ -86,6 +87,15 @@ const Mcp = () => {
   }
   const fields = useMemo(() => fieldsOf(source), [source])
 
+  /** The data of a result as the page keeps it, or null when there is none. */
+  const toRun = (from, given, args) => {
+    const { json, text } = resultData(given)
+    const sources = json === undefined ? [] : rowSources(json)
+    if (sources.length === 0) return { run: null, text }
+    const its = fieldsOf(from)
+    return { run: { id: ++runs, sources, source: sources[0], json, args, fields: its, first: given, paging: detectToolPaging({ json, fields: its, args, list: sources[0] }) }, text }
+  }
+
   const runOnce = async () => {
     const { args, errors: wrong } = buildArguments(fields, values)
     setErrors(wrong)
@@ -100,16 +110,33 @@ const Mcp = () => {
     try {
       const given = await mcp.call(source, args, controller.signal)
       if (controller.signal.aborted) return
-      const { json, text } = resultData(given)
-      const sources = json === undefined ? [] : rowSources(json)
-      if (sources.length === 0) fail({ error: { code: 'noData', text }, step: 'run' })
-      else setRun({ id: ++runs, sources, source: sources[0], json, args, fields, first: given, paging: detectToolPaging({ json, fields, args, list: sources[0] }) })
+      const { run: made, text } = toRun(source, given, args)
+      if (made) setRun(made)
+      else fail({ error: { code: 'noData', text }, step: 'run' })
     } catch (e) {
       if (!controller.signal.aborted) fail({ error: e, step: 'run' })
     } finally {
       finish(controller)
     }
   }
+
+  // what a tool gave in the chat takes the place of what is on the page. auto: nobody asked for it, so a mere
+  // "done" or the details of one item must not take the place of a list
+  const showChatResult = (from, args, given, { auto = false } = {}) => {
+    const { run: made } = toRun(from, given, args)
+    if (!made) return { rows: 0, morePages: false }
+    const { type, guess } = made.paging
+    const told = { rows: made.source.count, morePages: type === 'none' ? false : guess ? 'maybe' : true }
+    if (auto && made.source.single && run && !run.source.single) return told
+    recipe.cancel()
+    open(from)
+    setValues((all) => ({ ...all, ...Object.fromEntries(made.fields.filter((f) => args[f.name] !== undefined && args[f.name] !== null).map((f) => [f.name, typed(f, args[f.name]) ?? ''])) }))
+    setRun(made)
+    return told
+  }
+  const chooseFormat = (format) => setDestination((d) => ({
+    ...d, kind: 'file', format, online: null, restore: null, file: d.file && (d.file.format ?? d.file.info?.format) === format ? d.file : null,
+  }))
 
   const pickList = (list) => {
     recipe.cancel()
@@ -187,6 +214,7 @@ const Mcp = () => {
 
       {server && (
         <div className="cv-panel mc-steps">
+          <Chat key={server.url} mcp={mcp} onResult={showChatResult} onFormat={chooseFormat} />
           <section className="db-step" aria-labelledby="mc-step-2">
             <h2 className="db-step__title" id="mc-step-2"><span className="db-step__n">1</span>{t('mcp.steps.source')}</h2>
             <p className="db-step__text">{t('mcp.connected', { name: server.name })}</p>

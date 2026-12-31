@@ -8,6 +8,7 @@ import { CHECK_TYPES } from "../utils/checks";
 import { TEMPLATES } from "../utils/templates";
 import { MCP_CODES } from "../Components/Mcp/Failure";
 import { CATALOG, CATEGORIES } from "../utils/mcp/catalog";
+import { CHAT_ERRORS } from "../utils/ai/providers";
 import { AUTOMATION_ERRORS } from "../utils/automationErrors";
 import { FIELD_TYPES, PRESET_IDS, REGION_IDS, TYPE_GROUPS } from "../utils/fakeData";
 
@@ -162,16 +163,20 @@ describe("translations", () => {
 		["none", "oauth", "key", "ownApp"].forEach((need) => used.add(`mcp.catalog.needs.${need}`));
 		// MCP servers
 		MCP_CODES.forEach((code) => used.add(`mcp.failure.${code}.title`).add(`mcp.failure.${code}.text`));
-		["connect", "signIn", "run", "pages"].forEach((what) => used.add(`mcp.busy.${what}`));
+		["ask", "running", "failed", "refused"].forEach((state) => used.add(`mcp.chat.states.${state}`));
+		[...CHAT_ERRORS, "tooManySteps"].forEach((code) => used.add(`mcp.chat.errors.${code}`));
+		["askWrites", "askUnknown"].forEach((key) => used.add(`mcp.chat.${key}`));
+		["connect", "signIn", "run", "pages", "chat"].forEach((what) => used.add(`mcp.busy.${what}`));
 		["server", "data", "place", "structure"].forEach((step) => used.add(`mcp.empty.${step}`));
 		["true", "false", "errors.required", "errors.number", "errors.integer", "errors.json"].forEach((key) => used.add(`mcp.args.${key}`));
 		["file", "sqlite", "script"].forEach((kind) => used.add(`mcp.dest.${kind}`).add(`mcp.dest.${kind}Hint`));
-		["pick.file", "pick.sqlite", "make.file", "make.sqlite", "formats.xlsx", "formats.csv", "formats.json", "formats.jsonl", "modes.append", "modes.new", "modes.replace"].forEach((key) => used.add(`mcp.dest.${key}`));
+		["pick.file", "pick.sqlite", "make.file", "make.sqlite", "formats.xlsx", "formats.csv", "formats.json", "formats.jsonl", "formats.pdf", "modes.append", "modes.new", "modes.replace"].forEach((key) => used.add(`mcp.dest.${key}`));
 		["append", "new", "replace", "newFile", "create", "insert", "upsert", "skip"].forEach((action) => used.add(`mcp.write.actions.${action}`));
 		["noTarget", "empty", "blank", "repeated", "tableName", "noSource", "noKey"].forEach((code) => used.add(`mcp.write.problems.${code}`));
-		["format", "unreadable", "noList", "longNumbers", "noSheet", "layout", "excelRows", "changed", "notSqlite", "wal", "tableTaken", "tableGone", "sql", "denied", "locked", "full", "gone", "library", "changedSince", "noColumns", "failed"].forEach(
+		["format", "unreadable", "noList", "longNumbers", "noSheet", "layout", "excelRows", "changed", "notSqlite", "wal", "tableTaken", "tableGone", "sql", "denied", "locked", "full", "gone", "library", "changedSince", "noColumns", "pdfRows", "pdfLibrary", "failed"].forEach(
 			(code) => used.add(`mcp.write.errors.${code}`)
 		);
+		["input", "cacheRead", "cacheWrite", "output"].forEach((kind) => used.add(`aiUsage.${kind}`));
 		// MCP: join another source
 		["same", "other", "file"].forEach((from) => used.add(`mcp.join.from.${from}`).add(`mcp.join.from.${from}Hint`));
 		["several.first", "several.rows", "several.list", "names.blank", "names.taken", "over.rows", "over.list"].forEach((key) => used.add(`mcp.join.${key}`));

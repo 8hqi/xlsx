@@ -48,6 +48,10 @@ export const LIMITS = {
 	// automatic updates: connections to a server to check an access, runs asked for by hand, links to confirm an address
 	automationCheck: { limit: 20, windowMs: 15 * 60_000 },
 	automationRun: { limit: 5, windowMs: 60 * 60_000 },
+	// the chat of /mcp, paid by the site: per user, then for everyone together. A question takes a few requests
+	chat: { limit: 60, windowMs: 60 * 60_000 },
+	chatDay: { limit: 200, windowMs: 24 * 60 * 60_000 },
+	chatAll: { limit: 2000, windowMs: 24 * 60 * 60_000 },
 	confirmEmail: { limit: 5, windowMs: 24 * 60 * 60_000 },
 	automationLink: { limit: 60, windowMs: 60_000 },
 };

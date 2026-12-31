@@ -1,0 +1,68 @@
+/* The chat with an AI about the data of an MCP server. */
+
+.ch-log {
+	display: grid;
+	gap: 0.75rem;
+	max-height: 28rem;
+	padding: 1rem;
+	overflow-y: auto;
+	border: 1px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.ch-log p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ch-user,
+.ch-answer {
+	max-width: 42rem;
+	white-space: pre-wrap;
+}
+
+.ch-user {
+	justify-self: end;
+	padding: 0.5rem 0.75rem;
+	background: #eef1ff;
+	border-radius: 0.625rem;
+}
+
+.ch-tool {
+	display: grid;
+	gap: 0.5rem;
+	justify-items: start;
+	min-width: 0;
+	padding: 0.625rem 0.75rem;
+	font-size: 0.875rem;
+	border: 1px solid var(--line);
+	border-radius: 0.625rem;
+}
+
+.ch-tool.is-ask {
+	background: #fdf5e7;
+}
+
+.ch-tool details {
+	width: 100%;
+	min-width: 0;
+}
+
+.ch-tool__head span {
+	color: var(--muted);
+}
+
+.ch-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: flex-end;
+}
+
+.cv .ch-form textarea {
+	flex: 1 1 18rem;
+	height: auto;
+	min-height: 3.5rem;
+	padding: 0.5rem 0.75rem;
+	resize: vertical;
+}

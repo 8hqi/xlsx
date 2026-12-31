@@ -26,6 +26,7 @@ model User {
   messages    ContactMessage[]
   posts       Post[]
   automations Automation[]
+  aiUsage     AiUsage[]
 
   @@map("users")
 }
@@ -164,4 +165,41 @@ model Automation {
   @@index([userId])
   @@index([status, nextRunAt])
   @@map("automations")
+}
+
+// What one answer of the chat of /mcp cost. The prices are those of that moment, and are never changed afterwards
+model AiUsage {
+  id              Int       @id @default(autoincrement())
+  userId          Int?      @map("user_id") // null once the account is deleted: the money was spent all the same
+  provider        String // "openai", "claude" or "gemini"
+  model           String
+  day             DateTime  @db.Date // UTC, as the services count
+  // tokens: each one is counted in a single column
+  input           Int
+  cacheRead       Int       @map("cache_read")
+  cacheWrite      Int       @map("cache_write")
+  output          Int // reasoning included
+  // dollars for a million tokens, as applied (long prompts have their own prices); null when no price was known
+  priceInput      Decimal?  @map("price_input") @db.Decimal(14, 6)
+  priceCacheRead  Decimal?  @map("price_cache_read") @db.Decimal(14, 6)
+  priceCacheWrite Decimal?  @map("price_cache_write") @db.Decimal(14, 6)
+  priceOutput     Decimal?  @map("price_output") @db.Decimal(14, 6)
+  priceReadAt     DateTime? @map("price_read_at") // when models.dev gave them
+  cost            Decimal?  @db.Decimal(20, 12) // dollars
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([day])
+  @@index([userId])
+  @@map("ai_usage")
+}
+
+// The last prices read on models.dev, for when it can't be reached (src/lib/ai/prices.js). One row
+model AiPrices {
+  id     Int      @id @default(1)
+  prices Json // { [provider]: { [model]: cost } }
+  readAt DateTime @map("read_at")
+
+  @@map("ai_prices")
 }

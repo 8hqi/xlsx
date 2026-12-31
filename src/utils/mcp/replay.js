@@ -23,7 +23,7 @@ export function savedDestination({ kind, format, file, db, online: account, file
 		if (!file) return null;
 		// a file made for this data is kept the same as the data: adding the rows each time would repeat them
 		const mode = file.isNew ? "replace" : fileMode;
-		return { kind, mode, format, name: file.name, ...(file.info?.sheet && { sheet: file.info.sheet }) };
+		return { kind, mode, format: (file.isNew && file.format) || format, name: file.name, ...(file.info?.sheet && { sheet: file.info.sheet }) };
 	}
 	if (kind === "sqlite") {
 		if (!db) return null;
@@ -46,7 +46,7 @@ export function savedDestination({ kind, format, file, db, online: account, file
 export function restoredDestination(saved, online = []) {
 	const { kind, mode, format, target, createTables } = saved;
 	if (kind === "file") {
-		return { kind, file: null, ...(FILE_MODES.includes(mode) && { fileMode: mode }), ...(["xlsx", "csv", "json", "jsonl"].includes(format) && { format }) };
+		return { kind, file: null, ...(FILE_MODES.includes(mode) && { fileMode: mode }), ...(["xlsx", "csv", "json", "jsonl", "pdf"].includes(format) && { format }) };
 	}
 	const patch = { kind, ...(MODES.includes(mode) && { dbMode: mode }) };
 	if (kind === "sqlite") return { ...patch, db: null };
@@ -69,6 +69,8 @@ export async function openSaved(saved, picked) {
 		const known = tables.some((tb) => tb.name === saved.table);
 		return { patch: { db: { ...picked, id, tables, table: known ? saved.table : "" } }, note: known ? null : "tableNew" };
 	}
+	// a PDF can't be read back: it is made again
+	if (saved.format === "pdf") return { patch: { file: { ...picked, id, isNew: true, format: "pdf" } }, note: null };
 	const info = readTableFile(picked.name, picked.bytes, { sheet: saved.sheet });
 	return { patch: { file: { ...picked, id, info } }, note: saved.sheet && info.sheet && info.sheet !== saved.sheet ? "sheetGone" : null };
 }
@@ -76,7 +78,7 @@ export async function openSaved(saved, picked) {
 // ------------------------------------------------------------------ source
 
 /** A saved argument as it is typed in its field, or null when the field no longer takes it. */
-function typed({ kind, options }, value) {
+export function typed({ kind, options }, value) {
 	if (kind === "choice") return options.includes(value) ? JSON.stringify(value) : null;
 	if (kind === "json") return JSON.stringify(value);
 	return value !== null && typeof value === "object" ? null : String(value);

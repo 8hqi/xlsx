@@ -7,6 +7,7 @@ import { sqlScript } from '../../utils/dbTargets'
 import { parseSqlSchema } from '../../utils/sqlParser'
 import { allowWriting, loadSqlite, openFile, readAgain, saveBytes } from '../../utils/pickFile'
 import { readSqlite, writeSqlite } from '../../utils/sqliteFile'
+import { newPdfFile } from '../../utils/pdfFile'
 import { newTableFile, readStructure, readTableFile, writeTableFile } from '../../utils/tableFile'
 import { fileColumns } from '../../utils/mcp/writePlan'
 import { autoTable, cleanTable, structureData, structureProblem, tableFor, takeSources } from '../../utils/structure'
@@ -171,7 +172,8 @@ const Write = ({ items, runId, baseName, value, shared, disabled, preset, onTabl
       if (kind === 'sqlite') {
         done = writeSqlite(await loadSqlite(), before, { table, rows, mode, create: creates })
       } else if (target.isNew) {
-        done = { ...newTableFile(target.format, { name: baseName, columns: table.columns, rows }), added: rows.length }
+        const content = { name: baseName, columns: table.columns, rows }
+        done = { ...(target.format === 'pdf' ? await newPdfFile(content) : newTableFile(target.format, content)), added: rows.length }
       } else {
         const now = readTableFile(target.name, before, { sheet: target.info.sheet })
         if (now.sheet !== target.info.sheet) throw Object.assign(new Error(), { code: 'changed' })
@@ -181,7 +183,7 @@ const Write = ({ items, runId, baseName, value, shared, disabled, preset, onTabl
       if (target.handle && !target.isNew) setLatest({ from: target.bytes, bytes: done.bytes })
       // SQLite counts as updated the rows written again with the same values
       if (kind === 'sqlite' && plan && done.updated) done = { ...done, updated: plan.changed, same: plan.unchanged }
-      setStatus({ done: { left: 0, updated: 0, removed: 0, cut: 0, ...done }, before: target.handle && !target.isNew ? before : null })
+      setStatus({ done: { left: 0, updated: 0, removed: 0, cut: 0, unknown: 0, ...done }, before: target.handle && !target.isNew ? before : null })
     } catch (e) {
       setStatus({ error: { code: typeof e.code === 'string' ? e.code : 'failed', message: e.code === 'sql' ? e.message : '', row: e.row } })
     } finally {
@@ -276,7 +278,8 @@ const Write = ({ items, runId, baseName, value, shared, disabled, preset, onTabl
                 {status.done.same > 0 && <> {t('mcp.preview.unchanged', { count: status.done.same })}.</>}
                 {status.done.left > 0 && <> {t('mcp.write.left', { count: status.done.left })}</>}
                 {status.done.removed > 0 && <> {t('mcp.write.removed', { count: status.done.removed })}</>}
-                {status.done.cut > 0 && <> {t('mcp.write.cut', { count: status.done.cut })}</>}
+                {status.done.cut > 0 && <> {t(target.format === 'pdf' ? 'mcp.write.cutPdf' : 'mcp.write.cut', { count: status.done.cut })}</>}
+                {status.done.unknown > 0 && <> {t('mcp.write.unknown', { count: status.done.unknown })}</>}
                 {status.done.converted && <> {t('mcp.write.converted')}</>}
               </span>
               {status.before && <button type="button" className="cv-btn cv-btn--small" onClick={undo}>{t('mcp.write.undo')}</button>}

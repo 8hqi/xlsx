@@ -920,6 +920,36 @@
 			"deleteError": "Le message n’a pas pu être supprimé. Réessayez."
 		}
 	},
+	"aiUsage": {
+		"title": "Coût de l’IA",
+		"text": "Ce que la discussion de la page MCP coûte au site.",
+		"open": "Voir le coût",
+		"month": "{{month}} (jours en UTC)",
+		"previous": "Mois précédent",
+		"next": "Mois suivant",
+		"none": "L’IA n’a pas été utilisée ce mois-ci.",
+		"total": "Coût",
+		"answers": "Réponses de l’IA",
+		"tokens": "Jetons",
+		"byDay": "Par jour et par modèle",
+		"byUser": "Utilisateurs qui coûtent le plus",
+		"day": "Jour",
+		"model": "Modèle",
+		"user": "Utilisateur",
+		"input": "Entrée",
+		"cacheRead": "Cache lu",
+		"cacheWrite": "Cache écrit",
+		"output": "Sortie",
+		"priceInput": "Prix entrée / 1 M",
+		"priceOutput": "Prix sortie / 1 M",
+		"cost": "Coût",
+		"deleted": "Comptes supprimés",
+		"unknown": "Inconnu",
+		"note": "Chaque réponse garde le prix donné par models.dev au moment où elle a été faite : un nouveau prix ne change jamais les jours passés. Models.dev est tenu à jour par sa communauté ; la facture du service d’IA fait foi.",
+		"readAt": "Prix lus pour la dernière fois le {{date}}.",
+		"never": "Aucun prix n’a encore été lu.",
+		"unpriced": "Des réponses n’ont pas de prix connu et manquent dans le coût : {{n}}."
+	},
 	"dbLoad": {
 		"steps": {
 			"target": "Base de données",
@@ -1947,7 +1977,7 @@
 	},
 	"mcp": {
 		"title": "MCP vers un fichier ou une base",
-		"text": "Connectez-vous à un serveur MCP, lancez un de ses outils et mettez les données dans votre fichier Excel, CSV ou JSON, ou dans votre base SQLite, avec exactement les colonnes voulues.",
+		"text": "Connectez-vous à un serveur MCP, demandez les données à une IA ou lancez un outil vous-même, et mettez les lignes dans votre fichier Excel, CSV, JSON ou PDF, ou dans votre base SQLite, avec exactement les colonnes voulues.",
 		"url": "Adresse du serveur MCP",
 		"connect": "Se connecter",
 		"reconnect": "Se reconnecter",
@@ -1971,7 +2001,8 @@
 			"connect": "Connexion à {{host}}…",
 			"signIn": "Terminez la connexion à {{host}} dans la fenêtre ouverte.",
 			"run": "{{host}} exécute l’outil…",
-			"pages": "Lecture des pages de {{host}}…"
+			"pages": "Lecture des pages de {{host}}…",
+			"chat": "L’IA travaille sur votre question…"
 		},
 		"source": {
 			"search": "Rechercher un outil",
@@ -2013,7 +2044,7 @@
 		},
 		"dest": {
 			"file": "Un fichier",
-			"fileHint": "Excel, CSV ou JSON de votre ordinateur",
+			"fileHint": "Excel, CSV, JSON ou PDF sur votre ordinateur",
 			"sqlite": "Une base SQLite",
 			"sqliteHint": "Un seul fichier, rien à installer",
 			"script": "Un script SQL",
@@ -2035,7 +2066,8 @@
 				"xlsx": "Excel (.xlsx)",
 				"csv": "CSV",
 				"json": "JSON",
-				"jsonl": "JSON Lines"
+				"jsonl": "JSON Lines",
+				"pdf": "PDF (nouveau fichier seulement)"
 			},
 			"sheet": "Feuille",
 			"table": "Table",
@@ -2117,11 +2149,17 @@
 				"library": "SQLite n’a pas pu être chargé. Vérifiez votre connexion et réessayez.",
 				"changedSince": "Le fichier a été modifié après cette écriture : il est resté tel quel.",
 				"noColumns": "Aucune colonne n’a été trouvée dans ce fichier.",
+				"pdfRows": "Un PDF peut contenir 5 000 lignes au plus ici. Utilisez Excel ou CSV.",
+				"pdfLibrary": "Les outils PDF n’ont pas pu être chargés. Vérifiez votre connexion et réessayez.",
 				"failed": "Les données n’ont pas pu être écrites. Votre fichier n’a pas été modifié."
 			},
 			"partial_one": "Remplacer tout le contenu par cette {{count}} ligne, même si la liste n’a pas été lue jusqu’au bout.",
 			"partial_many": "Remplacer tout le contenu par ces {{count}} lignes, même si la liste n’a pas été lue jusqu’au bout.",
-			"partial_other": "Remplacer tout le contenu par ces {{count}} lignes, même si la liste n’a pas été lue jusqu’au bout."
+			"partial_other": "Remplacer tout le contenu par ces {{count}} lignes, même si la liste n’a pas été lue jusqu’au bout.",
+			"cutPdf_one": "{{count}} texte long a été coupé pour tenir dans le PDF.",
+			"cutPdf_other": "{{count}} textes longs ont été coupés pour tenir dans le PDF.",
+			"unknown_one": "{{count}} cellule contient des caractères que le PDF ne peut pas afficher, remplacés par « ? ».",
+			"unknown_other": "{{count}} cellules contiennent des caractères que le PDF ne peut pas afficher, remplacés par « ? »."
 		},
 		"oauth": {
 			"title": "{{host}} demande une connexion",
@@ -2570,6 +2608,47 @@
 				"unauthorized": "Vous êtes déconnecté. Reconnectez-vous pour utiliser une base.",
 				"noTables": "Cet utilisateur ne peut ajouter de lignes à aucune table de cette base, ni en créer.",
 				"failed": "Un problème est survenu. Rien n’a été écrit."
+			}
+		},
+		"chat": {
+			"title": "Demandez avec vos mots",
+			"text": "Dites ce que vous voulez, par exemple « les factures impayées de ce mois, en PDF ». L’IA choisit les outils de ce serveur, et les lignes apparaissent plus bas, prêtes à enregistrer.",
+			"signIn": "Connectez-vous pour utiliser la discussion.",
+			"privacy": "Vos questions, la liste des outils et ce qu’ils renvoient sont envoyés à {{name}}. L’accès à votre serveur MCP ne l’est pas.",
+			"question": "Votre question",
+			"placeholder": "De quelles données avez-vous besoin ?",
+			"send": "Envoyer",
+			"new": "Nouvelle discussion",
+			"thinking": "L’IA réfléchit…",
+			"retry": "Réessayer",
+			"values": "Valeurs utilisées",
+			"use": "Afficher ces lignes plus bas",
+			"askWrites": "Cet outil peut modifier ou supprimer des données sur le serveur. Le lancer avec ces valeurs ?",
+			"askUnknown": "Le serveur ne dit pas si cet outil fait seulement de la lecture. Il peut modifier des données. Le lancer avec ces valeurs ?",
+			"allow": "Lancer",
+			"refuse": "Ne pas lancer",
+			"left_one": "{{count}} outil de ce serveur n’est pas disponible dans la discussion, limitée à 99. Vous pouvez toujours le lancer plus bas.",
+			"left_other": "{{count}} outils de ce serveur ne sont pas disponibles dans la discussion, limitée à 99. Vous pouvez toujours les lancer plus bas.",
+			"states": {
+				"ask": "Attend votre accord",
+				"running": "En cours…",
+				"failed": "Échec",
+				"refused": "Non lancé"
+			},
+			"errors": {
+				"signedOut": "Vous êtes déconnecté. Reconnectez-vous pour continuer.",
+				"tooManyRequests": "Vous avez atteint la limite de questions pour le moment. Réessayez plus tard.",
+				"tooLong": "Cette discussion est devenue trop longue. Commencez-en une nouvelle.",
+				"invalidData": "La question n’a pas pu être envoyée. Commencez une nouvelle discussion.",
+				"busy": "L’IA est occupée. Attendez un peu, puis réessayez.",
+				"rejected": "L’IA a refusé la requête.",
+				"refused": "L’IA n’a pas voulu répondre à cette question. Essayez de la poser autrement.",
+				"answerCut": "La réponse était trop longue et a été coupée. Demandez moins de choses à la fois.",
+				"empty": "L’IA n’a pas donné de réponse.",
+				"timeout": "L’IA a mis trop de temps à répondre.",
+				"provider": "L’IA est injoignable pour le moment.",
+				"network": "Le site est injoignable. Vérifiez votre connexion.",
+				"tooManySteps": "L’IA a lancé beaucoup d’outils sans terminer. Réessayez pour la laisser continuer, ou posez une question plus précise."
 			}
 		}
 	},

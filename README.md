@@ -94,6 +94,9 @@ Pour la distribuer, compresser le contenu du dossier `extension/` (sans les fich
 - L’écriture directe dans un fichier demande Chrome ou Edge sur ordinateur ; ailleurs, la copie modifiée est téléchargée. Les bases SQLite en mode WAL sont refusées. Les serveurs locaux lancés par une commande (stdio) et les anciennes adresses `/sse` ne sont pas pris en charge.
 - **Catalogue** : 31 adresses de services connus, vérifiées (`node scripts/check-mcp-catalog.mjs` les vérifie de nouveau).
 - **Recettes** : un utilisateur connecté enregistre une extraction complète (serveur, outil, valeurs, pages, structure, destination) et la relance en un clic. Aucun identifiant n’y est gardé, et rien n’est écrit sans un clic. Le fichier choisi est retenu par le navigateur, sur l’appareil seulement.
+- **PDF** : un tableau dans un nouveau fichier (5 000 lignes au plus), avec l’arabe et les accents ; les caractères absents de la police (chinois, emoji) sont signalés. Une recette refait le PDF à chaque fois.
+- **Discussion** : un utilisateur connecté demande les données avec ses mots à une IA payée par le site (OpenAI, Claude ou Gemini, au choix de l’exploitant). L’IA choisit les outils, la page les exécute avec sa propre connexion, et un outil qui n’est pas déclaré en lecture seule demande un accord à chaque fois. Les lignes vont dans le tableau de la page, sans être réécrites par l’IA. Les documents (ressources) du serveur ne sont pas proposés à l’IA, ni les outils au-delà de 99.
+- **Coût de l’IA** : `/admin/usage` (administrateurs) montre le coût par jour, par modèle et par utilisateur. Les prix viennent de `https://models.dev/api.json`, relus toutes les 6 heures quand la discussion sert ; chaque réponse garde le prix du moment (table `ai_usage`), qu’un changement de prix ne modifie pas. Une question arrêtée avant sa réponse n’est pas comptée, car le service ne dit pas alors ce qu’il facture.
 - **Aperçu** : lignes ajoutées, modifiées (avant et après), inchangées et supprimées, avant d’écrire. Si le fichier a changé entre-temps, rien n’est écrit.
 - **Autres sources** : ajouter les colonnes d’un autre outil, d’un autre serveur ou d’un fichier, par une clé commune.
 - **Google Sheets** (facultatif) : demande `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`, l’URI de redirection `<adresse du site>/oauth/google`, et les API Google Sheets et Google Drive activées. Le site n’accède qu’aux feuilles qu’il a créées ; le jeton reste en mémoire dans la page.
@@ -121,6 +124,7 @@ Le site est aussi un serveur MCP public : un assistant comme Claude peut lire un
 - **Envoi depuis le serveur** (`/api/proxy`, `src/lib/ssrf.js`) : seules les adresses publiques sont jointes. L’adresse est vérifiée au moment de la connexion, et c’est elle qui est utilisée : un nom de domaine qui change d’adresse entre-temps ne mène pas au réseau du serveur.
 - Chaque donnée enregistrée appartient à un utilisateur ; les routes ne lisent et ne suppriment que celles de l’utilisateur connecté.
 - **MCP** : les clés et les jetons OAuth restent en mémoire dans la page et disparaissent quand on la quitte ; ils ne vont qu’au serveur choisi et à son service de connexion (et passent par `/api/proxy` si l’envoi depuis le serveur MCP Data Kit est choisi). OAuth utilise PKCE (S256), `state`, `resource` et la vérification de l’émetteur ; https est obligatoire, sauf sur `localhost`.
+- **Discussion de `/mcp`** : la clé API du site reste sur le serveur ; chaque utilisateur a une limite par heure et par jour. Seuls le nombre de jetons et leur coût sont enregistrés, pas les textes. Les questions, la liste des outils et leurs résultats (raccourcis) sont envoyés au service d’IA du site ; l’accès au serveur MCP ne l’est pas.
 - **Mises à jour automatiques** : l’accès au serveur MCP (clé ou jetons OAuth) est chiffré avec AES-256-GCM (`src/lib/secretBox.js`) par une clé distincte, `AUTOMATION_KEY`, et n’est jamais renvoyé par l’API. Supprimer la mise à jour ou le compte l’efface.
 
 ## Routes API
@@ -146,6 +150,7 @@ Le site est aussi un serveur MCP public : un assistant comme Claude peut lire un
 | `GET` | `/api/admin/contact-files/:id` | Image ou vidéo d’un message (administrateurs) |
 | `POST` | `/api/proxy` | Envoi depuis le serveur `{ method, url, headers, body, replyTo }` (`replyTo` : réponse JSON-RPC attendue dans un flux d’événements) |
 | `GET` | `/oauth/mcp-client.json` | Description de l’application pour les serveurs OAuth (la page de retour est `/oauth/mcp`) |
+| `GET` `POST` | `/api/chat` | Discussion de `/mcp` : nom de l’IA du site, ou `null` ; une réponse de l’IA (utilisateur connecté) |
 | `POST` | `/api/mcp` | Serveur MCP public : 5 outils, sans compte |
 | `GET` | `/api/online` | Destinations en ligne disponibles |
 | `GET` `POST` | `/api/online/…` | Autorisation Google Sheets ; tables et écriture PostgreSQL (utilisateur connecté) |
@@ -225,6 +230,8 @@ Autres scripts :
 | `APP_URL` | Adresse publique de l’application, derrière un proxy qui ne transmet pas l’hôte (sert aussi à la connexion OAuth aux serveurs MCP) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Compte SMTP qui envoie les e-mails (facultatif ; port 587 par défaut, 465 pour TLS direct) |
 | `CONTACT_EMAIL_TO` | Adresses prévenues à chaque message de contact, séparées par des virgules |
+| `CHAT_OPENAI_KEY`, `CHAT_CLAUDE_KEY`, `CHAT_GEMINI_KEY` | Clés du site pour la discussion de `/mcp` ; une suffit, et sans aucune la discussion n’est pas affichée |
+| `CHAT_MODEL` | Modèle qui répond, parmi ceux de `src/utils/ai/providers.js` (`gpt-6-luna` par défaut avec une clé OpenAI) |
 | `AUTOMATION_KEY` | Clé de 32 octets (hexadécimal) qui chiffre les accès des mises à jour automatiques ; désactivées si elle est vide |
 | `AUTOMATION_KEY_VERSION`, `AUTOMATION_OLD_KEYS` | Changement de clé : nouvelle version, et anciennes clés (`1:<clé>`) |
 | `AUTOMATION_TIMER`, `CRON_SECRET` | `off` pour ne lancer les mises à jour que par `POST /api/automations/run`, protégé par `CRON_SECRET` |

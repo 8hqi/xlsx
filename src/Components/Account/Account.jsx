@@ -398,6 +398,11 @@ const Account = () => {
             <Link className="cv-btn cv-btn--primary" href="/admin/messages">{t('contact.admin.read')}</Link>
           </Section>
         )}
+        {user.role === 'admin' && (
+          <Section id="usage" title={t('aiUsage.title')} text={t('aiUsage.text')}>
+            <Link className="cv-btn cv-btn--primary" href="/admin/usage">{t('aiUsage.open')}</Link>
+          </Section>
+        )}
         <Section id="automations" title={t('automations.title')} text={t('automations.text')}>
           <Link className="cv-btn cv-btn--primary" href="/automations">{t('automations.list.title')}</Link>
         </Section>

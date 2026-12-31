@@ -920,6 +920,36 @@
 			"deleteError": "The message could not be deleted. Try again."
 		}
 	},
+	"aiUsage": {
+		"title": "AI cost",
+		"text": "What the chat of the MCP page costs the site.",
+		"open": "See the cost",
+		"month": "{{month}} (days in UTC)",
+		"previous": "Previous month",
+		"next": "Next month",
+		"none": "The AI was not used this month.",
+		"total": "Cost",
+		"answers": "AI answers",
+		"tokens": "Tokens",
+		"byDay": "By day and model",
+		"byUser": "Users who cost the most",
+		"day": "Day",
+		"model": "Model",
+		"user": "User",
+		"input": "Input",
+		"cacheRead": "Cache read",
+		"cacheWrite": "Cache write",
+		"output": "Output",
+		"priceInput": "Input price / 1M",
+		"priceOutput": "Output price / 1M",
+		"cost": "Cost",
+		"deleted": "Deleted accounts",
+		"unknown": "Unknown",
+		"note": "Each answer keeps the price that models.dev gave when it was made: a new price never changes the days before. Models.dev is kept up by its community, so the invoice of the AI service has the last word.",
+		"readAt": "Prices last read on {{date}}.",
+		"never": "No price has been read yet.",
+		"unpriced": "Some answers have no known price and are missing from the cost: {{n}}."
+	},
 	"dbLoad": {
 		"steps": {
 			"target": "Database",
@@ -1947,7 +1977,7 @@
 	},
 	"mcp": {
 		"title": "MCP to a file or a database",
-		"text": "Connect to an MCP server, run one of its tools, and put the data in your Excel, CSV or JSON file or your SQLite database, with exactly the columns you want.",
+		"text": "Connect to an MCP server, ask an AI for the data or run a tool yourself, and put the rows in your Excel, CSV, JSON or PDF file or your SQLite database, with exactly the columns you want.",
 		"url": "Address of the MCP server",
 		"connect": "Connect",
 		"reconnect": "Reconnect",
@@ -1971,7 +2001,8 @@
 			"connect": "Connecting to {{host}}…",
 			"signIn": "Finish signing in to {{host}} in the window that opened.",
 			"run": "{{host}} is running the tool…",
-			"pages": "Reading the pages from {{host}}…"
+			"pages": "Reading the pages from {{host}}…",
+			"chat": "The AI is working on your question…"
 		},
 		"source": {
 			"search": "Search the tools",
@@ -2013,7 +2044,7 @@
 		},
 		"dest": {
 			"file": "A file",
-			"fileHint": "Excel, CSV or JSON on your computer",
+			"fileHint": "Excel, CSV, JSON or PDF on your computer",
 			"sqlite": "A SQLite database",
 			"sqliteHint": "One file, nothing to install",
 			"script": "A SQL script",
@@ -2035,7 +2066,8 @@
 				"xlsx": "Excel (.xlsx)",
 				"csv": "CSV",
 				"json": "JSON",
-				"jsonl": "JSON Lines"
+				"jsonl": "JSON Lines",
+				"pdf": "PDF (new file only)"
 			},
 			"sheet": "Sheet",
 			"table": "Table",
@@ -2117,10 +2149,16 @@
 				"library": "SQLite couldn’t be loaded. Check your connection and try again.",
 				"changedSince": "The file was changed after this writing, so it was left as it is.",
 				"noColumns": "No columns were found in this file.",
+				"pdfRows": "A PDF can hold 5,000 rows at most here. Use Excel or CSV.",
+				"pdfLibrary": "The PDF tools couldn’t be loaded. Check your connection and try again.",
 				"failed": "The data couldn’t be written. Your file was not changed."
 			},
 			"partial_one": "Replace everything there with this {{count}} row, although the list was not read to its end.",
-			"partial_other": "Replace everything there with these {{count}} rows, although the list was not read to its end."
+			"partial_other": "Replace everything there with these {{count}} rows, although the list was not read to its end.",
+			"cutPdf_one": "{{count}} long text was cut to fit in the PDF.",
+			"cutPdf_other": "{{count}} long texts were cut to fit in the PDF.",
+			"unknown_one": "{{count}} cell holds characters the PDF can’t show, replaced by “?”.",
+			"unknown_other": "{{count}} cells hold characters the PDF can’t show, replaced by “?”."
 		},
 		"oauth": {
 			"title": "{{host}} asks you to sign in",
@@ -2567,6 +2605,47 @@
 				"unauthorized": "You are signed out. Sign in again to use a database.",
 				"noTables": "This user can’t add rows to any table of this database, or create one.",
 				"failed": "Something went wrong. Nothing was written."
+			}
+		},
+		"chat": {
+			"title": "Ask in your own words",
+			"text": "Say what you want, for example “this month’s unpaid invoices, as a PDF”. The AI chooses the tools of this server, and the rows appear below, ready to save.",
+			"signIn": "Sign in to use the chat.",
+			"privacy": "Your questions, the list of tools and what they return are sent to {{name}}. The access to your MCP server is not.",
+			"question": "Your question",
+			"placeholder": "What data do you need?",
+			"send": "Send",
+			"new": "New chat",
+			"thinking": "The AI is thinking…",
+			"retry": "Try again",
+			"values": "Values used",
+			"use": "Show these rows below",
+			"askWrites": "This tool can change or delete data on the server. Run it with these values?",
+			"askUnknown": "The server doesn’t say whether this tool only reads. It may change data. Run it with these values?",
+			"allow": "Run it",
+			"refuse": "Don’t run it",
+			"left_one": "{{count}} tool of this server is not available in the chat, which takes 99 at most. You can still run it below.",
+			"left_other": "{{count}} tools of this server are not available in the chat, which takes 99 at most. You can still run them below.",
+			"states": {
+				"ask": "Needs your agreement",
+				"running": "Running…",
+				"failed": "Failed",
+				"refused": "Not run"
+			},
+			"errors": {
+				"signedOut": "You are signed out. Sign in again to go on.",
+				"tooManyRequests": "You have reached the limit of questions for now. Try again later.",
+				"tooLong": "This chat has become too long. Start a new one.",
+				"invalidData": "The question couldn’t be sent. Start a new chat.",
+				"busy": "The AI is busy. Wait a little, then try again.",
+				"rejected": "The AI refused the request.",
+				"refused": "The AI declined to answer this question. Try to ask it another way.",
+				"answerCut": "The answer was too long and was cut. Ask for less at once.",
+				"empty": "The AI gave no answer.",
+				"timeout": "The AI took too long to answer.",
+				"provider": "The AI can’t be reached right now.",
+				"network": "The site couldn’t be reached. Check your connection.",
+				"tooManySteps": "The AI has run many tools without finishing. Try again to let it go on, or ask something more precise."
 			}
 		}
 	},
