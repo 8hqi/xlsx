@@ -89,9 +89,10 @@ Quota is about 10–12 requests a day, so most important first. In the inspectio
 
 ## 4. Bing, Yandex and others: IndexNow (`seo-bing`)
 
-IndexNow needs a key file at `<origin>/<key>.txt` containing the key. **Status (2026-12-30): no
-key file in `public/`.** Ask the user before creating `public/<32 hex chars>.txt`; it goes live
-with the next deploy. Then:
+IndexNow needs a key file at `<origin>/<key>.txt` containing the key. **Status (2027-01-01): key
+`a5b192d1ef8be0371492fdc7fc444d63`, file `public/a5b192d1ef8be0371492fdc7fc444d63.txt`** (created
+with the user's approval). Reuse it; never create a second one. Check it's live
+(`curl <origin>/<key>.txt` returns the key), then:
 
 ```bash
 curl -s -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{
